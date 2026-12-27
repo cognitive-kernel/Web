@@ -1945,6 +1945,51 @@ deploy/
 **پیش‌نیاز:** Party، PRM، CLM، Master Data، Revenue، Portal و ماژول صنعت مربوط؛ Retail/SCM/Payroll شرطی.
 **معیار خروج:** جریان کامل ابتدا تا انتها، سناریوی خطا/اصلاح، مجوز، Audit و تطبیق مالی/داده‌ای متناسب با ماژول با داده آزمایشی عبور کند.
 
+### مسیر محصولی ۳۶: عملیات پیشرفته تولید (Advanced Manufacturing Operations)
+- [ ] Finite Scheduling، Dispatch، Shop Floor، OEE، Genealogy، WIP، هزینه تولید و کیفیت حین تولید.
+**پیش‌نیاز:** PLM/QMS/MES ۱۲۴، SCM ۱۳۰؛ EAM ۱۳۹ و IoT ۱۴۵ حسب کارخانه.
+**معیار خروج:** جریان کامل، استثنا/اصلاح، مجوز، Audit و تطبیق داده/مالی در دامنه انتخاب‌شده با داده آزمایشی اجرا شود.
+
+### مسیر محصولی ۳۷: بسته‌های مقرراتی و بومی‌سازی (Regulatory & Localization Packs)
+- [ ] رجیستری حوزه قضایی، Payroll/Tax/E-Invoice/Banking/Healthcare Pack، تاریخ اثر، منبع رسمی و نسخه قواعد.
+**پیش‌نیاز:** Master Data، Configuration، Document/Workflow و ماژول مصرف‌کننده؛ فقط برای کشور/قابلیت انتخابی.
+**معیار خروج:** جریان کامل، استثنا/اصلاح، مجوز، Audit و تطبیق داده/مالی در دامنه انتخاب‌شده با داده آزمایشی اجرا شود.
+
+### مسیر محصولی ۳۸: تجارت بین‌الملل و گمرک (Global Trade & Customs)
+- [ ] HS Code، مبدأ، Import/Export، اظهارنامه، Sanctions Screening، تعرفه، Landed Cost، ترخیص و اسناد.
+**پیش‌نیاز:** SCM/WMS/TMS، Sales/Procurement، Master Data، Finance/Tax، Records و GRC.
+**معیار خروج:** جریان کامل، استثنا/اصلاح، مجوز، Audit و تطبیق داده/مالی در دامنه انتخاب‌شده با داده آزمایشی اجرا شود.
+
+### مسیر محصولی ۳۹: عملیات بازارگاه چندفروشنده (Marketplace Operations)
+- [ ] Seller Onboarding، Listing، Offer، Order Split، Fulfillment، Settlement، Commission، Dispute و Moderation.
+**پیش‌نیاز:** Commerce، PRM، PIM، Finance/Revenue، Inventory/Order و Payment Provider.
+**معیار خروج:** جریان کامل، استثنا/اصلاح، مجوز، Audit و تطبیق داده/مالی در دامنه انتخاب‌شده با داده آزمایشی اجرا شود.
+
+### مسیر محصولی ۴۰: زنجیره سرد و ردیابی تنظیم‌شده (Cold Chain & Regulated Traceability)
+- [ ] Telemetry دما/رطوبت، Chain of Custody، Excursion، قرنطینه، Release/Reject، CAPA و Recall.
+**پیش‌نیاز:** WMS/TMS، IoT، QMS، EHS، ECM و Regulatory Pack؛ فقط در دامنه مشمول.
+**معیار خروج:** جریان کامل، استثنا/اصلاح، مجوز، Audit و تطبیق داده/مالی در دامنه انتخاب‌شده با داده آزمایشی اجرا شود.
+
+### مسیر محصولی ۴۱: اشتراک و Entitlement دیجیتال (Digital Subscription & Entitlement)
+- [ ] Plan/Offer، Feature Entitlement، Provisioning، Metering، Rating، Renewal، Dunning، Suspension و Reconciliation.
+**پیش‌نیاز:** CRM/Commerce، Revenue ۱۴۶، Finance، Identity و Customer Success.
+**معیار خروج:** جریان کامل، استثنا/اصلاح، مجوز، Audit و تطبیق داده/مالی در دامنه انتخاب‌شده با داده آزمایشی اجرا شود.
+
+### مسیر محصولی ۴۲: تجربه و بازخورد مشتری (Voice of Customer & Experience)
+- [ ] Feedback، NPS/CSAT/CES، Journey، تحلیل علت، اقدام اصلاحی و سنجش اثربخشی.
+**پیش‌نیاز:** Survey، CRM، Service، Contact Center، CDP و Data Platform حسب کانال.
+**معیار خروج:** جریان کامل، استثنا/اصلاح، مجوز، Audit و تطبیق داده/مالی در دامنه انتخاب‌شده با داده آزمایشی اجرا شود.
+
+### مسیر محصولی ۴۳: مدیریت ناوگان (Fleet & Transportation Operations)
+- [ ] Fleet/Driver، سرویس و بازرسی، Dispatch، GPS/Telematics، بارنامه، اثبات تحویل و هزینه کل مالکیت.
+**پیش‌نیاز:** EAM، GIS، IoT، Finance و Field Service؛ Provider نقشه/Telematics اختیاری.
+**معیار خروج:** جریان کامل، استثنا/اصلاح، مجوز، Audit و تطبیق داده/مالی در دامنه انتخاب‌شده با داده آزمایشی اجرا شود.
+
+### مسیر محصولی ۴۴: تحقیق، توسعه و نوآوری (R&D & Innovation Management)
+- [ ] Idea Portfolio، تحقیق، منابع/بودجه، آزمایش، Prototype، Gate Review و مالکیت فکری.
+**پیش‌نیاز:** Project، ECM، IP/GRC، PLM و Finance.
+**معیار خروج:** جریان کامل، استثنا/اصلاح، مجوز، Audit و تطبیق داده/مالی در دامنه انتخاب‌شده با داده آزمایشی اجرا شود.
+
 ### تکمیل فاز ۱۳: Plugin، SDK و اکوسیستم توسعه‌دهنده
 - [ ] چرخه عمر افزونه شامل ناشر، امضا، منشأ، SBOM، سازگاری، ارتقا، تنزل نسخه، تعلیق و حذف.
 - [ ] تعیین ماتریس سازگاری و دوره پشتیبانی Plugin/SDK و مسیر مهاجرت نسخه‌های منسوخ.
@@ -2053,7 +2098,7 @@ deploy/
 - [ ] E2E-47 تا E2E-49 متناسب با قابلیت‌های داخل دامنه Alpha اجرا شده یا با دلیل و تأیید مستند خارج از دامنه باشند.
 - [ ] E2E-45 و E2E-46 متناسب با قابلیت‌های داخل دامنه Alpha اجرا شده یا با دلیل و تأیید مستند خارج از دامنه باشند.
 - [ ] ثبت نقص‌ها، مالک، شدت، مهلت و نتیجه Regression.
-- [ ] E2E-36 تا E2E-75 متناسب با دامنه Alpha اجرا شده یا استثنای مستند و مصوب داشته باشند.
+- [ ] E2E-36 تا E2E-115 متناسب با دامنه Alpha اجرا شده یا استثنای مستند و مصوب داشته باشند.
 **معیار خروج تکمیلی:** مسیر منتخب بدون Blocker/Critical اجرا شود؛ محدودیت‌ها و قابلیت‌های خارج از Alpha صریح ثبت شوند.
 
 ### تکمیل فاز ۲۵: Pilot محدود و آمادگی Production
@@ -2207,6 +2252,15 @@ deploy/
 - [ ] E2E-105: خیریه: Campaign تا Donation، Restricted Fund، Grant Award، پرداخت، گزارش مصرف/اثر و تطبیق مالی.
 - [ ] E2E-106: فرانچایز: Franchisee تا قرارداد، افتتاح، آموزش، سفارش/فروش، Royalty، بازرسی و خاتمه با جداسازی داده.
 - [ ] E2E-107: تولید: BOM/تقاضا تا Finite Scheduling، Dispatch، توقف، مصرف مواد، OEE، کیفیت حین تولید، Genealogy و بهای تولید.
+
+- [ ] E2E-108: تغییر Regulatory Pack از نسخه قدیم به جدید با تاریخ اثر، منبع رسمی، Migration و حفظ اسناد/تراکنش تاریخی؛ ماژول ناسازگار باید Fail Closed شود.
+- [ ] E2E-109: سفارش بین‌المللی تا طبقه‌بندی، Sanctions Screening، اظهارنامه، Landed Cost، ترخیص، پرداخت و تطبیق اسناد اجرا شود.
+- [ ] E2E-110: Marketplace از Seller Onboarding و Listing تا Order Split، Fulfillment، Refund چندطرفه، Commission، Settlement و Dispute اجرا شود.
+- [ ] E2E-111: محموله حساس از ثبت دما/Chain of Custody تا Excursion، قرنطینه، Release/Reject، CAPA و Recall با شواهد و Audit اجرا شود.
+- [ ] E2E-112: اشتراک دیجیتال از Plan/Entitlement تا Provisioning، Usage Rating، Invoice، Renewal، Dunning، Suspension و Reconciliation اجرا شود.
+- [ ] E2E-113: Feedback چندکاناله به شاخص تجربه تبدیل شود؛ Consent، Deduplication، مالک اقدام اصلاحی و اثربخشی تا بسته‌شدن قابل ردیابی باشد.
+- [ ] E2E-114: ناوگان از تخصیص خودرو/راننده تا Dispatch، مسیر، Telematics، سرویس، بارنامه، اثبات تحویل و هزینه کل مالکیت اجرا شود.
+- [ ] E2E-115: ایده R&D از ارزیابی و بودجه تا Prototype، Gate Review، انتقال به PLM و ثبت مالکیت فکری/نتیجه قابل ردیابی باشد.
 
 ## ۴۸. حاکمیت و کیفیت داده (Data Governance)
 - [ ] تعیین مالک فنی و کسب‌وکاری هر Entity، جدول، فیلد و مجموعه‌داده.
@@ -3824,6 +3878,16 @@ Control Plane باید چرخه عمر Tenant و منابع را مدیریت ک
 - [ ] اتصال به تجهیزات/PLC/IoT از طریق Gateway و پروتکل‌های کنترل‌شده؛ اجرای فرمان صنعتی مستقیم خارج از Scope پایه باشد.
 - [ ] برنامه‌ریزی تولید و مقایسه برنامه با عملکرد واقعی.
 
+### ۱۲۴.۵. برنامه‌ریزی و کنترل پیشرفته عملیات تولید
+- [ ] برنامه‌ریزی ظرفیت محدود و زمان‌بندی ماشین/خط/نیروی انسانی.
+- [ ] Dispatch، دستور کار، Routing/Recipe نسخه‌دار و ثبت زمان/مقدار/ضایعات.
+- [ ] Shop Floor Control، Andon، Downtime و علت توقف.
+- [ ] OEE، تحلیل گلوگاه، Genealogy و Traceability مواد/Batch/Serial.
+- [ ] WIP، مصرف واقعی مواد، بهای تولید و Variance.
+- [ ] کیفیت حین تولید، SPC، نمونه‌برداری، Hold/Release و اتصال QMS.
+- [ ] تولید گسسته، فرایندی، بچی و مونتاژ؛ اتصال ایمن PLC/SCADA/IoT.
+**وابستگی:** SCM بخش ۱۳۰، PLM/QMS/MES بخش ۱۲۴، EAM بخش ۱۳۹، IoT بخش ۱۴۵ و Quality بخش ۱۴۸ حسب نوع تولید.
+
 ### ۱۲۴.۴. قواعد صنعتی
 - [ ] نسخه مهندسی، BOM، دستور تولید و سوابق کیفیت باید زمان‌مند و قابل بازسازی باشند.
 - [ ] اصلاح داده کیفیت/تولید نباید سابقه اولیه را پاک کند؛ اصلاحیه و علت لازم است.
@@ -4158,6 +4222,8 @@ flowchart TB
     NEWAPP["WFM / EAM / EHS / Travel & Expense / ECM / PRM / Customer Success / Revenue / IoT / Enterprise Quality [138-148]"]
     DOMAIN["Payroll / Banking / Insurance / Healthcare / Public Sector / Retail / Construction / Telecom / Utilities / Legal / Travel / Pricing / Fundraising / Franchise [150-163]"]
     INDUSTRYOPS["Advanced Manufacturing / Global Trade / Marketplace / Cold Chain / Digital Subscription / Voice of Customer / Fleet / R&D [164-172]"]
+    DOMAIN["Payroll / Banking / Insurance / Healthcare / Public Sector / Retail / Construction / Telecom / Utilities / Legal / Travel / Pricing / Fundraising / Franchise [150-163]"]
+    INDUSTRYOPS["Advanced Manufacturing / Global Trade / Marketplace / Cold Chain / Digital Subscription / Voice of Customer / Fleet / R&D [164-172]"]
   end
   subgraph VERTICAL["بسته‌های صنعتی"]
     V1["Education / Healthcare / Real Estate / Hospitality / Manufacturing [119.1-5]"]
@@ -4273,6 +4339,34 @@ flowchart LR
   BI -.-> EPM
   INT -.-> CDP
   INT -.-> IOT
+  BOOKING["Booking [118.9]"]
+  HR -.-> PAYROLL["Payroll [150]"]
+  FIN -.-> PAYROLL
+  CRM -.-> BANK["Core Banking [151]"]
+  FIN -.-> BANK
+  CRM -.-> INSURANCE["Insurance Core [152]"]
+  FIN -.-> INSURANCE
+  SERVICE -.-> HEALTH["Healthcare [153]"]
+  FIN -.-> HEALTH
+  SERVICE -.-> PUBLIC["Public Sector [154]"]
+  FIN -.-> PUBLIC
+  SALES -.-> RETAIL["Retail Operations [155]"]
+  INV -.-> RETAIL
+  CRM -.-> CONSTRUCTION["Construction [156]"]
+  FIN -.-> CONSTRUCTION
+  SALES -.-> TELECOM["Telecom OSS/BSS [157]"]
+  REV -.-> TELECOM
+  EAM -.-> UTILITIES["Utilities [158]"]
+  GEO -.-> UTILITIES
+  DOC -.-> LEGAL["Legal Practice [159]"]
+  FIN -.-> LEGAL
+  CRM -.-> TRAVEL["Travel/Tourism [160]"]
+  BOOKING -.-> TRAVEL
+  SALES -.-> PRICING["Pricing [161]"]
+  CRM -.-> NONPROFIT["Fundraising [162]"]
+  FIN -.-> NONPROFIT
+  PRM -.-> FRANCHISE["Franchise [163]"]
+  SALES -.-> FRANCHISE
   HR -.-> PAYROLL["Payroll [150]"]
   FIN -.-> PAYROLL
   CRM -.-> BANK["Core Banking [151]"]
@@ -4676,7 +4770,7 @@ flowchart TD
 - [ ] قابلیت‌های منطقه‌ای مانند Payroll، Tax، E-Invoice، Banking، Healthcare و Data Residency باید Regulatory Pack مستقل، نسخه و تاریخ اعتبار داشته باشند.
 - [ ] ماژول‌های دارای Provider بیرونی باید جایگزین، وضعیت قطع، Retry، هزینه، SLA و امکان انتقال داده داشته باشند.
 - [ ] معیارهای نصب/حذف/ارتقا و مهاجرت داده برای هر ماژول و بسته صنعتی پیش از عرضه تعریف شوند.
-- [ ] پوشش نقشه باید با Manifest و تست‌های E2E بخش ۳۲ و ۴۷ تطبیق یابد؛ صرف حضور عنوان در نمودار معیار تکمیل نیست. بخش‌های ۱۵۰ تا ۱۷۲ باید در نقشه کلان، نقشه وابستگی، ماتریس بسته‌های صنعتی و مسیرهای محصولی ردیابی شوند.
+- [ ] پوشش نقشه باید با Manifest و تست‌های E2E بخش ۳۲ و ۴۷ تطبیق یابد؛ صرف حضور عنوان در نمودار معیار تکمیل نیست. بخش‌های ۱۵۰ تا ۱۷۲ باید در نقشه کلان، نقشه وابستگی، ماتریس بسته‌های صنعتی و مسیرهای محصولی ردیابی شوند. بخش‌های ۱۵۰ تا ۱۷۲ باید در نقشه کلان، نقشه وابستگی، ماتریس بسته‌های صنعتی و مسیرهای محصولی ردیابی شوند.
 
 **معیار خروج:** هیچ ماژول یا بسته‌ای بدون مالک محصول، دامنه، مرز، وابستگی، نقش، داده، سناریوی کامل، تست پذیرش و سیاست فعال‌سازی وارد کاتالوگ قابل عرضه نشود. تمام قابلیت‌های جدید این نسخه تا زمان پیاده‌سازی و تست، انجام‌نشده باقی می‌مانند.
 
