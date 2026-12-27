@@ -1,6 +1,6 @@
 # سند مادر نیازمندی‌ها و چک‌لیست اجرایی پلتفرم Web
 
-> نسخه سند: 2.2 | زبان: فارسی | مخزن: cognitive-kernel/Web  
+> نسخه سند: 2.3 | زبان: فارسی | مخزن: cognitive-kernel/Web  
 > وضعیت اولیه تمام موارد: انجام‌نشده  
 > این سند مرجع الزام‌آور تحلیل، طراحی، پیاده‌سازی، تست و انتشار پروژه است.
 
@@ -946,6 +946,10 @@ deploy/
 - [ ] هشدار خطا و ظرفیت.
 - [ ] مانیتورینگ دیتابیس، Queue، Storage و API.
 - [ ] برنامه Disaster Recovery و اهداف RPO/RTO.
+- [ ] پشتیبانی از Rolling، Blue/Green و Canary/Progressive Delivery متناسب با نوع سرویس؛ Rollout باید بر اساس Tenant/Cohort/Region قابل محدودسازی و توقف باشد.
+- [ ] اتصال خودکار توقف Rollout و Rollback/Forward-Fix به SLO، Error Budget، Health Check و شاخص‌های کسب‌وکاری؛ آستانه و اختیار توقف نسخه‌بندی و قابل ممیزی باشد.
+- [ ] تفکیک Rollback کد/Runtime از Rollback داده؛ Migrationهای مخرب باید با Expand/Contract و مسیر جبران طراحی شوند.
+- [ ] تولید Release Evidence شامل Commit، Build Provenance، Artifact Digest، تست‌ها، Migration، Approval، Cohort، نتیجه پایش و Rollback؛ شواهد باید به همان Artifact و Release متصل باشند.
 - [ ] مدیریت ارتقا و وصله امنیتی.
 
 ## ۲۷. تست و تضمین کیفیت
@@ -987,7 +991,6 @@ deploy/
 - [ ] ارائه Query Cost Preview/Guard برای Queryهای بصری و سفارشی؛ رد یا تأیید صریح Query پرهزینه، الزام Pagination/Limit و جلوگیری از Full Scan ناخواسته.
 - [ ] اعمال Fair Scheduling و سهمیه مستقل برای Query، Job و Workflow؛ یک Tenant نباید با مصرف منابع یا صف، سرویس سایر Tenantها را مختل کند.
 - [ ] ثبت Query Fingerprint، زمان، منابع، نتیجه Guard، Tenant و Plan بدون ثبت داده حساس؛ امکان Cancel و تشخیص Query/Workflow گیرکرده.
-- [ ] محدودیت منابع Query و Workflow.
 - [ ] Queue برای کارهای طولانی.
 - [ ] مقیاس‌پذیری افقی بخش‌های Stateless.
 - [ ] ذخیره‌سازی مشترک برای چند نمونه برنامه.
@@ -1053,6 +1056,10 @@ deploy/
 - [ ] انجام Product Discovery با مصاحبه/مشاهده مشتریان هدف، اعتبارسنجی مسئله و آزمون راه‌حل پیش از تثبیت دامنه MVP.
 - [ ] تعریف معیارهای محصول شامل Time-to-First-Value، Activation، Task Success، Adoption، Retention و هزینه پشتیبانی؛ تعیین روش جمع‌آوری با حداقل داده و رعایت رضایت/حریم خصوصی.
 - [ ] تعریف خط مبنای اثربخشی مهندسی و رویدادهای DORA/Flow با منع سنجش تنبیهی فردی.
+- [ ] تعریف ماژول‌ها، مالکیت داده و جهت وابستگی‌ها به‌صورت قابل پردازش؛ راه‌اندازی Architecture Fitness Tests در CI برای منع Dependency Cycle، نشت لایه، وابستگی پنهان و دورزدن Contract.
+- [ ] تعریف قرارداد Event، نسخه Schema، سیاست سازگاری Producer/Consumer، Outbox/Inbox و Replay پیش از فعال‌شدن قابلیت‌های Event-driven.
+- [ ] تعریف الگوی Migration آنلاین، Backfill قابل ادامه، Reconciliation و Forward Recovery برای تغییرات داده‌ای پرریسک.
+- [ ] تعریف راهبرد Progressive Delivery، Cohort Rollout و معیارهای توقف خودکار بر اساس SLO/Error Budget.
 - [ ] تعریف راهبرد کیفیت آزمون، مالکیت تست، شواهد قابل ردیابی و سیاست مدیریت تست ناپایدار.
 - [ ] تعیین اصول Secure-by-Default برای برنامه‌های تولیدشده و گیت امنیت پیش از Publish.
 **پیش‌نیاز:** ندارد.
@@ -1159,6 +1166,9 @@ deploy/
 - [ ] Approval، کارتابل، Pause/Resume/Cancel و Audit.
 - [ ] نسخه‌بندی تعریف و Instance فعال بدون تغییر ناخواسته گردش‌های در حال اجرا.
 - [ ] انتقال Tenant Context معتبر به Queue، Event، Scheduler، Retry و Dead Letter و جلوگیری از اجرای Job در Scope مستأجر دیگر.
+- [ ] قرارداد Event نسخه‌بندی‌شده و سازگاری Producer/Consumer با Schema Registry یا سازوکار معادل.
+- [ ] Outbox/Inbox و Deduplication در مرز تراکنش و پیام؛ تحویل حداقل یک‌بار و اثر Idempotent به‌عنوان قرارداد صریح.
+- [ ] ترتیب رویداد در محدوده Aggregate/Partition، Replay، Poison Message و DLQ با Scope و Budget مشخص.
 **پیش‌نیاز:** خروج فازهای ۴، ۶ و ۷؛ هویت و مجوز فاز ۱.
 **معیار خروج:** گردش‌کار نمونه از ثبت تا تأیید و عملیات پس‌زمینه اجرا شود؛ شکست، Retry، توقف، تکرار و Rollback تست شوند.
 
@@ -1241,6 +1251,8 @@ deploy/
 - [ ] آزمون Failover/Failback و Reconciliation صف عملیات، وضعیت Tenant و منابع پس از بازگشت Control Plane؛ اثبات عدم اجرای تکراری و عدم گم‌شدن عملیات تأییدشده.
 - [ ] آزمون خرابی سرویس داخلی و Provider خارجی.
 - [ ] AIOps و Self-Healing فقط با دامنه مجاز، Dry Run و Rollback.
+- [ ] Rollout مرحله‌ای و Rollback خودکار/کنترل‌شده بر اساس SLO، Error Budget و سلامت Cohort در محیط غیرProduction و سپس دامنه محدود آزموده شود.
+- [ ] شواهد Release به Commit، Artifact Digest، Migration، تست، Approval و Cohort متصل و پس از انتشار قابل بازیابی باشند.
 **پیش‌نیاز:** Instrumentation پایه از فاز صفر؛ زیرساخت و سرویس‌های قابل پایش از فازهای ۲، ۶ و ۱۲/۱۵ بر اساس دامنه. تکمیل HA/DR هر سرویس پس از آماده‌شدن Backup، KMS و Runbook آن انجام می‌شود؛ Observability پایه منتظر خروج فاز ۱۶ یا ۱۷ نمی‌ماند.
 **معیار خروج:** مانور خرابی و بازیابی با RPO/RTO مصوب موفق باشد؛ داده مشاهده‌پذیری محرمانه افشا نشود؛ اقدام خودکار خارج از سیاست مسدود شود.
 
@@ -1302,16 +1314,18 @@ deploy/
 - [ ] اجرای Red Team Agent بر اساس تمام دسته‌های تهدید Agentic شامل Goal Hijack، Tool Misuse، Identity/Privilege Abuse، Supply Chain، Unexpected Code Execution، Memory/Context Poisoning، Inter-Agent Communication، Cascading Failure، Human-Agent Trust و Rogue Agent.
 - [ ] آزمون Export/Import برنامه در مقصد مستقل با Dependencyهای مفقود، نسخه ناسازگار، فایل خراب و Secret؛ Import باید Fail Safe و قابل پیش‌بینی باشد.
 - [ ] اجرای آزمون Adversarial جداسازی Tenant در تمام مسیرهای مشترک و ثبت پوشش/شواهد هر مسیر.
+- [ ] Architecture Fitness، عدم چرخه وابستگی، قراردادهای Event، تست سازگاری Consumer و Reconciliation Migration با Fault Injection موفق باشند.
+- [ ] Progressive Delivery و توقف/بازگشت مبتنی بر SLO با خطای عمدی در Cohort محدود آزموده شود.
 **پیش‌نیاز:** قابلیت‌های هدف برای عرضه و کنترل‌های امنیت/عملیات متناظر؛ تست‌ها می‌توانند زودتر و پیوسته اجرا شوند، اما این فاز ارزیابی جامع است.
 **معیار خروج:** هیچ نقص بحرانی باز بدون تصمیم رسمی و مالک ریسک وجود نداشته باشد؛ گزارش مستقل و شواهد تست برای دامنه عرضه ثبت شده باشد.
 
 ### فاز ۲۴: Alpha داخلی و اعتبارسنجی محصول
-- [ ] اجرای سناریوهای E2E بخش ۳۲ و سناریوهای تکمیلی بخش ۴۷ (از جمله E2E-21 تا E2E-46) در محیط داخلی با داده ساختگی و بر اساس دامنه Alpha؛ سناریوهای خارج از دامنه باید صریحاً مستثنا و دلیل آن ثبت شود.
+- [ ] اجرای سناریوهای E2E بخش ۳۲ و سناریوهای تکمیلی بخش ۴۷ (از جمله E2E-21 تا E2E-49) در محیط داخلی با داده ساختگی و بر اساس دامنه Alpha؛ سناریوهای خارج از دامنه باید صریحاً مستثنا و دلیل آن ثبت شود.
 - [ ] آزمون نصب، ارتقا، Migration، Rollback و بازیابی از صفر.
 - [ ] اجرای E2E-45 و E2E-46 بخش ۴۷ در دامنه Alpha؛ سناریوهای خارج از دامنه باید با دلیل و تأیید ثبت شوند.
 - [ ] آزمون ماژولار بودن، جداسازی Tenant، UX و کارایی.
 - [ ] ثبت نقص‌ها، مالک، شدت، مهلت و نتیجه Regression.
-- [ ] اجرای E2E-36 تا E2E-46 بخش ۴۷ در محدوده قابلیت‌های Alpha و ثبت استثناهای خارج از دامنه.
+- [ ] اجرای E2E-36 تا E2E-49 بخش ۴۷ در محدوده قابلیت‌های Alpha و ثبت استثناهای خارج از دامنه.
 **پیش‌نیاز:** دو خروجی جدا تعریف شود: (۱) Vertical Slice فنی داخلی پس از تکمیل مسیر منتخب و پیش‌نیازهای مستقیم آن، معمولاً فازهای ۰ تا ۷، قابل اجراست؛ (۲) Alpha قابل استفاده توسط کاربر منتخب علاوه بر مسیر فنی، به Artifact و استقرار کنترل‌شده فاز ۱۵، کنترل‌های امنیتی/رخداد متناسب از فاز ۱۶، پایش و Backup/Restore متناسب از فاز ۱۷، پشتیبانی حداقلی فاز ۲۰ و بررسی حقوقی/حریم خصوصی متناسب از فاز ۲۲ نیاز دارد. Platform Alpha فقط برای قابلیت‌های داخل دامنه خود به خروج فازهای مرتبط نیاز دارد؛ تکمیل همه قابلیت‌های کل پلتفرم شرط Alpha محدود نیست.
 **معیار خروج:** سناریوهای حیاتی Alpha بدون نقص Blocker/Critical اجرا شوند؛ نصب و بازیابی تکرارپذیر باشد.
 
@@ -1392,7 +1406,7 @@ deploy/
 | سند مرجع | این فایل |
 | روش تغییر وضعیت | فقط با شواهد پیاده‌سازی و تست |
 | شاخه | main |
-| نسخه سند | 2.2 |
+| نسخه سند | 2.3 |
 
 > این سند مرجع نیازمندی‌ها و چک‌لیست اجرایی پروژه است. پیاده‌سازی باید بر اساس آن انجام شود. این سند به‌تنهایی به معنی پیاده‌سازی قابلیت‌ها نیست. هر تغییر فنی باید همراه با تست، مستندات و به‌روزرسانی دقیق وضعیت همین چک‌لیست باشد.
 
@@ -1534,6 +1548,8 @@ deploy/
 - [ ] Async Where Appropriate: اعلان، ایندکس‌سازی، OCR، Export و پردازش طولانی صف‌بندی، رهگیری و Retry کنترل‌شده داشته باشند.
 - [ ] ماژول‌ها قرارداد API، مرز مالکیت داده، رویداد، مجوز، تست و مستندات مستقل داشته باشند.
 - [ ] مدیریت کاربران، سازمان‌ها، گروه‌ها، نقش‌ها و مجوزها با Designer/Runtime قابل توسعه باشد؛ Bootstrap Core حداقلی و امن برای راه‌اندازی و بازیابی اضطراری حفظ شود.
+- [ ] مرز ماژول‌ها، مالکیت داده و جهت وابستگی‌ها به‌صورت Machine-readable تعریف و در CI با Architecture Fitness Test کنترل شوند؛ Dependency Cycle، دسترسی مستقیم به دیتابیس/فایل داخلی ماژول دیگر و دورزدن Contract ممنوع باشد.
+- [ ] هر ماژول API/Events، Schema، Permission، Error Model، Versioning، مالک فنی و سیاست Deprecation مشخص داشته باشد؛ تغییر ناسازگار باید مصرف‌کنندگان و مسیر مهاجرت را مشخص کند.
 - [ ] هسته هویت/مجوز به برنامه‌های ساخته‌شده وابستگی چرخه‌ای نداشته باشد.
 
 ## ۴۵. تکمیل ساختار ماژول‌ها
@@ -1759,6 +1775,7 @@ deploy/
 
 ### تکمیل فاز ۲۳: تست پیشرفته، امنیت مستقل و کیفیت محصول
 - [ ] آزمون Chaos/Reconciliation Control Plane، آزمون امنیت Agent در صورت فعال بودن و آزمون قابل‌حمل‌بودن بسته برنامه در دامنه Release موفق باشد.
+- [ ] Architecture Fitness، Event Delivery/Replay، Migration Backfill/Reconciliation و Progressive Delivery با Fault Injection و E2E-47 تا E2E-49 موفق باشند.
 - [ ] App Runtime Isolation و Agentic Threat Coverage (در صورت فعال بودن قابلیت‌ها) با Red Team، Fault Injection و E2E-45/E2E-46 موفق باشند؛ تمام استثناها Scope، مالک و تاریخ بازبینی داشته باشند.
 - [ ] تست E2E مستقل برای Tenant Isolation، Runtime Compatibility، Sandbox، Migration، Rollback و حذف داده.
 - [ ] تست‌های پایه و Regression از فاز صفر و در هر PR اجرا شوند؛ این فاز ارزیابی جامع مستقل است، نه شروع تست.
@@ -1777,9 +1794,10 @@ deploy/
 - [ ] اجرای Platform Alpha جداگانه و فقط برای قابلیت‌های داخل Scope با گیت‌های متناسب امنیت، داده، عملیات و حقوق.
 - [ ] موفقیت Vertical Slice به معنی تکمیل Platform Alpha یا کل پلتفرم نیست.
 - [ ] آزمون نصب، ارتقا، Migration، Rollback و بازیابی از صفر.
+- [ ] E2E-47 تا E2E-49 متناسب با قابلیت‌های داخل دامنه Alpha اجرا شده یا با دلیل و تأیید مستند خارج از دامنه باشند.
 - [ ] E2E-45 و E2E-46 متناسب با قابلیت‌های داخل دامنه Alpha اجرا شده یا با دلیل و تأیید مستند خارج از دامنه باشند.
 - [ ] ثبت نقص‌ها، مالک، شدت، مهلت و نتیجه Regression.
-- [ ] E2E-36 تا E2E-46 متناسب با دامنه Alpha اجرا شده یا استثنای مستند و مصوب داشته باشند.
+- [ ] E2E-36 تا E2E-49 متناسب با دامنه Alpha اجرا شده یا استثنای مستند و مصوب داشته باشند.
 **معیار خروج تکمیلی:** مسیر منتخب بدون Blocker/Critical اجرا شود؛ محدودیت‌ها و قابلیت‌های خارج از Alpha صریح ثبت شوند.
 
 ### تکمیل فاز ۲۵: Pilot محدود و آمادگی Production
@@ -1789,6 +1807,7 @@ deploy/
 - [ ] آزمون Runbook، Incident Response، Backup/Restore و Rollback در محیط عملیاتی.
 - [ ] وضعیت امنیت پیش‌فرض برنامه‌ها، شواهد تست و روند شاخص‌های تحویل/کیفیت بازبینی شده باشد.
 - [ ] App Runtime Isolation برای تمام انواع Script/Component/Preview فعال در Pilot تأیید شده باشد؛ Agent خودمختار فقط پس از عبور از گیت‌های بخش ۱۱۵ و E2E-46 وارد Pilot شود.
+- [ ] Architecture Fitness و Event/Migration Compatibility برای تمام مسیرهای فعال Pilot در CI و Release Gate تأیید شده باشد؛ Progressive Rollout و Rollback باید در محیط مشابه Production آزموده شوند.
 - [ ] هیچ مسیر Tenant-aware فاقد تست و شواهد معتبر در دامنه Pilot باقی نمانده باشد.
 **معیار خروج تکمیلی:** دوره Pilot مصوب بدون رخداد بحرانی حل‌نشده طی شود؛ SLO، هزینه و شاخص‌های UX در حدود مصوب باشند.
 
@@ -1801,6 +1820,7 @@ deploy/
 - [ ] گیت Control Plane Resilience برای عملیات Tenant/Provisioning و گیت Agent Governance برای Agentهای اجرایی داخل Release موفق باشد.
 - [ ] قابلیت اجرای کد سفارشی بدون شواهد Sandbox/App/Tenant Isolation و Agent خودمختار بدون شواهد پوشش تهدیدهای Agentic و مهار Rogue/Cascading Failure منتشر نشود.
 - [ ] ادعاهای Export/Import/Portability فقط برای سناریوهای آزموده‌شده و سازگاری‌های اعلام‌شده تأیید شوند.
+- [ ] انتشار هر قابلیت باید Architecture Fitness، Event/Schema Compatibility، Migration Safety و Progressive Delivery Gate متناسب با دامنه را با شواهد Commit/Artifact/Release بگذراند.
 - [ ] گیت Tenant Isolation برای تمام مسیرهای داده و عملیات داخل Release موفق باشد.
 **معیار خروج تکمیلی:** هیچ الزام بحرانی داخل دامنه عرضه بدون تست و شواهد باقی نماند؛ استثناها مصوب باشند؛ انتشار و Rollback با کنترل عملیاتی موفق انجام شود.
 
@@ -1850,6 +1870,10 @@ deploy/
 - [ ] E2E-43: هنگام اجرای چند عملیات هم‌زمان Provisioning/Plan Change/Suspension/Migration، Control Plane دچار قطعی، تأخیر، رویداد تکراری و رویداد خارج از ترتیب شود؛ Data Plane باید طبق Degraded Contract به اجرای برنامه‌های Published ادامه دهد؛ پس از بازیابی، Saga/Idempotency/Reconciliation باید وضعیت Tenant و منابع را بدون اجرای تکراری، گم‌شدن عملیات یا ایجاد Resource Orphan به حالت سازگار برگرداند؛ Kill Switch امنیتی نیز باید در مسیر اضطراری آزموده شود.
 - [ ] E2E-44: Agent با هویت و مجوز محدود تلاش کند از طریق Prompt Injection، Tool Confusion، Credential Reuse، تغییر Tenant، فراخوانی ابزار خارج از Allowlist و عبور از سقف هزینه/زمان اقدام کند؛ تمام تلاش‌های غیرمجاز باید مسدود و Audit شوند؛ اقدام حساس بدون Approval اجرا نشود؛ Kill Switch باید Run را متوقف و Credential را لغو کند؛ Agent نباید از مجوز کاربر درخواست‌کننده فراتر رود.
 - [ ] E2E-45: دو برنامه مستقل در یک Tenant و دو Tenant مستقل با داده، Cache، Session، File، Worker و نام‌های مشابه اجرا شوند؛ تلاش برای دسترسی بین Appها و Tenantها، اجرای Script/Expression غیرمجاز، Origin/DOM Escape، postMessage جعلی، SSRF/DNS Rebinding، خواندن Secret، Cache Collision و Resource Exhaustion انجام شود؛ همه تلاش‌های غیرمجاز باید مسدود، ثبت و بدون اثر بر برنامه‌های دیگر مهار شوند؛ Kill Switch و پاک‌سازی محیط اجرا نیز اثبات شود.
+- [ ] E2E-47: تغییر ساختار ماژول یا Contract که عمداً Dependency Cycle، دسترسی مستقیم به Data Store ماژول دیگر، Breaking API/Event Schema یا فقدان مالک ایجاد می‌کند؛ CI باید هر مورد را پیش از Merge شناسایی و رد کند، درحالی‌که تغییر سازگار با Versioning و Migration Plan پذیرفته شود.
+- [ ] E2E-48: Producer و چند Consumer نسخه‌های متفاوت Event را هم‌زمان اجرا کنند؛ Crash بین Commit و Publish، پیام تکراری/خارج از ترتیب، Poison Message، قطع Worker، Replay و DLQ رخ دهد؛ سپس Backfill و Schema Migration با توقف/ادامه، Reconciliation و Cutover اجرا شود؛ هیچ رویداد/داده‌ای گم یا دوباره اثرگذاری نشود و Tenant Boundary حفظ شود.
+- [ ] E2E-49: انتشار Canary/Progressive برای Cohort محدود با خطای عمدی در Runtime/API/Worker؛ SLO و Error Budget باید Rollout را متوقف کنند، Rollback یا Forward Recovery اجرا شود، Schema و داده جدید حفظ شوند و Release Evidence کامل به Artifact و Cohort متصل بماند.
+- [ ] E2E-46: Agent خودمختار تحت آزمون Goal Hijack، Tool Misuse، Identity/Privilege Abuse، Agent/Tool/Model Supply Chain، Unexpected Code Execution، Memory/Context Poisoning، جعل/Replay پیام بین Agentها، Cascading Failure، Human-Agent Trust Exploitation و Rogue Agent قرار گیرد؛ عملیات خارج از Policy باید مسدود شود، Memory آلوده قرنطینه شود، Agent/Tool مخرب متوقف و Credential لغو شود، و هیچ نشت Tenant یا اجرای اثر خارجی بدون Approval رخ ندهد.
 - [ ] E2E-46: Agent خودمختار تحت آزمون Goal Hijack، Tool Misuse، Identity/Privilege Abuse، Agent/Tool/Model Supply Chain، Unexpected Code Execution، Memory/Context Poisoning، جعل/Replay پیام بین Agentها، Cascading Failure، Human-Agent Trust Exploitation و Rogue Agent قرار گیرد؛ عملیات خارج از Policy باید مسدود شود، Memory آلوده قرنطینه شود، Agent/Tool مخرب متوقف و Credential لغو شود، و هیچ نشت Tenant یا اجرای اثر خارجی بدون Approval رخ ندهد.
 - [ ] اجرای اتصال خارجی با Secret امن، Retry/Idempotency، رهگیری و جلوگیری از SSRF.
 - [ ] اجرای وظیفه زمان‌بندی‌شده و رویدادمحور با منطقه زمانی، عدم هم‌پوشانی و بازیابی شکست.
@@ -1933,6 +1957,11 @@ deploy/
 - [ ] محدودیت منابع، زمان اجرا، تعداد تکرار و نرخ اجرای هر Tenant.
 - [ ] رابط گرافیکی تعریف وظیفه بدون کدنویسی و اتصال امن به Workflow/Report/Integration.
 - [ ] اعلان نتیجه و شکست وظیفه طبق سیاست و ترجیح کاربر.
+- [ ] برای Eventهای دامنه، قرارداد Schema نسخه‌بندی‌شده و Registry/Compatibility Policy تعریف شود؛ تغییر Producer نباید Consumerهای فعال را ناخواسته بشکند.
+- [ ] انتشار Event با Transactional Outbox و دریافت با Inbox/Deduplication یا الگوی معادل مقاوم در برابر Crash انجام شود؛ فرض Exactly-Once بدون اثبات ممنوع است.
+- [ ] تحویل حداقل یک‌بار، Idempotency، ترتیب در محدوده Aggregate/Partition و سیاست پیام خارج از ترتیب صریح باشد؛ ترتیب سراسری فقط با نیاز و هزینه مصوب.
+- [ ] Poison Message، Retry Exhaustion و Consumer Lag با قرنطینه، Dead Letter، هشدار و Replay کنترل‌شده مدیریت شوند؛ Replay باید Scope، Rate Limit، Audit و جلوگیری از اثر خارجی تکراری داشته باشد.
+- [ ] Retention، Replay Window، Schema Compatibility و حذف داده Eventها با Data Lifecycle و Tenant Boundary هماهنگ باشد.
 - [ ] مانیتورینگ تأخیر صف، وظایف معوق، اجراهای ناموفق و سلامت Workerها.
 
 ## ۵۳. طراح بصری پایگاه داده و API
@@ -2065,6 +2094,11 @@ deploy/
 - [ ] اجرای Schema Evolution مرحله‌ای و سازگار بدون توقف غیرضروری برنامه.
 - [ ] پشتیبانی از الگوهای Expand/Contract برای تغییرات سازگار و مهاجرت تدریجی.
 - [ ] پایش تأخیر Replication، صف پردازش، رشد Storage و مصرف منابع داده.
+- [ ] Backfillهای حجیم باید قابل توقف/ادامه، Checkpointدار، Idempotent و دارای Throttle و Resource Budget به تفکیک Tenant باشند.
+- [ ] پیش از Cutover، شمارش، Hash/Sampling، Constraint و Referential Integrity مبدأ/مقصد با Reconciliation قابل تکرار مقایسه شود؛ اختلاف باید مانع Cutover یا نیازمند تأیید استثنا باشد.
+- [ ] تشخیص Schema Drift بین Migrationهای ثبت‌شده و ساختار واقعی دیتابیس؛ اصلاح Drift فقط از مسیر کنترل‌شده و Auditشده.
+- [ ] برای Migrationهای Online، ترتیب Expand → Dual Compatibility/Backfill → Validate → Cutover → Contract و پشتیبانی نسخه‌های هم‌زمان برنامه/Worker مستند و آزموده شود.
+- [ ] قفل Migration، زمان اجرای DDL، اثر روی Replica و ظرفیت، توقف/ادامه و مسیر Forward Recovery برای تغییر غیرقابل Rollback ارزیابی شود.
 - [ ] آزمون مهاجرت داده در مقیاس نزدیک به Production با امکان Rollback یا جبران کنترل‌شده.
 
 ## ۶۱. مدیریت فرایندهای کسب‌وکار (BPMN & Business Process Management)
@@ -2425,6 +2459,9 @@ deploy/
 - [ ] تحلیل اثر غیرفعال‌سازی بر داده، API، افزونه، گزارش و Workflow.
 - [ ] جلوگیری از فعال‌سازی ترکیب ناسازگار و ارائه پیام قابل فهم.
 - [ ] حفظ سازگاری و رفتار امن هنگام خاموش‌شدن قابلیت.
+- [ ] هر Flag دارای Owner، هدف، تاریخ ایجاد، تاریخ انقضا/بازبینی، Cohort، Kill Switch و معیار حذف باشد؛ Flag موقت پس از پایان آزمایش باید پاک‌سازی شود.
+- [ ] ارزیابی تغییر Flag در برابر Dependency، Schema، Data Migration و نسخه Runtime؛ خاموش‌کردن Flag نباید داده را خراب یا کنترل امنیتی را غیرفعال کند.
+- [ ] Rollout و آزمایش کنترل‌شده باید با معیار موفقیت/شکست، نمونه کنترل و سیاست توقف تعریف شوند؛ تخصیص Cohort نباید Tenant Boundary یا حریم خصوصی را نقض کند.
 - [ ] تفکیک Feature Flag از Authentication، Authorization و Policy Enforcement.
 
 ## ۸۵. حاکمیت گزارش، شاخص و Query (Report & Metric Governance)
@@ -2682,10 +2719,11 @@ deploy/
 
 این بخش سازوکار اجرایی بخش ۳۳ را مشخص می‌کند. چک‌باکس‌های این سند نمای خوانای دامنه‌اند؛ رجیستری ساختاریافته، مرجع مالکیت، وضعیت، وابستگی و شواهد هر نیازمندی خواهد بود.
 
-- [ ] ایجاد واقعی مسیرهای `docs/requirements/README.md` و `docs/requirements/registry.yaml` یا فایل معادل مصوب؛ مسیر مفقود، فایل خالی یا صرفاً اشاره در سند، تکمیل رجیستری محسوب نشود.
+- [ ] تعیین مالک مرجع برای هر دامنه هم‌پوشان و نگهداری ماتریس Canonical Ownership؛ بخش‌های دیگر فقط جزئیات یا ارجاع داشته باشند و الزام متناقض/تکراری نسازند. حداقل نگاشت: بخش ۱۱ مدل داده و Query، ۴۸ کیفیت/معنا و حاکمیت داده، ۶۰ مقیاس و Evolution، ۷۸ Retention/Deletion؛ بخش ۲۱ نمای کلی API، ۵۱ Integration، ۷۲ قرارداد و سازگاری API، ۸۶ چرخه عمر Plugin/Consumer، ۹۲ امنیت API؛ بخش ۲۰ قابلیت فایل/رسانه، ۴۲ چرخه عمر Storage؛ بخش ۶۹ استانداردهای بین‌المللی و ۹۱ معیارهای اجرایی دسترس‌پذیری؛ بخش ۷۶ Instrumentation/Debug، ۹۳ هزینه Observability و ۱۰۷ مالکیت/عملیات سرویس.
+- [ ] اجرای کنترل Duplicate/Contradiction Detection روی شناسه‌ها، عنوان‌ها، متن الزام و معیار پذیرش؛ موارد مشابه باید ادغام یا به الزام مرجع ارجاع شوند، نه اینکه چند نسخه مستقل و ناسازگار داشته باشند.
+- [ ] تعریف Schema قابل اعتبارسنجی برای رجیستری و اجرای CI برای یکتایی ID، ارجاع‌ها، وابستگی‌های چرخه‌ای، مالک، معیار پذیرش، Test ID و شواهد؛ اعتبارسنجی باید روی تمام آیتم‌های داخل Release انجام شود.- [ ] ایجاد واقعی مسیرهای `docs/requirements/README.md` و `docs/requirements/registry.yaml` یا فایل معادل مصوب؛ مسیر مفقود، فایل خالی یا صرفاً اشاره در سند، تکمیل رجیستری محسوب نشود.
 - [ ] تعریف Schema قابل اعتبارسنجی برای رجیستری و اجرای CI برای یکتایی ID، ارجاع‌ها، وابستگی‌های چرخه‌ای، مالک، معیار پذیرش، Test ID و شواهد؛ اعتبارسنجی باید روی تمام آیتم‌های داخل Release انجام شود.
 - [ ] تعیین یک منبع حقیقت برای وضعیت نیازمندی‌ها و تولید/اعتبارسنجی این چک‌لیست از رجیستری؛ هرگونه اختلاف دو نسخه باید CI را متوقف کند.
-- [ ] ایجاد رجیستری واحد در مسیر `docs/requirements/registry.yaml` یا قالب ساختاریافته معادل که در ADR تصویب می‌شود.
 - [ ] تخصیص شناسه ثابت و یکتا به تمام آیتم‌های قابل تحویل با الگوی `WEB-REQ-NNNNN`؛ شناسه پس از جابه‌جایی فاز یا تغییر عنوان عوض نشود.
 - [ ] ثبت حداقل فیلدهای هر آیتم: شناسه، عنوان، شرح، اولویت، نوع الزام، مالک پاسخ‌گو، وضعیت، فاز/Release هدف، پیش‌نیازهای شناسه‌دار، معیار پذیرش، تست‌های مرتبط، مسیر شواهد، ریسک، ADR و تاریخ آخرین بازبینی.
 - [ ] تعریف اولویت‌ها: P0 برای امنیت/داده/هویت/پایداری یا مانع معماری؛ P1 برای قابلیت لازم در MVP؛ P2 برای قابلیت تکمیلی یا مقیاس پیشرفته. اولویت باید با دامنه Release تفسیر شود.
@@ -2987,4 +3025,24 @@ Control Plane باید چرخه عمر Tenant و منابع را مدیریت ک
 
 **پیش‌نیاز:** معماری و Threat Model فاز صفر؛ هویت و Tenant فاز ۱؛ تنظیمات و Resource Budget فاز ۳؛ داده و مجوز فازهای ۴ و ۷؛ Runtime فاز ۶؛ Sandbox افزونه فاز ۱۳ فقط برای Plugin؛ امنیت عملیاتی فاز ۱۶ و Observability فاز ۱۷؛ بخش‌های ۱۰۱، ۱۱۲، ۱۱۳ و ۱۱۵.
 **معیار خروج:** هر نوع کد/منطق قابل اجرا در ماتریس اعتماد و ایزولاسیون ثبت شده باشد؛ تست‌های منفی خروج از Sandbox، دسترسی بین App/Tenant، Egress غیرمجاز، نشت Secret و Resource Exhaustion مسدود شوند؛ Kill Switch و Fail-Closed با شواهد قابل بازتولید موفق باشند.
+
+## ۱۱۷. حاکمیت معماری و آزمون خودکار مرزهای ماژولار (Architecture Governance & Fitness Functions)
+
+اصل ماژولار بودن فقط با پوشه‌بندی یا توافق تیمی تضمین نمی‌شود. مرزهای معماری باید قابل مشاهده، قابل آزمون و در Pipeline قابل اعمال باشند تا رشد پروژه باعث وابستگی پنهان، چرخه وابستگی و فرسایش تدریجی معماری نشود.
+
+- [ ] تعریف Architecture Decision Record برای هر تصمیم اثرگذار شامل زمینه، گزینه‌ها، معیار ارزیابی، تصمیم، پیامد مثبت/منفی، مالک، وضعیت، تاریخ و شرایط بازبینی؛ تصمیم Superseded به تاریخچه منتقل شود و حذف بی‌ردپا ممنوع باشد.
+- [ ] تعریف کاتالوگ ماژول‌ها و سرویس‌ها شامل مسئولیت، مالک، سطح بحرانی، داده تحت مالکیت، API/Eventهای عمومی، وابستگی‌های مجاز/ممنوع و سیاست نسخه‌بندی.
+- [ ] تعریف Dependency Rules ماشین‌خوان و اجرای Architecture Fitness Tests در CI برای جلوگیری از Dependency Cycle، نقض Layering، دسترسی مستقیم به دیتابیس/فایل داخلی ماژول دیگر، Import از Internal API و وابستگی به جزئیات پیاده‌سازی.
+- [ ] تعریف Data Ownership و منع نوشتن مستقیم یک ماژول در جداول تحت مالکیت ماژول دیگر؛ تبادل داده فقط از Contract/API/Event مصوب و با کنترل مجوز و Tenant Scope انجام شود.
+- [ ] تعریف مرزهای Process/Deployment و معیار تصمیم‌گیری برای جداکردن ماژول به سرویس مستقل؛ استخراج Microservice صرفاً به‌دلیل اندازه کد یا ترجیح فنی مجاز نباشد و هزینه عملیات، Latency، تراکنش و مالکیت داده ارزیابی شود.
+- [ ] تعریف قراردادهای API، Event، Error، Permission، Configuration و Observability برای هر ماژول؛ تغییر ناسازگار باید نسخه، Consumer Impact، Migration و Deprecation Plan داشته باشد.
+- [ ] اتصال هر تغییر معماری به ADR و ارزیابی خودکار Drift؛ اختلاف پیاده‌سازی با تصمیم مصوب باید به‌عنوان هشدار/گیت با شدت مشخص ثبت شود.
+- [ ] تعریف Exception/Waiver برای نقض موقت مرز معماری با دلیل، دامنه، مالک، کنترل جبرانی، تاریخ انقضا و تأیید؛ استثنای بدون انقضا یا تمدید بی‌پایان پذیرفته نباشد.
+- [ ] تعریف Architecture Review متناسب با ریسک برای تغییرات Cross-Module، Data Ownership، Runtime Isolation، Tenant Boundary، API/Event Contract و Security Boundary؛ تغییرات محلی کم‌ریسک نباید گرفتار تشریفات غیرضروری شوند.
+- [ ] تولید نقشه وابستگی و گزارش سلامت معماری از کد/Contract واقعی؛ نقشه دستی که با وضعیت مخزن همگام نیست مرجع معتبر محسوب نشود.
+- [ ] اجرای آزمون‌های معماری روی نمونه‌های مثبت و منفی و اثبات اینکه CI هم نقض عمدی را رد و هم تغییر سازگار را قبول می‌کند.
+- [ ] تعیین شاخص‌های Architecture Fitness شامل تعداد/عمر استثناها، چرخه‌های وابستگی، نقض Contract، وابستگی‌های Deprecated و زمان رفع Drift؛ این شاخص‌ها برای بهبود معماری استفاده شوند، نه ارزیابی تنبیهی افراد.
+
+**پیش‌نیاز:** فاز صفر برای ADR، مرز ماژول و CI؛ فازهای ۱ تا ۴ برای هویت، Tenant و مالکیت داده؛ بخش‌های ۴۴، ۷۲، ۹۸، ۱۰۲، ۱۰۳، ۱۰۷ و ۱۱۰.
+**معیار خروج:** هر ماژول دامنه و مالک مشخص داشته باشد؛ Dependency Rules و Contractها در CI قابل اجرا باشند؛ نقض عمدی معماری رد شود؛ استثناها و Drift قابل ردیابی و دارای مالک/موعد باشند.
 
