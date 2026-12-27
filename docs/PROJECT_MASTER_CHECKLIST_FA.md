@@ -1330,13 +1330,13 @@ deploy/
 **معیار خروج:** هیچ نقص بحرانی باز بدون تصمیم رسمی و مالک ریسک وجود نداشته باشد؛ گزارش مستقل و شواهد تست برای دامنه عرضه ثبت شده باشد.
 
 ### فاز ۲۴: Alpha داخلی و اعتبارسنجی محصول
-- [ ] اجرای سناریوهای E2E بخش ۳۲ و سناریوهای تکمیلی بخش ۴۷ (از جمله E2E-21 تا E2E-75) در محیط داخلی با داده ساختگی و بر اساس دامنه Alpha؛ سناریوهای خارج از دامنه باید صریحاً مستثنا و دلیل آن ثبت شود.
+- [ ] اجرای سناریوهای E2E بخش ۳۲ و سناریوهای تکمیلی بخش ۴۷ (از جمله E2E-21 تا E2E-107) در محیط داخلی با داده ساختگی و بر اساس دامنه Alpha؛ سناریوهای خارج از دامنه باید صریحاً مستثنا و دلیل آن ثبت شود.
 - [ ] آزمون نصب، ارتقا، Migration، Rollback و بازیابی از صفر.
 - [ ] اجرای E2E-45 و E2E-46 بخش ۴۷ در دامنه Alpha؛ سناریوهای خارج از دامنه باید با دلیل و تأیید ثبت شوند.
 - [ ] آزمون ماژولار بودن، جداسازی Tenant، UX و کارایی.
 - [ ] اجرای حداقل یک جریان کسب‌وکاری کامل برای هر ماژول انتخاب‌شده در Alpha؛ نمایش صفحات و فرم‌ها به‌تنهایی معیار پذیرش ماژول نیست.
 - [ ] ثبت نقص‌ها، مالک، شدت، مهلت و نتیجه Regression.
-- [ ] اجرای E2E-36 تا E2E-75 بخش ۴۷ در محدوده قابلیت‌های Alpha و ثبت استثناهای خارج از دامنه.
+- [ ] اجرای E2E-36 تا E2E-107 بخش ۴۷ در محدوده قابلیت‌های Alpha و ثبت استثناهای خارج از دامنه.
 **پیش‌نیاز:** دو خروجی جدا تعریف شود: (۱) Vertical Slice فنی داخلی پس از تکمیل مسیر منتخب و پیش‌نیازهای مستقیم آن، معمولاً فازهای ۰ تا ۷، قابل اجراست؛ (۲) Alpha قابل استفاده توسط کاربر منتخب علاوه بر مسیر فنی، به Artifact و استقرار کنترل‌شده فاز ۱۵، کنترل‌های امنیتی/رخداد متناسب از فاز ۱۶، پایش و Backup/Restore متناسب از فاز ۱۷، پشتیبانی حداقلی فاز ۲۰ و بررسی حقوقی/حریم خصوصی متناسب از فاز ۲۲ نیاز دارد. Platform Alpha فقط برای قابلیت‌های داخل دامنه خود به خروج فازهای مرتبط نیاز دارد؛ تکمیل همه قابلیت‌های کل پلتفرم شرط Alpha محدود نیست.
 **معیار خروج:** سناریوهای حیاتی Alpha بدون نقص Blocker/Critical اجرا شوند؛ نصب و بازیابی تکرارپذیر باشد.
 
@@ -1353,7 +1353,7 @@ deploy/
 - [ ] تأیید App Runtime Isolation و Sandbox برای تمام انواع Script/Component/Preview فعال در دامنه Pilot.
 - [ ] در صورت فعال بودن Agent خودمختار، تأیید پوشش تهدیدهای Agentic و آزمون مهار Agent مخرب/ازکنترل‌خارج‌شده پیش از Pilot.
 - [ ] تأیید ماتریس Tenant Boundary، پوشش تست Cross-Tenant و کنترل دسترسی Support/Admin پیش از ورود Tenant واقعی.
-- [ ] تأیید E2E-50 تا E2E-75 متناسب با ماژول‌های داخل دامنه و Capability Manifest برای اثبات اینکه قابلیت‌های اختیاری خارج از Scope، پیش‌نیاز پنهان مسیرهای اصلی Pilot نیستند.
+- [ ] تأیید E2E-50 تا E2E-107 متناسب با ماژول‌های داخل دامنه و Capability Manifest برای اثبات اینکه قابلیت‌های اختیاری خارج از Scope، پیش‌نیاز پنهان مسیرهای اصلی Pilot نیستند.
 - [ ] تأیید صحت داده و گردش کامل هر ماژول کسب‌وکاری Pilot، شامل حالت‌های خطا، لغو، اصلاح، بازپرداخت/مرجوعی در صورت ارتباط و گزارش‌گیری؛ ماژول صرفاً نمایشی یا ناقص نباید به‌عنوان آماده عرضه معرفی شود.
 **پیش‌نیاز:** خروج فاز ۲۴ و گیت‌های امنیت، عملیات، داده و حقوق متناسب با قابلیت‌های Pilot.
 **معیار خروج:** دوره Pilot مصوب بدون رخداد حل‌نشده بحرانی طی شود؛ SLO و شاخص‌های UX/هزینه در حدود مصوب باشند.
@@ -2191,6 +2191,22 @@ deploy/
 - [ ] E2E-90: بسته خودرو از VIN و موجودی خودرو/قطعه تا فروش/رزرو، تعمیرگاه، Work Order، Warranty، Recall و تاریخچه خدمت اجرا شود.
 - [ ] E2E-91: بسته داروسازی از Batch/Serial و تولید تا QC، Release، زنجیره سرد، انحراف، CAPA، Recall و Audit Trail اجرا شود؛ نسخه/امضا/شواهد و الزامات اعتبارسنجی کنترل شوند.
 - [ ] E2E-92: بسته رسانه از تولید/بازبینی محتوا تا حقوق و مجوز، انتشار چندکاناله، Paywall/اشتراک، تبلیغ، Royalty و آرشیو حقوقی اجرا شود.
+
+- [ ] E2E-93: Payroll: حضور/مرخصی/اضافه‌کاری از HR/WFM تا محاسبه، کنترل، تأیید، پرداخت، اصلاحیه، سند مالی و گزارش قانونی؛ اجرای مجدد نباید پرداخت تکراری ایجاد کند.
+- [ ] E2E-94: بانکداری: KYC تا حساب/تسهیلات، قسط، پرداخت، Settlement، مغایرت، برگشت و AML Case؛ دفتر مالی و گزارش نظارتی تطبیق‌پذیر باشد.
+- [ ] E2E-95: بیمه: Underwriting تا Policy، الحاقیه، Premium، Claim، ذخیره، پرداخت/بازیافت و گزارش؛ نسخه نرخ و شواهد تصمیم حفظ شود.
+- [ ] E2E-96: سلامت: پذیرش تا نوبت/ارجاع، خدمت، اتصال LIS/RIS/PACS، Claim بیمه، صورتحساب و تسویه؛ Consent و دسترسی اضطراری Audit شود.
+- [ ] E2E-97: دولت: درخواست تا بررسی، بازرسی، تصمیم، مجوز یا Grant، اعتراض، پرداخت/استرداد و بایگانی؛ مهلت و امضای معتبر کنترل شود.
+- [ ] E2E-98: خرده‌فروشی: Assortment/قیمت تا تخصیص شعبه، POS/Online، رزرو، تحویل/مرجوعی، مغایرت صندوق و سودآوری شعبه.
+- [ ] E2E-99: ساخت‌وساز: BOQ/قرارداد تا Baseline، پیشرفت، صورت‌وضعیت، Change Order، Claim، پرداخت، HSE و تحویل.
+- [ ] E2E-100: مخابرات: سفارش سرویس تا Provisioning، Activation، Mediation، Rating/Charging، Billing، پرداخت و Trouble Ticket.
+- [ ] E2E-101: خدمات شهری: مشترک/کنتور تا قرائت، تعرفه، قبض، اعتراض، رخداد شبکه، اعزام و تطبیق Meter/GIS/Work Order/Billing.
+- [ ] E2E-102: حقوقی: Intake تا Conflict Check، Matter، Deadline، سند/ادله، Time Entry، هزینه، صورتحساب و بستن امن پرونده.
+- [ ] E2E-103: گردشگری: رزرو چندجزئی تا تأمین‌کننده، Voucher، تغییر/لغو، No-show، Refund و Settlement کمیسیون.
+- [ ] E2E-104: قیمت‌گذاری: نسخه قیمت/Promotion تا Quote، Order، Invoice، Rebate و Margin؛ تغییرات تاریخی قابل بازسازی و Audit باشد.
+- [ ] E2E-105: خیریه: Campaign تا Donation، Restricted Fund، Grant Award، پرداخت، گزارش مصرف/اثر و تطبیق مالی.
+- [ ] E2E-106: فرانچایز: Franchisee تا قرارداد، افتتاح، آموزش، سفارش/فروش، Royalty، بازرسی و خاتمه با جداسازی داده.
+- [ ] E2E-107: تولید: BOM/تقاضا تا Finite Scheduling، Dispatch، توقف، مصرف مواد، OEE، کیفیت حین تولید، Genealogy و بهای تولید.
 
 ## ۴۸. حاکمیت و کیفیت داده (Data Governance)
 - [ ] تعیین مالک فنی و کسب‌وکاری هر Entity، جدول، فیلد و مجموعه‌داده.
@@ -4140,6 +4156,8 @@ flowchart TB
     PRODUCT["PLM / QMS / MES / POS / Subscription / Rental / Loyalty / LMS / Events / Workplace [124-127]"]
     ADVANCED["Supply Chain / PIM / CPQ / Sourcing / CLM / Field Service / EPM / Treasury / Tax [130-134]"]
     NEWAPP["WFM / EAM / EHS / Travel & Expense / ECM / PRM / Customer Success / Revenue / IoT / Enterprise Quality [138-148]"]
+    DOMAIN["Payroll / Banking / Insurance / Healthcare / Public Sector / Retail / Construction / Telecom / Utilities / Legal / Travel / Pricing / Fundraising / Franchise [150-163]"]
+    INDUSTRYOPS["Advanced Manufacturing / Global Trade / Marketplace / Cold Chain / Digital Subscription / Voice of Customer / Fleet / R&D [164-172]"]
   end
   subgraph VERTICAL["بسته‌های صنعتی"]
     V1["Education / Healthcare / Real Estate / Hospitality / Manufacturing [119.1-5]"]
@@ -4163,9 +4181,12 @@ flowchart TB
   MDM --> ADVANCED
   MDM --> NEWAPP
   COMMON -. "مصرف بر اساس Capability و دامنه فعال" .-> APP
-  APP --> VERTICAL
+  APP --> DOMAIN
+  APP --> INDUSTRYOPS
+  DOMAIN --> VERTICAL
+  INDUSTRYOPS --> VERTICAL
   COMMON --> GALLERY
-  VERTICAL --> GALLERY
+  GALLERY -. "کشف و نصب بسته‌ها" .-> VERTICAL
   AUTHOR --> GALLERY
   GOVERN -. "کنترل سراسری؛ نه وابستگی عملیاتی همه ماژول‌ها" .-> P
   GOVERN -.-> AUTHOR
@@ -4222,7 +4243,7 @@ flowchart LR
   WF --> HR
   DOC --> SOURCING
   CRM -.-> CDP
-  CRM --> CS
+  CRM -.-> CS
   SALES --> CPQ
   SALES --> REV
   BUY --> SOURCING
@@ -4233,8 +4254,8 @@ flowchart LR
   FIN --> REV
   HR --> WFM
   HR --> EXP
-  ASSET --> EAM
-  EAM --> EHS
+  ASSET -.-> EAM
+  EAM -.-> EHS
   EAM --> FIELD
   EAM -.-> IOT
   EHS -.-> IOT
@@ -4252,6 +4273,33 @@ flowchart LR
   BI -.-> EPM
   INT -.-> CDP
   INT -.-> IOT
+  HR -.-> PAYROLL["Payroll [150]"]
+  FIN -.-> PAYROLL
+  CRM -.-> BANK["Core Banking [151]"]
+  FIN -.-> BANK
+  CRM -.-> INSURANCE["Insurance Core [152]"]
+  FIN -.-> INSURANCE
+  SERVICE -.-> HEALTH["Healthcare [153]"]
+  FIN -.-> HEALTH
+  SERVICE -.-> PUBLIC["Public Sector [154]"]
+  FIN -.-> PUBLIC
+  SALES -.-> RETAIL["Retail Operations [155]"]
+  INV -.-> RETAIL
+  CRM -.-> CONSTRUCTION["Construction [156]"]
+  FIN -.-> CONSTRUCTION
+  SALES -.-> TELECOM["Telecom OSS/BSS [157]"]
+  REV -.-> TELECOM
+  EAM -.-> UTILITIES["Utilities [158]"]
+  GEO -.-> UTILITIES
+  DOC -.-> LEGAL["Legal Practice [159]"]
+  FIN -.-> LEGAL
+  CRM -.-> TRAVEL["Travel/Tourism [160]"]
+  CRM -.-> PRICING["Pricing [161]"]
+  SALES -.-> PRICING
+  CRM -.-> NONPROFIT["Fundraising [162]"]
+  FIN -.-> NONPROFIT
+  PRM -.-> FRANCHISE["Franchise [163]"]
+  SALES -.-> FRANCHISE
 ```
 
 ### ۱۳۶.۳. نقشه بسته‌های صنعتی و اجزای مصرفی
@@ -4325,7 +4373,7 @@ flowchart LR
 | عملیات فناوری و حاکمیت | ۱۲۲، ۱۲۳ | ITSM/ESM و GRC |
 | محصول، تولید و درآمد | ۱۲۴ تا ۱۲۶ | PLM/QMS/MES، POS/Subscription، LMS/Event |
 | بهره‌وری و ارتباطات | ۱۲۷، ۱۲۸ | Workplace و Contact Center |
-| قابلیت‌های تخصصی و تکمیلی | ۱۳۰ تا ۱۴۸ | Supply Chain تا Cross-Industry Quality |
+| قابلیت‌های تخصصی و تکمیلی | ۱۳۰ تا ۱۷۲ | Supply Chain، ماژول‌های سازمانی و صنعتی، تجارت جهانی، بازارگاه، زنجیره سرد، اشتراک دیجیتال، تجربه مشتری، ناوگان و R&D |
 | نقشه وابستگی و ترتیب اجرا | ۱۳۶، ۱۴۹ | نمودار کلان، گراف وابستگی و ترتیب لایه‌ای |
 
 این جدول برای جلوگیری از گم‌شدن دامنه‌های سند است؛ بخش‌های حاکمیتی و مهندسی در نقشه به‌عنوان کنترل سراسری نمایش داده می‌شوند، نه ماژول کسب‌وکاری قابل فعال‌سازی. ردیابی هر الزام اجرایی همچنان باید با شناسه Requirement در رجیستری بخش ۱۰۲ انجام شود.
@@ -4599,7 +4647,7 @@ flowchart TD
   L --> O
   M --> O
   N --> O
-  O --> P["۱۱. Solution Gallery / Install / Upgrade [121]"]
+  O --> P["۱۳. Solution Gallery / Install / Upgrade [121]"]
   Q["Security / Privacy / Tenant Isolation / SLO / Accessibility"] -. "گیت سراسری در همه مراحل" .-> A
   Q -.-> D
   Q -.-> F
@@ -4613,7 +4661,7 @@ flowchart TD
 | CRM / CDP / Customer Success | CRM مالک عملیات فروش و تعامل؛ CDP مالک Profile/Identity/Consent یکپارچه؛ Customer Success مالک Adoption/Health/Renewal |
 | Asset / ITAM / EAM / Inventory | Asset پایه هویت دارایی؛ ITAM دارایی فناوری و CMDB؛ EAM دارایی فیزیکی و نگهداری؛ Inventory مالک موجودی قابل مصرف/فروش |
 | CMS / File Manager / ECM / CLM | CMS مالک انتشار؛ File Manager مالک Blob/Storage؛ ECM مالک Records و Retention؛ CLM مالک تعهدات و چرخه قرارداد |
-| QMS / GRC / EHS | QMS مالک کیفیت و CAPA؛ GRC مالک ریسک/کنترل/انطباق؛ EHS مالک خطر و رخداد ایمنی/محیطی |
+| QMS / GRC / EHS | QMS مالک کیفیت و CAPA؛ GRC مالک ریسک/کنترل/انطباق؛ EHS مالک خطر و رخداد ایمنی/محیطی |\n| HR / WFM / Payroll | HR مالک پرونده؛ WFM مالک برنامه و کارکرد؛ Payroll مالک محاسبه و پرداخت حقوق |\n| Commerce / Retail / Pricing / Marketplace | Commerce مالک سفارش؛ Retail مالک عملیات شعبه؛ Pricing مالک سیاست قیمت؛ Marketplace مالک چندفروشنده و تسویه |\n| Finance / Banking / Insurance / Utilities Billing | Finance مالک دفتر عمومی؛ Banking مالک حساب/تسهیلات؛ Insurance مالک Policy/Claim؛ Utilities مالک Meter-to-Cash |\n| Project / Construction / Legal Matter | Project مالک کار عمومی؛ Construction مالک BOQ/صورت‌وضعیت؛ Legal Matter مالک پرونده محرمانه و مهلت |\n| Booking / Travel Ops / Travel & Expense | Booking مالک ظرفیت؛ Travel Ops مالک سفر/اقامت؛ T&E مالک سفر کاری کارکنان |\n| Subscription / Revenue / Pricing | Subscription مالک entitlement؛ Pricing مالک قیمت؛ Revenue مالک Rating/Billing/Recognition |
 | Platform Billing / Application Billing / Revenue | Platform Billing مالک صورتحساب پلتفرم؛ Application Billing مالک درآمد برنامه مشتری؛ Revenue Management مالک Rating/Recognition/Incentive |
 | BI / Data Platform / Process Mining | BI مالک گزارش و شاخص؛ Data Platform مالک Pipeline/Storage/Semantic/Data Product؛ Process Mining مالک تحلیل جریان واقعی فرایند |
 | HR / WFM / LMS | HR مالک پرونده کارمند؛ WFM مالک ظرفیت و زمان‌بندی کار؛ LMS مالک آموزش و یادگیری |
@@ -4628,6 +4676,259 @@ flowchart TD
 - [ ] قابلیت‌های منطقه‌ای مانند Payroll، Tax، E-Invoice، Banking، Healthcare و Data Residency باید Regulatory Pack مستقل، نسخه و تاریخ اعتبار داشته باشند.
 - [ ] ماژول‌های دارای Provider بیرونی باید جایگزین، وضعیت قطع، Retry، هزینه، SLA و امکان انتقال داده داشته باشند.
 - [ ] معیارهای نصب/حذف/ارتقا و مهاجرت داده برای هر ماژول و بسته صنعتی پیش از عرضه تعریف شوند.
-- [ ] پوشش نقشه باید با Manifest و تست‌های E2E بخش ۳۲ و ۴۷ تطبیق یابد؛ صرف حضور عنوان در نمودار معیار تکمیل نیست.
+- [ ] پوشش نقشه باید با Manifest و تست‌های E2E بخش ۳۲ و ۴۷ تطبیق یابد؛ صرف حضور عنوان در نمودار معیار تکمیل نیست. بخش‌های ۱۵۰ تا ۱۷۲ باید در نقشه کلان، نقشه وابستگی، ماتریس بسته‌های صنعتی و مسیرهای محصولی ردیابی شوند.
 
 **معیار خروج:** هیچ ماژول یا بسته‌ای بدون مالک محصول، دامنه، مرز، وابستگی، نقش، داده، سناریوی کامل، تست پذیرش و سیاست فعال‌سازی وارد کاتالوگ قابل عرضه نشود. تمام قابلیت‌های جدید این نسخه تا زمان پیاده‌سازی و تست، انجام‌نشده باقی می‌مانند.
+
+
+## ۱۵۰. حقوق و دستمزد و مزایا (Payroll & Benefits Management)
+
+- [ ] ساختار حقوق، گروه پرداخت، دوره/تقویم، اجزای ثابت/متغیر، مزایا و کسورات.
+- [ ] دریافت کارکرد، شیفت، مرخصی، اضافه‌کاری، پاداش و کمیسیون از HR/WFM.
+- [ ] محاسبه مالیات/بیمه، فیش، تأیید، پرداخت گروهی و اتصال بانکی.
+- [ ] تسویه ورود/خروج، اصلاحیه و محاسبه مجدد نسخه‌دار و قابل بازسازی.
+- [ ] تطبیق Payroll با دفتر کل، مراکز هزینه، بودجه و گزارش قانونی.
+- [ ] Self-Service فیش و درخواست اصلاح با دسترسی محدود.
+**مرز:** HR مالک پرونده، WFM مالک برنامه/کارکرد و Payroll مالک محاسبه/پرداخت است.
+**وابستگی:** ۱۱۸.۶، ۱۳۸، ۱۲۹، ۱۱۸.۵؛ قوانین و Providerها در Regulatory Pack.
+
+## ۱۵۱. بانکداری هسته و خدمات مالی (Core Banking & Financial Services)
+
+- [ ] حساب، سپرده، تسهیلات، وثیقه، اقساط، نرخ/سود/کارمزد و وصول.
+- [ ] پرداخت/انتقال، کارت، کیف پول، Limits، Settlement و Reconciliation.
+- [ ] KYC/KYB، Beneficial Owner، Sanctions، AML/CFT، Transaction Monitoring و Case.
+- [ ] Dispute/Chargeback، برگشت، تراکنش معلق و عملیات اصلاحی.
+- [ ] Treasury، نقدینگی، شعبه/کانال و گزارش نظارتی.
+- [ ] Open Banking و شبکه پرداخت با مجوز و Provider معتبر.
+**مرز:** حسابداری عمومی برنامه جایگزین Core Banking Ledger و Loan Servicing نیست.
+**وابستگی:** Party/Identity، Finance، Workflow، GRC، Records و Integration؛ Regulatory Pack.
+
+## ۱۵۲. عملیات اصلی بیمه (Insurance Core Operations)
+
+- [ ] محصول، پوشش، استثنا، نرخ و نسخه مؤثر.
+- [ ] پیشنهاد، Underwriting، ارزیابی ریسک، صدور Policy، الحاقیه، تمدید و ابطال.
+- [ ] صورتحساب حق‌بیمه، اقساط، وصول، Refund و تطبیق.
+- [ ] Claim Intake، ارزیابی، ذخیره، کارشناسی، تأیید، پرداخت و بازیافت.
+- [ ] Reinsurance، Broker/Agent Commission، شکایت و رسیدگی.
+- [ ] Fraud Indicator، Litigation، Exposure و Regulatory/Actuarial Reporting.
+**وابستگی:** CRM/Party، Document/CLM، Finance/Revenue، Workflow، Portal و GRC؛ قواعد بیمه‌ای نسخه‌دار.
+
+## ۱۵۳. اطلاعات سلامت، عملیات درمانی و چرخه درآمد (Healthcare Information & Revenue Cycle)
+
+- [ ] Master Patient Index، پذیرش، پرونده، رضایت و نماینده قانونی.
+- [ ] ارجاع، نوبت، صف خدمت، ارائه‌دهنده، تخت/اتاق و ترخیص.
+- [ ] مدیریت اطلاعات بالینی در Scope مجاز، Break-glass، ثبت دلیل و Audit.
+- [ ] اتصال LIS، RIS/PACS، داروخانه، تجهیزات و سامانه‌های سلامت.
+- [ ] کد خدمت، تعرفه، پوشش بیمه، Claim، رد/اصلاح Claim و صورتحساب.
+- [ ] موجودی دارو/تجهیزات، زنجیره سرد و پرتال بیمار.
+- [ ] Interoperability، Retention و Regulatory Pack کشور.
+**مرز:** جایگزین ابزار تشخیص/تجویز یا دستگاه پزشکی معتبر و مجاز نیست.
+**وابستگی:** Identity/Consent، Booking، Records، Finance، Inventory، Integration و GRC.
+
+## ۱۵۴. خدمات عمومی، مجوزها و مدیریت پرونده شهروند (Public Sector Casework & Licensing)
+
+- [ ] پرتال شهروند/کسب‌وکار، نمایندگی، درخواست و پیگیری پرونده.
+- [ ] صدور/تمدید/تعلیق مجوز، پروانه، گواهی و بازرسی.
+- [ ] Case، ارجاع بین‌سازمانی، مهلت قانونی، تصمیم، اعتراض و تجدیدنظر.
+- [ ] عوارض/درآمد عمومی، پرداخت، استرداد، بدهی و تطبیق.
+- [ ] کمک/یارانه، واجدشرایط‌بودن، Grant، بودجه و پرداخت ذی‌نفع.
+- [ ] خرید عمومی، مناقصه، قرارداد، شفافیت و مکاتبات رسمی.
+**وابستگی:** Party، Workflow، Portal، ECM/Records، Finance، GRC، Procurement و GIS حسب خدمت.
+
+## ۱۵۵. عملیات خرده‌فروشی و مدیریت فروشگاه (Retail Merchandising & Store Operations)
+
+- [ ] Merchandise Hierarchy، Assortment، Range Planning، Planogram و Season.
+- [ ] Store Cluster، تخصیص کالا، Space Planning و Replenishment شعب.
+- [ ] قیمت منطقه‌ای، Markdown، Promotion، Coupon، Loyalty و Margin.
+- [ ] POS، صندوق، شیفت صندوق‌دار، Cash Management و مغایرت.
+- [ ] Omnichannel، Ship-from-Store، Click & Collect، رزرو و مرجوعی.
+- [ ] Store Operations، بازرسی، اجرای کمپین و Loss Prevention.
+- [ ] Vendor/Category Performance، Sell-through و سودآوری شعبه.
+**وابستگی:** PIM، Commerce، Inventory/WMS، POS، Pricing و Finance؛ CDP/WFM/Payment اختیاری.
+
+## ۱۵۶. کنترل پروژه‌های عمرانی و سرمایه‌ای (Construction & Capital Project Controls)
+
+- [ ] برآورد، BOQ، WBS، مناقصه، قرارداد اصلی و پیمانکار جزء.
+- [ ] Baseline زمان/هزینه، CPM، منابع، پیشرفت و Earned Value.
+- [ ] صورت‌وضعیت، Measurement Book، Retention، ضمانت‌نامه و Claim.
+- [ ] RFI، Submittal، نقشه/Revision، Site Diary و Meeting Minutes.
+- [ ] Change Order، Variation، تأخیر، EOT و Dispute.
+- [ ] مصالح، کارگاه، تجهیزات، HSE، تحویل و Defect Liability.
+- [ ] BIM/CDE Connector و اتصال عنصر مدل به زمان، هزینه و سند.
+**وابستگی:** Project، Procurement/CLM، Finance، ECM، EAM، EHS؛ GIS/BIM Provider اختیاری.
+
+## ۱۵۷. عملیات OSS/BSS و خدمات مخابرات (Telecom OSS/BSS)
+
+- [ ] Product/Offer Catalog، Eligibility، Quote، Order Capture و قرارداد.
+- [ ] Service/Resource/Network Inventory، شماره و تخصیص منبع.
+- [ ] Order Decomposition/Orchestration، Provisioning و Activation.
+- [ ] Mediation، Usage Rating، Charging، Billing، Balance و Reconciliation.
+- [ ] Trouble Ticket، SLA، Fault/Performance، Outage و Contact Center.
+- [ ] Roaming، Interconnect، Partner Settlement و Revenue Share.
+- [ ] Suspend/Resume، Portability و گزارش نظارتی.
+**وابستگی:** PIM، Order Management، CRM/Service، Integration/Event، Revenue، Portal؛ GIS/IoT حسب شبکه.
+
+## ۱۵۸. عملیات مشترکین و شبکه خدمات شهری (Utilities Customer & Network Operations)
+
+- [ ] Customer Information System، حساب مشترک، محل خدمت و Meter Point.
+- [ ] Meter Reading، Meter Data Management و اعتبارسنجی/تخمین مصرف.
+- [ ] Tariff/Billing، قبض، وصول، بدهی، اعتراض و قطع/وصل.
+- [ ] Outage/Incident، Dispatch، اطلاع‌رسانی و بازیابی خدمت.
+- [ ] شبکه و دارایی خطی، GIS، بازرسی و Work Order.
+- [ ] پیمانکار، Field Service، قطعه، ناوگان و SLA.
+- [ ] اتصال SCADA/AMI و سامانه‌های صنعتی با جداسازی IT/OT.
+**وابستگی:** Party، Billing/Finance، GIS، EAM، Field Service و IoT؛ مقررات/Provider حسب کشور.
+
+## ۱۵۹. مدیریت پرونده حقوقی و امور وکالت (Legal Practice & Matter Management)
+
+- [ ] Intake موکل، Conflict Check، Matter، تیم و طبقه‌بندی محرمانگی.
+- [ ] تقویم دادگاه، مهلت قانونی، Hearing، وظیفه و هشدار Deadline.
+- [ ] Evidence، Legal Hold، Privilege، Version و جستجوی محدود.
+- [ ] Time Entry، هزینه، بودجه پرونده، Retainer و صورتحساب.
+- [ ] قرارداد، مکاتبات، تحقیق و همکاری امن با موکل.
+- [ ] Matter-level Security، Conflict Waiver، بستن و انتقال امن پرونده.
+**وابستگی:** Party/CRM، Project/Time، CLM، ECM/Records، Finance و Workflow؛ Matter-level Security اجباری.
+
+## ۱۶۰. مدیریت سفر، گردشگری و مهمان‌داری (Travel, Tourism & Hospitality Operations)
+
+- [ ] Property/Room/Rate/Inventory، Channel Manager، Reservation و Front Desk.
+- [ ] Housekeeping، Maintenance، Guest Profile، Stay/Folio و POS.
+- [ ] Tour/Package Builder، Itinerary، ظرفیت، نرخ و چند تأمین‌کننده.
+- [ ] GDS/Airline/Rail/Hotel/Car Rental Availability و Booking.
+- [ ] Voucher/Ticket، تغییر، لغو، No-show، Refund و Rebooking.
+- [ ] آژانس، راهنما، توراپراتور، Settlement و کمیسیون.
+- [ ] Revenue/Yield Management، Review و Guest Experience.
+**مرز:** بخش ۱۴۱ سفر کاری کارکنان را مدیریت می‌کند؛ این بخش محصول عملیاتی گردشگری/اقامت است.
+**وابستگی:** Booking، Commerce/Order، CRM، Supplier/Portal، Finance/Revenue و Provider رزرو.
+
+## ۱۶۱. قیمت‌گذاری، پروموشن و بهینه‌سازی درآمد (Pricing & Revenue Optimization)
+
+- [ ] Price List، Contract Pricing، تاریخ اثر و نسخه قانون.
+- [ ] Tier/Volume/Usage، Bundle، Subscription Pricing و Minimum Commitment.
+- [ ] Discount Matrix، Coupon، Promotion، Markdown، Rebate و Trade Promotion.
+- [ ] Margin/Floor/Ceiling، Price Waterfall، Leakage و کنترل استثنا.
+- [ ] Scenario Simulation، Elasticity/Forecast و Yield/Dynamic Pricing.
+- [ ] Approval، صلاحیت نقش، Audit و همگام‌سازی Quote/Order/Invoice.
+- [ ] تحلیل Margin، Conversion، Promotion Lift و سودآوری محصول/کانال.
+**مرز:** CPQ مالک پیکربندی/Quote؛ Revenue مالک Rating/Billing/Recognition؛ این بخش مالک سیاست و محاسبه قیمت است.
+**وابستگی:** Product Master، Sales/Commerce، CPQ و Finance؛ SCM/CDP/Revenue حسب سناریو.
+
+## ۱۶۲. مدیریت کمک‌های مالی، خیریه و جذب منابع (Fundraising, Grants & Nonprofit Management)
+
+- [ ] Donor/Member/Volunteer، Relationship، Consent و تعامل.
+- [ ] Campaign، Pledge، Donation، Recurring Gift و Receipt.
+- [ ] Grant Application، Eligibility، Review، Award، Milestone و پرداخت.
+- [ ] Restricted Fund، بودجه، تخصیص هزینه و گزارش مصرف/اثر.
+- [ ] رویداد جذب منابع، عضویت، داوطلب و زمان خدمت.
+- [ ] پرتال اهداکننده، گزارش شفافیت، رسید و Audit.
+**وابستگی:** Party/CRM، Campaign، Portal، Finance، Workflow و ECM؛ Payment/Tax Provider حسب کشور.
+
+## ۱۶۳. مدیریت فرانچایز و عملیات چندشعبه‌ای (Franchise & Multi-Location Operations)
+
+- [ ] ساختار Franchisor/Franchisee، مالکیت شعبه، قلمرو و قرارداد.
+- [ ] Onboarding، ارزیابی محل، افتتاح، آموزش، Certification و استاندارد برند.
+- [ ] کاتالوگ/قیمت/تأمین، سفارش، موجودی و سیاست شبکه شعب.
+- [ ] Royalty، Revenue Share، Marketing Fund و تسویه.
+- [ ] بازرسی، امتیاز انطباق، اقدام اصلاحی و تمدید.
+- [ ] داشبورد عملکرد شعبه/منطقه با حفظ مرز داده Franchisee.
+**وابستگی:** Party، PRM، CLM، Master Data، Revenue، Portal و ماژول عملیاتی صنعت؛ Retail/SCM/Payroll شرطی.
+
+
+
+## ۱۶۴. برنامه‌ریزی و اجرای پیشرفته تولید (Advanced Manufacturing Operations)
+
+- [ ] برنامه‌ریزی ظرفیت محدود و زمان‌بندی ماشین/خط/نیروی انسانی.
+- [ ] Dispatch، دستور کار، Routing/Recipe نسخه‌دار و ثبت زمان/مقدار/ضایعات.
+- [ ] Shop Floor Control، Andon، Downtime و علت توقف.
+- [ ] OEE، تحلیل گلوگاه، Genealogy و Traceability مواد/Batch/Serial.
+- [ ] WIP، مصرف واقعی مواد، بهای تولید و Variance.
+- [ ] کیفیت حین تولید، SPC، نمونه‌برداری، Hold/Release و اتصال QMS.
+- [ ] تولید گسسته، فرایندی، بچی و مونتاژ؛ اتصال ایمن PLC/SCADA/IoT.
+**مرز:** PLM مالک مهندسی/BOM/Change؛ SCM مالک برنامه‌ریزی زنجیره؛ MES مالک اجرای عملیات؛ این بخش برنامه‌ریزی محدودظرفیت و کنترل عملکرد تولید را تکمیل می‌کند.
+**وابستگی:** ۱۲۴، ۱۳۰، ۱۳۹، ۱۴۰، ۱۴۵ و ۱۴۸ حسب نوع تولید.
+
+## ۱۶۵. کاتالوگ مقررات و بسته‌های بومی‌سازی (Regulatory & Localization Packs)
+
+- [ ] رجیستری کشور/منطقه، صنعت، نسخه، تاریخ اثر/انقضا، ناشر و مرجع رسمی.
+- [ ] Pack مستقل برای Payroll، Tax، E-Invoice، Banking/Payments، Insurance، Healthcare، Privacy، Records و گزارش قانونی.
+- [ ] نگاشت کدها، فرم‌ها، تقویم، تعطیلات، ارز، واحد، شماره‌گذاری، نرخ و گرد کردن.
+- [ ] ثبت منبع رسمی، دامنه کاربرد، استثنا، بازبینی و مسئول تأیید هر قاعده.
+- [ ] جداسازی Rule عمومی از Rule قانونی؛ تغییر قانون نسخه جدید بسازد و تراکنش تاریخی را بازنویسی نکند.
+- [ ] آزمون اثر Pack بر Payroll، Finance، Revenue، Industry Pack و گزارش.
+- [ ] پشتیبانی چندحوزه قضایی برای شرکت/شعبه و محل نگهداری داده.
+- [ ] اطلاع‌رسانی تغییر قانون، Migration و تاریخ اعمال.
+**وابستگی:** Master Data، Configuration، Document/Workflow و ماژول مصرف‌کننده؛ فقط برای حوزه و قابلیت انتخاب‌شده نصب می‌شود.
+
+## ۱۶۶. تجارت بین‌الملل و عملیات گمرکی (Global Trade & Customs)
+
+- [ ] طبقه‌بندی کالا، HS Code، کشور مبدأ، قواعد ترجیحی و اسناد.
+- [ ] Import/Export، اظهارنامه، مجوز، گواهی مبدأ، فاکتور تجاری و Packing List.
+- [ ] Screening طرف/کالا، Sanctions/Embargo و محدودیت صادرات طبق منبع قانونی.
+- [ ] تعرفه، عوارض مرزی، Landed Cost و هزینه حمل/بیمه.
+- [ ] کارگزار گمرک، ترخیص، بازرسی، Hold و رفع مغایرت.
+- [ ] تطبیق سفارش، حمل، بیمه، پرداخت و گمرک.
+- [ ] اتصال به Trade Finance، بانک، Carrier و Customs از Adapter رسمی.
+**وابستگی:** Procurement/Sales، SCM/WMS/TMS، Master Data، Finance/Tax، Records و GRC؛ قوانین کشور در Regulatory Pack.
+
+## ۱۶۷. عملیات پیشرفته بازارگاه چندفروشنده (Marketplace Operations)
+
+- [ ] Onboarding فروشنده، KYC/KYB، قرارداد، کمیسیون و سطح خدمت.
+- [ ] Seller Catalog، Listing، Variant و کنترل کیفیت داده.
+- [ ] Offer/Buy Box، قیمت، موجودی و Promise بین چند فروشنده/انبار.
+- [ ] Order Split، Fulfillment، ارسال مستقیم، مرجوعی و Refund چندطرفه.
+- [ ] Escrow/Settlement، کمیسیون، مالیات و تطبیق دفتر فروشنده.
+- [ ] Seller Performance، Dispute، Chargeback و کنترل تقلب.
+- [ ] Moderation، Recall و مسئولیت فروشنده.
+**مرز:** Commerce مالک تجربه خرید؛ PRM مالک رابطه شریک؛ این بخش مالک عملیات چندفروشنده و تسویه است.
+**وابستگی:** Commerce، PRM، PIM، Finance/Revenue، Payment Provider، Inventory/Order و GRC.
+
+## ۱۶۸. زنجیره سرد و قابلیت ردیابی تنظیم‌شده (Cold Chain & Regulated Traceability)
+
+- [ ] ثبت زنجیره نگهداری/انتقال با محدوده دما، رطوبت و زمان مجاز.
+- [ ] Telemetry، Calibration، هشدار انحراف و قرنطینه محموله.
+- [ ] Chain of Custody، Batch/Serial، مالکیت، محل، زمان و امضای تحویل.
+- [ ] ارزیابی Excursion، Release/Reject، انحراف، CAPA و Recall.
+- [ ] مدیریت بسته‌بندی، مسیر، زمان انتقال و شواهد محیطی.
+- [ ] اتصال به انبار، حمل، دارو/غذا، تولید و مشتری.
+**وابستگی:** Inventory/WMS، TMS، IoT، QMS، EHS، ECM و Regulatory Pack؛ فقط برای دامنه مشمول.
+
+## ۱۶۹. اشتراک و چرخه عمر خدمات دیجیتال (Digital Subscription & Entitlement Operations)
+
+- [ ] کاتالوگ Plan/Offer، Feature Entitlement، Trial، Upgrade/Downgrade و Add-on.
+- [ ] Provisioning/Deprovisioning دسترسی و ظرفیت بر اساس قرارداد/پرداخت.
+- [ ] Metering، Rating، Proration، Renewal، Dunning، Grace Period و Suspension.
+- [ ] Usage Limit، Overage، Credit، Refund، Dispute و Reconciliation.
+- [ ] SLA، Service Credit، Entitlement، Renewal Notice و Customer Success.
+- [ ] تفکیک اشتراک مشتری نهایی از اشتراک Tenant در پلتفرم.
+**وابستگی:** Product Master، CRM/Commerce، Revenue بخش ۱۴۶، Finance، Identity/Entitlement و Customer Success.
+
+## ۱۷۰. تجربه و بازخورد مشتری (Voice of Customer & Experience Management)
+
+- [ ] Feedback از Survey، Review، Contact Center، Ticket، Portal و کانال‌های مجاز.
+- [ ] طبقه‌بندی موضوع/علت و تحلیل احساس با امکان بازبینی و توضیح خروجی AI.
+- [ ] NPS/CSAT/CES، Journey و شاخص‌های نسخه‌دار.
+- [ ] اتصال بازخورد به Customer/Case/Product/Location با Consent.
+- [ ] اقدام اصلاحی، مالک، مهلت، پاسخ به مشتری و سنجش اثربخشی.
+- [ ] جلوگیری از نظرسنجی تکراری، پاسخ جعلی و استفاده خارج از Consent.
+**وابستگی:** Survey، CRM، Service، Contact Center، CDP و Data Platform حسب کانال.
+
+## ۱۷۱. مدیریت ناوگان و حمل‌ونقل سازمانی (Fleet & Transportation Operations)
+
+- [ ] پرونده خودرو/تجهیز متحرک، مالکیت، راننده، مجوز، بیمه و اسناد.
+- [ ] سرویس، بازرسی، خرابی، تصادف، جریمه، سوخت/شارژ و هزینه کل مالکیت.
+- [ ] Dispatch، تخصیص راننده/وسیله، ظرفیت، مسیر، توقف و تحویل.
+- [ ] GPS/Telematics و هشدار با سیاست حریم خصوصی.
+- [ ] حمل داخلی، مأموریت، بارنامه، اثبات تحویل و مغایرت.
+- [ ] Utilization، هزینه/کیلومتر، انرژی و عملکرد ناوگان.
+**مرز:** TMS مالک برنامه حمل/محموله؛ EAM مالک دارایی و نگهداری؛ این بخش مالک ناوگان و راننده است.
+**وابستگی:** EAM، GIS، IoT، Finance و Field Service؛ Provider نقشه/Telematics اختیاری.
+
+## ۱۷۲. مدیریت تحقیق، توسعه و نوآوری محصول (R&D & Innovation Management)
+
+- [ ] ایده، پیشنهاد، ارزیابی ارزش/ریسک و سبد نوآوری.
+- [ ] پروژه تحقیق، منابع، بودجه، آزمایش و نتیجه.
+- [ ] Prototype، نسخه آزمایشی و Gate Review.
+- [ ] اختراع/مالکیت فکری، محرمانگی و انتقال فناوری.
+- [ ] اتصال به PLM، Product Roadmap، Quality، قرارداد و دانش سازمانی.
+- [ ] سنجش زمان عرضه، هزینه توسعه و ارزش تحقق‌یافته.
+**وابستگی:** Project، ECM، IP/GRC، PLM و Finance حسب نوع سازمان.
