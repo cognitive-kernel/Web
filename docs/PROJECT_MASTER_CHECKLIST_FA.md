@@ -981,6 +981,10 @@ deploy/
 - [ ] جلوگیری از N+1 Query.
 - [ ] Index و بررسی Query Plan.
 - [ ] Cache با سیاست Invalidation روشن.
+- [ ] تعریف Resource Budget اجرایی برای Query/Workflow شامل Timeout، Cancellation، سقف Rows/Bytes، Scan/Cost، Memory/Temp Storage، مدت Transaction، Connection و Concurrency؛ Enforcement سمت سرور و به تفکیک Tenant و Plan.
+- [ ] ارائه Query Cost Preview/Guard برای Queryهای بصری و سفارشی؛ رد یا تأیید صریح Query پرهزینه، الزام Pagination/Limit و جلوگیری از Full Scan ناخواسته.
+- [ ] اعمال Fair Scheduling و سهمیه مستقل برای Query، Job و Workflow؛ یک Tenant نباید با مصرف منابع یا صف، سرویس سایر Tenantها را مختل کند.
+- [ ] ثبت Query Fingerprint، زمان، منابع، نتیجه Guard، Tenant و Plan بدون ثبت داده حساس؛ امکان Cancel و تشخیص Query/Workflow گیرکرده.
 - [ ] محدودیت منابع Query و Workflow.
 - [ ] Queue برای کارهای طولانی.
 - [ ] مقیاس‌پذیری افقی بخش‌های Stateless.
@@ -1118,6 +1122,7 @@ deploy/
 - [ ] فرم‌های Create/Edit/View/Search و فرم چندمرحله‌ای.
 - [ ] اعتبارسنجی فیلد و Cross-field، شرط نمایش و منطق فرم.
 - [ ] Query Builder امن برای SELECT/INSERT/UPDATE/DELETE.
+- [ ] اجرای Query Governor سمت سرور با سقف زمان، ردیف، حجم، هزینه تخمینی، Memory و Connection؛ Preview/Explain برای Query پرهزینه و جلوگیری از Full Scan ناخواسته.
 - [ ] CRUD، تراکنش، Pagination، Filter و Sort.
 - [ ] Draft، Import/Export و ثبت گروهی با کنترل مجوز.
 **پیش‌نیاز:** خروج فازهای ۴ و ۶.
@@ -1139,6 +1144,7 @@ deploy/
 - [ ] Queue، Worker، Retry، Timeout و Dead Letter با قرارداد تحویل حداقل یک‌بار و پردازش Idempotent.
 - [ ] Outbox/Inbox، Deduplication، Event Ordering/Versioning و Replay کنترل‌شده.
 - [ ] Saga/Compensation، مدیریت عملیات نیمه‌تمام و بازیابی رویدادهای ازدست‌رفته.
+- [ ] اعمال Budget و Fair Scheduling برای هر Workflow/Job شامل Fan-out، زمان اجرا، Retry، تعداد عملیات و هم‌زمانی؛ امکان Cancel و مهار Loop/Retry Storm.
 - [ ] Approval، کارتابل، Pause/Resume/Cancel و Audit.
 - [ ] نسخه‌بندی تعریف و Instance فعال بدون تغییر ناخواسته گردش‌های در حال اجرا.
 - [ ] انتقال Tenant Context معتبر به Queue، Event، Scheduler، Retry و Dead Letter و جلوگیری از اجرای Job در Scope مستأجر دیگر.
@@ -1230,6 +1236,7 @@ deploy/
 
 ### فاز ۱۹: مقیاس‌پذیری داده و پردازش
 - [ ] Partitioning، Sharding، Streaming و Schema Evolution در صورت نیاز سنجیده‌شده.
+- [ ] اعتبارسنجی عملی Query/Workflow Budget و Fair Scheduling با بار هم‌زمان چند Tenant؛ سنجش اثر بر SLO و جلوگیری از Noisy Neighbor.
 - [ ] Query Governance، سقف منابع و عدالت مصرف Tenant.
 - [ ] ظرفیت‌سنجی و بهینه‌سازی هزینه بر مبنای هزینه واحد، رشد مصرف، Utilization و Cost per Tenant/App؛ کاهش هزینه نباید SLO یا جداسازی Tenant را نقض کند.
 - [ ] تست داده حجیم، مهاجرت و بازیابی.
@@ -1270,12 +1277,13 @@ deploy/
 - [ ] اجرای Visual Regression و ماتریس مرورگر/دستگاه/Screen Reader برای مسیرهای اصلی.
 - [ ] ارزیابی امنیت پیش‌فرض برنامه‌های تولیدشده و تلاش برای دورزدن گیت Publish.
 - [ ] ارزیابی کیفیت Test Evidence و اتصال آن به Commit و Artifact دقیق.
+- [ ] اجرای آزمون Adversarial برای Query/Workflow Resource Exhaustion، Full Scan، Retry Storm، Queue Flood و لغو عملیات؛ اثبات محدودماندن اثر در Tenant مبدأ.
 - [ ] اجرای آزمون Adversarial جداسازی Tenant در تمام مسیرهای مشترک و ثبت پوشش/شواهد هر مسیر.
 **پیش‌نیاز:** قابلیت‌های هدف برای عرضه و کنترل‌های امنیت/عملیات متناظر؛ تست‌ها می‌توانند زودتر و پیوسته اجرا شوند، اما این فاز ارزیابی جامع است.
 **معیار خروج:** هیچ نقص بحرانی باز بدون تصمیم رسمی و مالک ریسک وجود نداشته باشد؛ گزارش مستقل و شواهد تست برای دامنه عرضه ثبت شده باشد.
 
 ### فاز ۲۴: Alpha داخلی و اعتبارسنجی محصول
-- [ ] اجرای سناریوهای E2E بخش ۳۲ و سناریوهای تکمیلی بخش ۴۷ (از جمله E2E-21 تا E2E-41) در محیط داخلی با داده ساختگی و بر اساس دامنه Alpha؛ سناریوهای خارج از دامنه باید صریحاً مستثنا و دلیل آن ثبت شود.
+- [ ] اجرای سناریوهای E2E بخش ۳۲ و سناریوهای تکمیلی بخش ۴۷ (از جمله E2E-21 تا E2E-42) در محیط داخلی با داده ساختگی و بر اساس دامنه Alpha؛ سناریوهای خارج از دامنه باید صریحاً مستثنا و دلیل آن ثبت شود.
 - [ ] آزمون نصب، ارتقا، Migration، Rollback و بازیابی از صفر.
 - [ ] آزمون ماژولار بودن، جداسازی Tenant، UX و کارایی.
 - [ ] ثبت نقص‌ها، مالک، شدت، مهلت و نتیجه Regression.
@@ -1727,7 +1735,7 @@ deploy/
 - [ ] موفقیت Vertical Slice به معنی تکمیل Platform Alpha یا کل پلتفرم نیست.
 - [ ] آزمون نصب، ارتقا، Migration، Rollback و بازیابی از صفر.
 - [ ] ثبت نقص‌ها، مالک، شدت، مهلت و نتیجه Regression.
-- [ ] E2E-36 تا E2E-41 متناسب با دامنه Alpha اجرا شده یا استثنای مستند و مصوب داشته باشند.
+- [ ] E2E-36 تا E2E-42 متناسب با دامنه Alpha اجرا شده یا استثنای مستند و مصوب داشته باشند.
 **معیار خروج تکمیلی:** مسیر منتخب بدون Blocker/Critical اجرا شود؛ محدودیت‌ها و قابلیت‌های خارج از Alpha صریح ثبت شوند.
 
 ### تکمیل فاز ۲۵: Pilot محدود و آمادگی Production
@@ -1790,6 +1798,7 @@ deploy/
 - [ ] E2E-39: محاسبه Change Lead Time، Deployment Frequency، Change Failure Rate و Failed Deployment Recovery Time از رویدادهای واقعی CI/CD؛ تطبیق با Incident/SLO و جلوگیری از محاسبه بر مبنای داده ناقص یا قابل بازی‌دادن.
 - [ ] E2E-40: تزریق عمدی نقص در منطق حساس و اجرای Mutation/Regression Gate؛ اثبات کشف نقص، شکست Pipeline و جلوگیری از انتشار Artifact معیوب.
 - [ ] E2E-41: اجرای آزمون Cross-Tenant با چند Tenant هم‌زمان و داده‌های هم‌نام/هم‌شکل در API، DB، Cache، File، Search، Queue، Scheduler، Logs/Traces، Export، Backup/Restore، ابزار Support و AI/RAG در صورت فعال بودن؛ تلاش برای دست‌کاری Tenant ID، IDOR، Cache Collision و Async Context Leakage باید مسدود و ثبت شود؛ عدم نشت داده و Fail Closed در نبود Tenant Context اثبات شود.
+- [ ] E2E-42: اجرای Queryها و Workflowهای کم‌هزینه و پرهزینه به‌صورت هم‌زمان در چند Tenant؛ اثبات اجرای Timeout/Cancel/Row/Memory/Concurrency/Fan-out Budget، Fair Scheduling، ثبت علت رد Query و عدم افت SLO یا اختلال در Tenantهای دیگر.
 - [ ] اجرای اتصال خارجی با Secret امن، Retry/Idempotency، رهگیری و جلوگیری از SSRF.
 - [ ] اجرای وظیفه زمان‌بندی‌شده و رویدادمحور با منطقه زمانی، عدم هم‌پوشانی و بازیابی شکست.
 - [ ] طراحی بصری Schema، تولید Migration، نمایش وابستگی و جلوگیری از تغییر مخرب ناخواسته.
