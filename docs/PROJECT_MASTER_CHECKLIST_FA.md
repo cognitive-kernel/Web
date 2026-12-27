@@ -1626,6 +1626,7 @@ deploy/
 - [ ] تفکیک نسخه Runtime، Metadata Schema، Component، Locale Pack و API و تعریف ماتریس سازگاری.
 - [ ] تعریف Release Manifest و سیاست پشتیبانی نسخه، Deprecation و EOL طبق بخش ۱۰۵.
 - [ ] اجرای مجوز در Runtime و Backend؛ مخفی‌کردن عنصر در UI جایگزین کنترل سمت سرور نباشد.
+- [ ] App Runtime در برابر اجرای کد/منطق غیرقابل اعتماد در سطح App و Tenant ایزوله باشد؛ Preview/Published Origin، Egress، Capability، Resource Budget و Fail-Closed با تست منفی اثبات شوند.
 - [ ] به‌روزرسانی هدفمند Component و وابستگی‌های متأثر بدون Refresh کامل صفحه.
 **معیار خروج تکمیلی:** برنامه منتشرشده با نسخه ثابت Runtime اجرا شود؛ ارتقای Runtime برنامه‌های قدیمی را بدون مهاجرت/تأیید سازگار تغییر ندهد.
 
@@ -1677,6 +1678,7 @@ deploy/
 - [ ] تعیین ماتریس سازگاری و دوره پشتیبانی Plugin/SDK و مسیر مهاجرت نسخه‌های منسوخ.
 - [ ] تفکیک Sandbox افزونه از اجرای کد سفارشی برنامه مشتری و از Processهای هسته.
 - [ ] محدودیت CPU/RAM/زمان/فایل/شبکه، Egress و Kill Switch مستقل.
+- [ ] مرز Sandbox افزونه از Sandbox اجرای کد سفارشی برنامه مشتری مستقل و مستند باشد؛ هیچ‌یک به Process/Origin مورد اعتماد دیگری دسترسی نداشته باشد.
 - [ ] تست Escape، SSRF، دسترسی به Secret، فایل هسته و Tenant دیگر.
 **معیار خروج تکمیلی:** افزونه نمونه در Sandbox اجرا شود؛ تلاش برای دسترسی خارج از Scope مسدود و ثبت شود؛ Rollback نسخه افزونه اثبات شود.
 
@@ -1686,6 +1688,7 @@ deploy/
 - [ ] اتصال اقدامات AI به مجوز واقعی کاربر و جلوگیری از افزایش سطح دسترسی.
 - [ ] ارزیابی مستمر کیفیت، Prompt Injection، نشت داده، RAG مجاز و رفتار ابزارها.
 - [ ] در صورت وجود Agent اجرایی، هویت مستقل، Delegated Authorization، Credential کوتاه‌عمر، Tool Allowlist، Approval، Audit، Resource Budget و Kill Switch آزموده شده باشد.
+- [ ] در صورت وجود Agent خودمختار، پوشش ASI01 تا ASI10 یا استثنای مستند، تست Memory/Context Poisoning، Inter-Agent Trust، Supply Chain، Cascading Failure و Rogue Agent با شواهد Release ثبت شده باشد.
 - [ ] ماتریس سازگاری Provider/Model/Prompt/Tool و سیاست Deprecation و جایگزینی Provider.
 **معیار خروج تکمیلی:** دستور طبیعی تا پیش‌نویس تغییر، بازبینی، تست و اعمال کنترل‌شده بدون دسترسی فراتر از کاربر آزمایش شود.
 
@@ -1756,6 +1759,7 @@ deploy/
 
 ### تکمیل فاز ۲۳: تست پیشرفته، امنیت مستقل و کیفیت محصول
 - [ ] آزمون Chaos/Reconciliation Control Plane، آزمون امنیت Agent در صورت فعال بودن و آزمون قابل‌حمل‌بودن بسته برنامه در دامنه Release موفق باشد.
+- [ ] App Runtime Isolation و Agentic Threat Coverage (در صورت فعال بودن قابلیت‌ها) با Red Team، Fault Injection و E2E-45/E2E-46 موفق باشند؛ تمام استثناها Scope، مالک و تاریخ بازبینی داشته باشند.
 - [ ] تست E2E مستقل برای Tenant Isolation، Runtime Compatibility، Sandbox، Migration، Rollback و حذف داده.
 - [ ] تست‌های پایه و Regression از فاز صفر و در هر PR اجرا شوند؛ این فاز ارزیابی جامع مستقل است، نه شروع تست.
 - [ ] تست‌های Load/Stress/Chaos و بازیابی در محیط ایزوله.
@@ -1773,6 +1777,7 @@ deploy/
 - [ ] اجرای Platform Alpha جداگانه و فقط برای قابلیت‌های داخل Scope با گیت‌های متناسب امنیت، داده، عملیات و حقوق.
 - [ ] موفقیت Vertical Slice به معنی تکمیل Platform Alpha یا کل پلتفرم نیست.
 - [ ] آزمون نصب، ارتقا، Migration، Rollback و بازیابی از صفر.
+- [ ] E2E-45 و E2E-46 متناسب با قابلیت‌های داخل دامنه Alpha اجرا شده یا با دلیل و تأیید مستند خارج از دامنه باشند.
 - [ ] ثبت نقص‌ها، مالک، شدت، مهلت و نتیجه Regression.
 - [ ] E2E-36 تا E2E-46 متناسب با دامنه Alpha اجرا شده یا استثنای مستند و مصوب داشته باشند.
 **معیار خروج تکمیلی:** مسیر منتخب بدون Blocker/Critical اجرا شود؛ محدودیت‌ها و قابلیت‌های خارج از Alpha صریح ثبت شوند.
@@ -1783,6 +1788,7 @@ deploy/
 - [ ] تأیید مالک سرویس، On-call/Escalation، Runbook، داشبورد و مسئولیت Provider برای تمام اجزای حیاتی Pilot.
 - [ ] آزمون Runbook، Incident Response، Backup/Restore و Rollback در محیط عملیاتی.
 - [ ] وضعیت امنیت پیش‌فرض برنامه‌ها، شواهد تست و روند شاخص‌های تحویل/کیفیت بازبینی شده باشد.
+- [ ] App Runtime Isolation برای تمام انواع Script/Component/Preview فعال در Pilot تأیید شده باشد؛ Agent خودمختار فقط پس از عبور از گیت‌های بخش ۱۱۵ و E2E-46 وارد Pilot شود.
 - [ ] هیچ مسیر Tenant-aware فاقد تست و شواهد معتبر در دامنه Pilot باقی نمانده باشد.
 **معیار خروج تکمیلی:** دوره Pilot مصوب بدون رخداد بحرانی حل‌نشده طی شود؛ SLO، هزینه و شاخص‌های UX در حدود مصوب باشند.
 
@@ -1793,6 +1799,7 @@ deploy/
 - [ ] انتشار تدریجی، پایش پس از انتشار و Rollback آماده.
 - [ ] گیت امنیت پیش‌فرض، کیفیت تست و شواهد Release برای تمام قابلیت‌های داخل دامنه عرضه تأیید شده باشد.
 - [ ] گیت Control Plane Resilience برای عملیات Tenant/Provisioning و گیت Agent Governance برای Agentهای اجرایی داخل Release موفق باشد.
+- [ ] قابلیت اجرای کد سفارشی بدون شواهد Sandbox/App/Tenant Isolation و Agent خودمختار بدون شواهد پوشش تهدیدهای Agentic و مهار Rogue/Cascading Failure منتشر نشود.
 - [ ] ادعاهای Export/Import/Portability فقط برای سناریوهای آزموده‌شده و سازگاری‌های اعلام‌شده تأیید شوند.
 - [ ] گیت Tenant Isolation برای تمام مسیرهای داده و عملیات داخل Release موفق باشد.
 **معیار خروج تکمیلی:** هیچ الزام بحرانی داخل دامنه عرضه بدون تست و شواهد باقی نماند؛ استثناها مصوب باشند؛ انتشار و Rollback با کنترل عملیاتی موفق انجام شود.
