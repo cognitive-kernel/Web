@@ -1330,13 +1330,13 @@ deploy/
 **معیار خروج:** هیچ نقص بحرانی باز بدون تصمیم رسمی و مالک ریسک وجود نداشته باشد؛ گزارش مستقل و شواهد تست برای دامنه عرضه ثبت شده باشد.
 
 ### فاز ۲۴: Alpha داخلی و اعتبارسنجی محصول
-- [ ] اجرای سناریوهای E2E بخش ۳۲ و سناریوهای تکمیلی بخش ۴۷ (از جمله E2E-21 تا E2E-107) در محیط داخلی با داده ساختگی و بر اساس دامنه Alpha؛ سناریوهای خارج از دامنه باید صریحاً مستثنا و دلیل آن ثبت شود.
+- [ ] اجرای سناریوهای E2E بخش ۳۲ و سناریوهای تکمیلی بخش ۴۷ (از جمله E2E-21 تا E2E-115) در محیط داخلی با داده ساختگی و بر اساس دامنه Alpha؛ سناریوهای خارج از دامنه باید صریحاً مستثنا و دلیل آن ثبت شود.
 - [ ] آزمون نصب، ارتقا، Migration، Rollback و بازیابی از صفر.
 - [ ] اجرای E2E-45 و E2E-46 بخش ۴۷ در دامنه Alpha؛ سناریوهای خارج از دامنه باید با دلیل و تأیید ثبت شوند.
 - [ ] آزمون ماژولار بودن، جداسازی Tenant، UX و کارایی.
 - [ ] اجرای حداقل یک جریان کسب‌وکاری کامل برای هر ماژول انتخاب‌شده در Alpha؛ نمایش صفحات و فرم‌ها به‌تنهایی معیار پذیرش ماژول نیست.
 - [ ] ثبت نقص‌ها، مالک، شدت، مهلت و نتیجه Regression.
-- [ ] اجرای E2E-36 تا E2E-107 بخش ۴۷ در محدوده قابلیت‌های Alpha و ثبت استثناهای خارج از دامنه.
+- [ ] اجرای E2E-36 تا E2E-115 بخش ۴۷ در محدوده قابلیت‌های Alpha و ثبت استثناهای خارج از دامنه.
 **پیش‌نیاز:** دو خروجی جدا تعریف شود: (۱) Vertical Slice فنی داخلی پس از تکمیل مسیر منتخب و پیش‌نیازهای مستقیم آن، معمولاً فازهای ۰ تا ۷، قابل اجراست؛ (۲) Alpha قابل استفاده توسط کاربر منتخب علاوه بر مسیر فنی، به Artifact و استقرار کنترل‌شده فاز ۱۵، کنترل‌های امنیتی/رخداد متناسب از فاز ۱۶، پایش و Backup/Restore متناسب از فاز ۱۷، پشتیبانی حداقلی فاز ۲۰ و بررسی حقوقی/حریم خصوصی متناسب از فاز ۲۲ نیاز دارد. Platform Alpha فقط برای قابلیت‌های داخل دامنه خود به خروج فازهای مرتبط نیاز دارد؛ تکمیل همه قابلیت‌های کل پلتفرم شرط Alpha محدود نیست.
 **معیار خروج:** سناریوهای حیاتی Alpha بدون نقص Blocker/Critical اجرا شوند؛ نصب و بازیابی تکرارپذیر باشد.
 
@@ -1353,7 +1353,7 @@ deploy/
 - [ ] تأیید App Runtime Isolation و Sandbox برای تمام انواع Script/Component/Preview فعال در دامنه Pilot.
 - [ ] در صورت فعال بودن Agent خودمختار، تأیید پوشش تهدیدهای Agentic و آزمون مهار Agent مخرب/ازکنترل‌خارج‌شده پیش از Pilot.
 - [ ] تأیید ماتریس Tenant Boundary، پوشش تست Cross-Tenant و کنترل دسترسی Support/Admin پیش از ورود Tenant واقعی.
-- [ ] تأیید E2E-50 تا E2E-107 متناسب با ماژول‌های داخل دامنه و Capability Manifest برای اثبات اینکه قابلیت‌های اختیاری خارج از Scope، پیش‌نیاز پنهان مسیرهای اصلی Pilot نیستند.
+- [ ] تأیید E2E-50 تا E2E-115 متناسب با ماژول‌های داخل دامنه و Capability Manifest برای اثبات اینکه قابلیت‌های اختیاری خارج از Scope، پیش‌نیاز پنهان مسیرهای اصلی Pilot نیستند.
 - [ ] تأیید صحت داده و گردش کامل هر ماژول کسب‌وکاری Pilot، شامل حالت‌های خطا، لغو، اصلاح، بازپرداخت/مرجوعی در صورت ارتباط و گزارش‌گیری؛ ماژول صرفاً نمایشی یا ناقص نباید به‌عنوان آماده عرضه معرفی شود.
 **پیش‌نیاز:** خروج فاز ۲۴ و گیت‌های امنیت، عملیات، داده و حقوق متناسب با قابلیت‌های Pilot.
 **معیار خروج:** دوره Pilot مصوب بدون رخداد حل‌نشده بحرانی طی شود؛ SLO و شاخص‌های UX/هزینه در حدود مصوب باشند.
@@ -4190,7 +4190,6 @@ flowchart TB
     DESIGN --> COMP
     DESIGN --> FORM
     DATA --> FORM
-  end
   subgraph EXEC["لایه اجرای برنامه"]
     RUN["Generated App Runtime / Version / Publish / Hosting [10,29,41,65,96,116]"]
     FLOW["Rules / Workflow / BPMN / Jobs / Events [13,52,61,73,89]"]
@@ -4201,7 +4200,6 @@ flowchart TB
     RUN --> UX
     RUN --> WEB
     RUN --> ANALYTICS
-  end
   subgraph COMMON["قابلیت‌های مشترک قابل استفاده مجدد"]
     MDM["Business Master Data [129]"]
     PORTAL["Portals / Omnichannel / Contact Center [120,128]"]
@@ -4213,7 +4211,6 @@ flowchart TB
     DWH["Data Platform / Semantic / Process Intelligence [144]"]
     CDP["Customer Data Platform [137]"]
     RULES["Search / Audit / Consent / Collaboration [39,50,55,71,76,92]"]
-  end
   subgraph APP["ماژول‌های کاربردی"]
     COREAPP["CRM / Sales / Procurement / Inventory / Finance / HR / Project / Service / Booking / Documents / Survey / Asset / Marketing / Knowledge [118]"]
     ENTERPRISE["ITSM / ESM / ITAM / ITOM / SecOps / GRC [122,123]"]
@@ -4222,23 +4219,17 @@ flowchart TB
     NEWAPP["WFM / EAM / EHS / Travel & Expense / ECM / PRM / Customer Success / Revenue / IoT / Enterprise Quality [138-148]"]
     DOMAIN["Payroll / Banking / Insurance / Healthcare / Public Sector / Retail / Construction / Telecom / Utilities / Legal / Travel / Pricing / Fundraising / Franchise [150-163]"]
     INDUSTRYOPS["Advanced Manufacturing / Global Trade / Marketplace / Cold Chain / Digital Subscription / Voice of Customer / Fleet / R&D [164-172]"]
-    DOMAIN["Payroll / Banking / Insurance / Healthcare / Public Sector / Retail / Construction / Telecom / Utilities / Legal / Travel / Pricing / Fundraising / Franchise [150-163]"]
-    INDUSTRYOPS["Advanced Manufacturing / Global Trade / Marketplace / Cold Chain / Digital Subscription / Voice of Customer / Fleet / R&D [164-172]"]
-  end
   subgraph VERTICAL["بسته‌های صنعتی"]
     V1["Education / Healthcare / Real Estate / Hospitality / Manufacturing [119.1-5]"]
     V2["Transport / Construction / Professional Services / Retail / Agriculture / Public & Nonprofit [119.6-11]"]
     V3["Insurance / Utilities / Telecom / Banking / Restaurant / Automotive / Life Sciences / Media [119.13-20]"]
-  end
   subgraph MARKET["نصب و ترکیب راهکار"]
     GALLERY["Solution Gallery / Templates / Industry Packs / Preview / Install / Upgrade [121]"]
-  end
   subgraph GOVERN["حاکمیت و عملیات سراسری"]
     SEC["Security / Privacy / Tenant Isolation / Runtime Isolation / Supply Chain [55,81,97,101,112,113,116]"]
     OPS["SLO / Observability / HA-DR / Resilience / FinOps [56,62,76,93,99,103,107,114]"]
     QUALITY["Testing / Accessibility / UX / Product Analytics / Release Gates [27,58,59,68,69,87,91,104,110]"]
     ARCH["Architecture / Traceability / Portfolio Governance [44,102,109,117]"]
-  end
   P --> AUTHOR
   AUTHOR --> EXEC
   P --> COMMON
@@ -4247,9 +4238,10 @@ flowchart TB
   MDM --> ADVANCED
   MDM --> NEWAPP
   COMMON -. "مصرف بر اساس Capability و دامنه فعال" .-> APP
-  APP --> DOMAIN
-  APP --> INDUSTRYOPS
+  COMMON -.-> DOMAIN
+  MDM -.-> DOMAIN
   DOMAIN --> VERTICAL
+  COMMON -.-> INDUSTRYOPS
   INDUSTRYOPS --> VERTICAL
   COMMON --> GALLERY
   GALLERY -. "کشف و نصب بسته‌ها" .-> VERTICAL
@@ -4327,7 +4319,6 @@ flowchart LR
   EHS -.-> IOT
   CRM -.-> PRM
   SALES -.-> PRM
-  CRM -.-> CDP
   CDP -.-> BI
   WFM -.-> LMS["LMS [126]"]
   EAM -.-> GEO["GIS [135]"]
@@ -4367,33 +4358,8 @@ flowchart LR
   FIN -.-> NONPROFIT
   PRM -.-> FRANCHISE["Franchise [163]"]
   SALES -.-> FRANCHISE
-  HR -.-> PAYROLL["Payroll [150]"]
-  FIN -.-> PAYROLL
-  CRM -.-> BANK["Core Banking [151]"]
-  FIN -.-> BANK
-  CRM -.-> INSURANCE["Insurance Core [152]"]
-  FIN -.-> INSURANCE
-  SERVICE -.-> HEALTH["Healthcare [153]"]
-  FIN -.-> HEALTH
-  SERVICE -.-> PUBLIC["Public Sector [154]"]
-  FIN -.-> PUBLIC
-  SALES -.-> RETAIL["Retail Operations [155]"]
-  INV -.-> RETAIL
-  CRM -.-> CONSTRUCTION["Construction [156]"]
-  FIN -.-> CONSTRUCTION
-  SALES -.-> TELECOM["Telecom OSS/BSS [157]"]
-  REV -.-> TELECOM
-  EAM -.-> UTILITIES["Utilities [158]"]
-  GEO -.-> UTILITIES
-  DOC -.-> LEGAL["Legal Practice [159]"]
-  FIN -.-> LEGAL
-  CRM -.-> TRAVEL["Travel/Tourism [160]"]
   CRM -.-> PRICING["Pricing [161]"]
   SALES -.-> PRICING
-  CRM -.-> NONPROFIT["Fundraising [162]"]
-  FIN -.-> NONPROFIT
-  PRM -.-> FRANCHISE["Franchise [163]"]
-  SALES -.-> FRANCHISE
 ```
 
 ### ۱۳۶.۳. نقشه بسته‌های صنعتی و اجزای مصرفی
@@ -4419,6 +4385,18 @@ flowchart LR
 | خودرو | VIN، فروش خودرو، قطعه، تعمیرگاه، Warranty، Recall، Fleet | ۱۱۹.۱۸، ۱۱۸.۱۲، ۱۲۵، ۱۳۳، ۱۳۹ |
 | داروسازی/علوم زیستی | Batch/Serial، GxP، QC، Validation، Cold Chain، Recall، Pharmacovigilance | ۱۱۹.۱۹، ۱۲۴، ۱۴۰، ۱۴۲، ۱۴۸ |
 | رسانه/نشر | تحریریه، حقوق محتوا، اشتراک، Paywall، تبلیغات، Royalty، آرشیو | ۱۱۹.۲۰، ۱۶، ۹۰، ۱۲۵، ۱۴۲، ۱۴۶ |
+| بانکداری و خدمات مالی | حساب، سپرده، تسهیلات، پرداخت، کارت، تسویه، AML و گزارش نظارتی | ۱۱۹.۱۶، ۱۵۱، ۱۲۳، ۱۳۴، ۱۴۶ |
+| بیمه | محصول بیمه، Underwriting، Policy، Premium، Claim، Reinsurance و نماینده | ۱۱۹.۱۳، ۱۵۲، ۱۲۳، ۱۳۴، ۱۴۶ |
+| سلامت و درمان | Patient/Provider، پذیرش، پرونده، LIS/RIS/PACS، Revenue Cycle و بیمه | ۱۱۹.۲، ۱۵۳، ۱۱۸.۹، ۱۴۲ |
+| دولت و خدمات عمومی | شهروند، مجوز، Casework، بازرسی، عوارض، Grant و پورتال | ۱۱۹.۱۱، ۱۵۴، ۱۶۲، ۱۲۰، ۱۲۳ |
+| خرده‌فروشی | Assortment، Planogram، POS، Store Ops، Promotion، Omnichannel | ۱۱۹.۹، ۱۵۵، ۱۶۱، ۱۲۵، ۱۳۷ |
+| ساخت‌وساز | BOQ، پیمانکار، کنترل زمان/هزینه، صورت‌وضعیت، Claim، BIM و HSE | ۱۱۹.۷، ۱۵۶، ۱۱۸.۷، ۱۳۲، ۱۴۰ |
+| مخابرات | OSS/BSS، Provisioning، Mediation، Charging، Billing، Trouble Ticket و Settlement | ۱۱۹.۱۵، ۱۵۷، ۱۲۸، ۱۴۶ |
+| انرژی/آب/خدمات شهری | CIS، Meter Data، Tariff/Billing، Outage، Network Asset، GIS و Field Service | ۱۱۹.۱۴، ۱۵۸، ۱۳۳، ۱۳۹، ۱۳۵، ۱۴۵ |
+| خدمات حقوقی | Matter، Conflict Check، Deadline، Evidence، Time/Expense و Legal Billing | ۱۱۹.۸، ۱۵۹، ۱۴۲، ۱۳۲ |
+| سفر و گردشگری | Property/Room، Tour/Package، GDS، Reservation، Voucher، Refund و Yield | ۱۱۹.۴، ۱۶۰، ۱۱۸.۹، ۱۲۵ |
+| خیریه و سازمان غیرانتفاعی | Donor، Fundraising، Pledge، Restricted Fund، Grant، Volunteer و Impact | ۱۱۹.۱۱، ۱۶۲، ۱۱۸.۱۳، ۱۱۸.۵ |
+| فرانچایز و چندشعبه‌ای | Franchisee، Territory، Brand Standards، Royalty، Store Ops و Audit | ۱۱۹.۹، ۱۶۳، ۱۴۳، ۱۵۵ |
 
 ### ۱۳۶.۴. کاتالوگ قابلیت‌های سراسری محصول
 
@@ -4435,6 +4413,10 @@ flowchart LR
 | هوش مصنوعی | AI Builder، Model، Prompt، RAG، Agent، Approval، Evaluation، Governance | ۲۳، ۵۴، ۷۹، ۱۱۵ |
 | مدیریت برنامه | Draft/Publish، Version، Environment، Deployment، Rollback، Clone، Hosting، Solution Gallery | ۲۹، ۴۱، ۶۳، ۶۵، ۹۶، ۱۲۱ |
 | امنیت و حاکمیت | Identity، SSO، MFA، Tenant، RBAC/ABAC/ReBAC، Audit، Privacy، KMS، GRC، Isolation | ۱۹، ۳۵ تا ۳۷، ۵۵، ۷۰، ۹۵، ۱۰۱، ۱۱۲ تا ۱۱۷، ۱۲۳ |
+| عملیات مالی و منابع انسانی | Payroll، Benefits، Core Banking، Insurance، Public Revenue، Revenue Recognition و Settlement | ۱۱۸.۵، ۱۳۴، ۱۴۶، ۱۵۰ تا ۱۵۴ |
+| عملیات صنعت و بازار | Retail Merchandising، Construction Controls، Telecom OSS/BSS، Utilities CIS، Legal Matter، Travel Ops، Franchise | ۱۵۵ تا ۱۶۰، ۱۶۳ |
+| تجارت و عملیات تخصصی | Pricing، Fundraising، Advanced Manufacturing، Global Trade، Marketplace، Cold Chain، Digital Subscription، VoC، Fleet، R&D | ۱۶۱ تا ۱۷۲ |
+| بومی‌سازی قانونی | Regulatory Pack، تاریخ اثر، منبع قانون، نسخه قواعد، کشور/منطقه و آزمون سازگاری | ۱۶۵ |
 
 ### ۱۳۶.۵. قواعد تفسیر نقشه
 
@@ -4468,6 +4450,7 @@ flowchart LR
 | محصول، تولید و درآمد | ۱۲۴ تا ۱۲۶ | PLM/QMS/MES، POS/Subscription، LMS/Event |
 | بهره‌وری و ارتباطات | ۱۲۷، ۱۲۸ | Workplace و Contact Center |
 | قابلیت‌های تخصصی و تکمیلی | ۱۳۰ تا ۱۷۲ | Supply Chain، ماژول‌های سازمانی و صنعتی، تجارت جهانی، بازارگاه، زنجیره سرد، اشتراک دیجیتال، تجربه مشتری، ناوگان و R&D |
+| ماژول‌های تخصصی کسب‌وکار و صنعت | ۱۵۰ تا ۱۶۳ | Payroll، Banking، Insurance، Healthcare، Public Sector، Retail، Construction، Telecom، Utilities، Legal، Travel، Pricing، Fundraising و Franchise |
 | نقشه وابستگی و ترتیب اجرا | ۱۳۶، ۱۴۹ | نمودار کلان، گراف وابستگی و ترتیب لایه‌ای |
 
 این جدول برای جلوگیری از گم‌شدن دامنه‌های سند است؛ بخش‌های حاکمیتی و مهندسی در نقشه به‌عنوان کنترل سراسری نمایش داده می‌شوند، نه ماژول کسب‌وکاری قابل فعال‌سازی. ردیابی هر الزام اجرایی همچنان باید با شناسه Requirement در رجیستری بخش ۱۰۲ انجام شود.
@@ -4701,8 +4684,10 @@ CDP لایه یکپارچه‌سازی داده و رضایت مشتری است 
 | ۷ | سازمانی و حاکمیتی | ITSM/ESM، GRC، ITAM/ITOM، ECM/Records، EHS | ۱۲۲، ۱۲۳، ۱۴۰، ۱۴۲ |
 | ۸ | محصول، کیفیت و عملیات تخصصی | PLM/MES، QMS، EAM، Field Service، WMS/TMS، CPQ، Sourcing | ۱۲۴، ۱۳۰ تا ۱۳۳، ۱۳۹، ۱۴۸ |
 | ۹ | داده و تجربه پیشرفته | Data Platform، CDP، Customer Success، Workforce، PRM، Analytics | ۱۳۷، ۱۳۸، ۱۴۳، ۱۴۴، ۱۴۷ |
-| ۱۰ | مالی و عملیات متصل پیشرفته | Revenue، EPM/Treasury/Tax، Travel & Expense، IoT/OT، GIS | ۱۳۴ تا ۱۴۶، ۱۳۵ |
-| ۱۱ | راهکارهای صنعتی و توزیع | Industry Packs، Template، نصب/ارتقا، Localization/Regulatory Pack | ۱۱۹، ۱۲۱ |
+| ۱۰ | مالی و عملیات متصل پیشرفته | Revenue، EPM/Treasury/Tax، Travel & Expense، IoT/OT، GIS، Payroll | ۱۳۴ تا ۱۵۰، ۱۳۵ |
+| ۱۱ | دامنه‌های تخصصی صنعت و سازمان | Banking، Insurance، Healthcare، Public Sector، Retail، Construction، Telecom، Utilities، Legal، Travel، Pricing، Fundraising، Franchise | ۱۵۱ تا ۱۶۳ |
+| ۱۲ | عملیات صنعتی و زنجیره ارزش تخصصی | Advanced Manufacturing، Global Trade، Marketplace، Cold Chain، Digital Subscription، VoC، Fleet، R&D | ۱۲۴.۵، ۱۶۴ تا ۱۷۲ |
+| ۱۳ | بسته‌های صنعتی و توزیع راهکار | Industry Packs، Regulatory Packs، Template، نصب/ارتقا و سازگاری نسخه | ۱۱۹، ۱۲۱، ۱۶۵ |
 
 ### ۱۴۹.۲. قواعد نوع وابستگی
 
@@ -4717,6 +4702,8 @@ CDP لایه یکپارچه‌سازی داده و رضایت مشتری است 
 
 ### ۱۴۹.۳. نمودار مسیر وابستگی و ترتیب فعال‌سازی
 
+این نمودار ترتیب لایه‌ای را نشان می‌دهد؛ یال‌های نقطه‌چین، وابستگی شرطی/اختیاری‌اند. نصب بسته صنعتی از Solution Gallery انجام می‌شود؛ Gallery پیش‌نیاز اجرای خود ماژول‌ها نیست.
+
 ```mermaid
 flowchart TD
   A["۱. هویت / Tenant / Organization / Permission"] --> B["۲. Settings / Feature Catalog / Audit"]
@@ -4724,24 +4711,25 @@ flowchart TD
   C --> D["۴. Designer / Forms / Runtime / Query"]
   D --> E["۵. Workflow / Search / Notification / Files / API"]
   E --> F["۶. Core Business Modules [118]"]
-  F --> G["۷. Portals / CMS / Contact Center / Solution Gallery"]
-  F --> H["۸. Enterprise & Governance [122,123]"]
-  F --> I["۹. Product / Supply Chain / Service / Sourcing [124,130-133]"]
+  F -.-> G["۷. Portals / CMS / Contact Center"]
+  F -.-> H["۸. Enterprise & Governance [122,123]"]
+  F -.-> I["۹. Product / Supply Chain / Service / Sourcing [124,130-133]"]
   C --> J["Data Platform [144]"]
-  F --> J
-  F --> K["Workforce / EAM / Travel & Expense [138,139,141]"]
-  F --> L["CDP / PRM / Customer Success [137,143,147]"]
-  I --> M["EHS / Enterprise Quality / IoT [140,145,148]"]
-  F --> N["Revenue / EPM / Treasury / Tax [134,146]"]
-  J --> L
-  G --> O["۱۰. Industry Packs [119]"]
-  H --> O
-  I --> O
-  K --> O
-  L --> O
-  M --> O
-  N --> O
-  O --> P["۱۳. Solution Gallery / Install / Upgrade [121]"]
+  F -.-> J
+  F -.-> K["Workforce / Payroll / EAM / Travel & Expense [138,139,141,150]"]
+  F -.-> L["CDP / PRM / Customer Success [137,143,147]"]
+  I -.-> M["EHS / Enterprise Quality / IoT [140,145,148]"]
+  F -.-> N["Revenue / EPM / Treasury / Tax [134,146]"]
+  F -.-> X["Industry Domain Modules [151-163]"]
+  I -.-> Y["Advanced Manufacturing / Global Trade / Cold Chain [164,166,168]"]
+  F -.-> Z["Marketplace / Digital Subscription / Pricing [161,167,169]"]
+  J -.-> W["VoC / Fleet / R&D [170-172]"]
+  X -.-> O["Industry Packs [119]"]
+  Y -.-> O
+  Z -.-> O
+  W -.-> O
+  G -.-> O
+  P["Solution Gallery / Regulatory Packs / Install & Upgrade [121,165]"] --> O
   Q["Security / Privacy / Tenant Isolation / SLO / Accessibility"] -. "گیت سراسری در همه مراحل" .-> A
   Q -.-> D
   Q -.-> F
@@ -4770,7 +4758,7 @@ flowchart TD
 - [ ] قابلیت‌های منطقه‌ای مانند Payroll، Tax، E-Invoice، Banking، Healthcare و Data Residency باید Regulatory Pack مستقل، نسخه و تاریخ اعتبار داشته باشند.
 - [ ] ماژول‌های دارای Provider بیرونی باید جایگزین، وضعیت قطع، Retry، هزینه، SLA و امکان انتقال داده داشته باشند.
 - [ ] معیارهای نصب/حذف/ارتقا و مهاجرت داده برای هر ماژول و بسته صنعتی پیش از عرضه تعریف شوند.
-- [ ] پوشش نقشه باید با Manifest و تست‌های E2E بخش ۳۲ و ۴۷ تطبیق یابد؛ صرف حضور عنوان در نمودار معیار تکمیل نیست. بخش‌های ۱۵۰ تا ۱۷۲ باید در نقشه کلان، نقشه وابستگی، ماتریس بسته‌های صنعتی و مسیرهای محصولی ردیابی شوند. بخش‌های ۱۵۰ تا ۱۷۲ باید در نقشه کلان، نقشه وابستگی، ماتریس بسته‌های صنعتی و مسیرهای محصولی ردیابی شوند.
+- [ ] پوشش نقشه باید با Manifest و تست‌های E2E بخش ۳۲ و ۴۷ تطبیق یابد؛ صرف حضور عنوان در نمودار معیار تکمیل نیست. بخش‌های ۱۵۰ تا ۱۷۲ باید در نقشه کلان، نقشه وابستگی، ماتریس بسته‌های صنعتی و مسیرهای محصولی ردیابی شوند.
 
 **معیار خروج:** هیچ ماژول یا بسته‌ای بدون مالک محصول، دامنه، مرز، وابستگی، نقش، داده، سناریوی کامل، تست پذیرش و سیاست فعال‌سازی وارد کاتالوگ قابل عرضه نشود. تمام قابلیت‌های جدید این نسخه تا زمان پیاده‌سازی و تست، انجام‌نشده باقی می‌مانند.
 
