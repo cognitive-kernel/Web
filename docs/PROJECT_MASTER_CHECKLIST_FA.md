@@ -1,6 +1,6 @@
 # سند مادر نیازمندی‌ها و چک‌لیست اجرایی پلتفرم Web
 
-> نسخه سند: 2.7 | زبان: فارسی | مخزن: cognitive-kernel/Web  
+> نسخه سند: 2.8 | زبان: فارسی | مخزن: cognitive-kernel/Web  
 > وضعیت اولیه تمام موارد: انجام‌نشده  
 > این سند مرجع الزام‌آور تحلیل، طراحی، پیاده‌سازی، تست و انتشار پروژه است.
 
@@ -1419,7 +1419,7 @@ deploy/
 | سند مرجع | این فایل |
 | روش تغییر وضعیت | فقط با شواهد پیاده‌سازی و تست |
 | شاخه | main |
-| نسخه سند | 2.7 |
+| نسخه سند | 2.8 |
 
 > این سند مرجع نیازمندی‌ها و چک‌لیست اجرایی پروژه است. پیاده‌سازی باید بر اساس آن انجام شود. این سند به‌تنهایی به معنی پیاده‌سازی قابلیت‌ها نیست. هر تغییر فنی باید همراه با تست، مستندات و به‌روزرسانی دقیق وضعیت همین چک‌لیست باشد.
 
@@ -3878,3 +3878,262 @@ Control Plane باید چرخه عمر Tenant و منابع را مدیریت ک
 - [ ] ثبت کیفیت، دقت، تازگی و منشأ داده‌های مکانی؛ مختصات تخمینی نباید به‌عنوان موقعیت دقیق نمایش داده شود.
 
 **وابستگی کلان:** داده مرجع بخش ۱۲۹؛ نقشه/Geospatial Engine یا Provider؛ ماژول‌های مصرف‌کننده حسب مورد. GIS یک قابلیت اختیاری مشترک است و نباید برای برنامه‌های غیرمکانی پیش‌نیاز باشد.
+
+
+## ۱۳۶. چارت یکپارچه ماژول‌ها، زیرماژول‌ها و آپشن‌های پلتفرم (Unified Product Module & Capability Map)
+
+این چارت نمای یکپارچه محصول است و ارتباط لایه‌های سازنده برنامه، خدمات مشترک، ماژول‌های کسب‌وکاری، بسته‌های صنعتی و قابلیت‌های حاکمیتی را نشان می‌دهد. شناسه‌های داخل کروشه به بخش مرجع همین سند اشاره می‌کنند؛ شرح تفصیلی، چک‌لیست و معیار پذیرش هر قابلیت همچنان در بخش مرجع خودش معتبر است. این نمودار جایگزین جزئیات آن بخش‌ها نیست.
+
+**قاعده خواندن چارت:**
+- مسیر از هسته پلتفرم به ابزار ساخت و اجرای برنامه، سپس خدمات مشترک و ماژول‌های اختیاری کسب‌وکار می‌رسد.
+- فلش‌ها وابستگی یا مصرف قابلیت را نشان می‌دهند، نه الزام به فعال‌سازی همه ماژول‌ها.
+- هر بسته صنعتی ترکیبی انتخابی از ماژول‌های عمومی، داده مرجع و قابلیت‌های تخصصی خودش است.
+- قابلیت‌های پایه امنیت، هویت، Tenant Isolation، Audit و کنترل داده در همه مسیرها اعمال می‌شوند؛ قابلیت‌های تخصصی فقط در صورت نیاز سناریوی برنامه فعال می‌شوند.
+- این چارت وضعیت پیاده‌سازی را اعلام نمی‌کند و هیچ چک‌باکسی را تکمیل‌شده تلقی نمی‌کند.
+
+### ۱۳۶.۱. نمای یکپارچه کل محصول
+
+```mermaid
+flowchart TB
+  subgraph CORE["هسته پلتفرم و کنترل مرکزی"]
+    TEN["Tenant / Project / Organization [19, 35, 36, 77, 82, 95]"]
+    IAM["Identity / SSO / MFA / Session [35, 70]"]
+    AUTH["RBAC / ABAC / ReBAC / Policy [37, 55, 101, 112, 113]"]
+    CTRL["Control Plane / Provisioning / Lifecycle [2, 38, 63, 95]"]
+    PLAN["Plan / Subscription / Metering / Platform Finance [43, 66, 83, 100, 108]"]
+    CONFIG["Settings / Feature Catalog / Capability Manifest [3, 38, 84]"]
+    TEN --> IAM --> AUTH
+    TEN --> CTRL
+    CTRL --> CONFIG
+    CTRL --> PLAN
+  end
+
+  subgraph BUILD["ساخت بصری برنامه و طراحی تجربه"]
+    DESIGN["Visual Designer / Grid / Layout / Responsive [4, 6]"]
+    OBJECTS["Component Library: Inputs, Buttons, Tables, Media, Maps, Charts, Calendar, Wizard [5, 75]"]
+    PAGES["Pages / Navigation / Templates / Preview [4, 29, 41]"]
+    DATA["Data Source / Entity / Schema / Migration / Query / CRUD [11, 48, 53, 98]"]
+    FORMS["Form Builder / Binding / Validation [12]"]
+    DESIGN --> OBJECTS
+    DESIGN --> PAGES
+    DESIGN --> DATA
+    DATA --> FORMS
+    OBJECTS --> PAGES
+  end
+
+  subgraph RUNTIME["اجرای برنامه ساخته‌شده"]
+    APP["Generated Application Runtime / Versioned Release [10, 29, 41, 65, 96, 116]"]
+    RULES["Rules / Events / Workflow / BPMN / Jobs [13, 52, 61, 73, 89]"]
+    UX["Localization / RTL-LTR / Calendar / PWA / Offline [14, 22, 69, 88, 91]"]
+    CONTENT["Rich Text / CMS / Editorial / Website [15, 16, 90, 96]"]
+    REPORT["Reports / Formula / BI / Charts / KPI [17, 49, 85]"]
+    DOCS["Documents / Invoice / Print / Signature [18, 118.5, 118.10, 132]"]
+    APP --> RULES
+    APP --> UX
+    APP --> CONTENT
+    APP --> REPORT
+    APP --> DOCS
+  end
+
+  subgraph SHARED["خدمات مشترک و قابل استفاده توسط همه برنامه‌ها"]
+    MASTER["Business Master Data: Party, Product, Address, Currency, UoM, Tax, Branch, Warehouse [129]"]
+    SEARCH["Global & Advanced Search / Retrieval [39, 71]"]
+    MSG["Notification / Email / SMS / Push / Omnichannel Inbox [40, 120]"]
+    FILES["Files / Media / Storage / OCR / Lifecycle [20, 42, 80]"]
+    INTEG["API / Integration / Webhook / Visual API Builder [21, 51, 53, 72, 86, 92, 99]"]
+    PLUG["Plugin / SDK / Developer Ecosystem [13, 57, 86]"]
+    AI["AI Builder / Model / Prompt / Agent Governance [23, 54, 79, 115]"]
+    COLLAB["Collaboration / Tasks / Calendar / Workplace Productivity [50, 127]"]
+    PORTAL["Self-Service Portals / Customer / Supplier / Employee / Member [120]"]
+    GEO["GIS / Geocoding / Spatial Search / Route / Geofence [135]"]
+  end
+
+  subgraph BUSINESS["ماژول‌های عمومی کسب‌وکار و سازمانی — فعال‌سازی انتخابی"]
+    CRM["CRM: Party 360, Lead, Opportunity, Pipeline, Activity, Quote [118.1]"]
+    SALES["Sales & Commerce: Catalog, Price, Cart, Order, Payment, Return, Refund [118.2]"]
+    BUY["Procurement: Requisition, Purchase Order, Receipt, Supplier [118.3]"]
+    INV["Inventory: Stock, Transfer, Count, Lot, Serial, Warehouse [118.4]"]
+    FIN["Application Finance: GL, AP, AR, Cash, Reconciliation, Period Close [118.5]"]
+    HR["HR & Workforce: Recruitment, Employee, Leave, Attendance, Payroll [118.6]"]
+    PM["Project & Work: Project, Task, Dependency, Resource, Timesheet [118.7]"]
+    CASE["Customer Service: Ticket, Case, SLA, Queue, Escalation, Knowledge [118.8]"]
+    BOOK["Booking: Availability, Capacity, Appointment, Resource, Cancellation [118.9]"]
+    CLMBASE["Documents & Contracts: Version, Review, Approval, E-Sign [118.10]"]
+    SURVEY["Survey & Registration: Form, Assessment, Enrollment, Evaluation [118.11]"]
+    ASSET["Assets & Maintenance: Asset, Work Order, Preventive Maintenance [118.12]"]
+    MKT["Marketing: Audience, Consent, Campaign, Journey, Attribution [118.13]"]
+    KNOW["Knowledge & Teamwork: Wiki, Workspace, Discussion, Shared Tasks [118.14]"]
+    ITSM["ITSM / ESM / ITOM / ITAM / CMDB / SecOps [122]"]
+    GRC["GRC: Risk, Policy, Control, Audit, Compliance [123]"]
+    PLM["PLM / QMS / MES: Engineering, BOM, Quality, Production [124]"]
+    POS["POS / Subscription / Rental / Loyalty / Marketplace [125]"]
+    LMS["LMS / Courses / Learning Paths / Events [126]"]
+    CONTACT["Contact Center: Voice, IVR, Queue, Recording, Agent Desktop [128]"]
+    SC["Supply Chain: Forecast, S&OP, MRP, ATP/CTP, WMS, TMS, Order Orchestration [130]"]
+    PIM["PIM / Product Configuration / CPQ / Quote [131]"]
+    SOURCING["Strategic Sourcing / RFx / Supplier Lifecycle / CLM [132]"]
+    FIELD["Field Service: Entitlement, Dispatch, Mobile Work Order, Van Stock [133]"]
+    EPM["EPM / FP&A / Treasury / Tax / Consolidation / Close [134]"]
+  end
+
+  subgraph INDUSTRY["بسته‌های راهکار صنعتی — ترکیب ماژول‌های عمومی با قواعد تخصصی"]
+    EDU["آموزش: LMS, Enrollment, Portal, Assessment, Fee [119.1]"]
+    HEALTH["سلامت: Patient, Appointment, Clinical Workflow, Billing, Consent [119.2]"]
+    REAL["املاک: Property, Lease, Tenant, Maintenance, Payment, GIS [119.3]"]
+    HOSP["هتل: Reservation, Room, Guest, Housekeeping, POS [119.4]"]
+    MANU["تولید: PLM, BOM, MRP, MES, QMS, WMS [119.5]"]
+    LOG["حمل‌ونقل: Fleet, Dispatch, TMS, WMS, Tracking, GIS [119.6]"]
+    CONST["ساخت‌وساز: Project, BOQ, Contract, Procurement, Equipment, Progress [119.7]"]
+    PROF["خدمات حرفه‌ای: CRM, Project, Time, Contract, Invoice [119.8]"]
+    RETAIL["خرده‌فروشی: POS, Commerce, Inventory, Loyalty, Marketplace [119.9]"]
+    AGRI["کشاورزی: Farm, Field, Crop, Inventory, Traceability, GIS [119.10]"]
+    PUBLIC["عمومی/غیرانتفاعی: Case, Grant, Member, Portal, Finance [119.11]"]
+    INS["بیمه: Policy, Underwriting, Premium, Claim, Reserve, Agent [119.13]"]
+    UTIL["خدمات شهری: Customer, Meter, Tariff, Billing, Network, Field Service, GIS [119.14]"]
+    TEL["مخابرات: Subscription, Service Catalog, Provisioning, Usage, Trouble Ticket [119.15]"]
+  end
+
+  subgraph GALLERY["ترکیب، نصب و توزیع راهکار"]
+    GALLERYNODE["Solution Gallery / App Templates / Industry Packs / Preview / Install / Clone / Upgrade [121]"]
+    CUSTOM["تنظیم نقش، منو، صفحه، Workflow، گزارش، زبان، داده نمونه و قابلیت‌های اختیاری"]
+    GALLERYNODE --> CUSTOM
+  end
+
+  subgraph GOVERN["حاکمیت و عملیات سراسری"]
+    SEC["Security / Privacy / KMS / Threat / Abuse / Supply Chain [55, 81, 97, 101, 104, 112, 113]"]
+    DATAOPS["Data Governance / Lineage / Retention / Migration / Backup / Recovery [48, 60, 74, 78, 98]"]
+    OPS["Observability / SLO / Resilience / HA-DR / Provider Health [56, 62, 76, 93, 99, 103, 107, 114]"]
+    QUALITY["Testing / Accessibility / UX / Product Analytics / Release Gates [27, 58, 59, 68, 69, 87, 91, 104, 110]"]
+    ARCH["Architecture / Dependency Rules / ADR / Traceability / Portfolio [44, 102, 109, 117]"]
+  end
+
+  CORE --> BUILD
+  BUILD --> RUNTIME
+  CORE --> SHARED
+  RUNTIME --> SHARED
+  SHARED --> BUSINESS
+  MASTER --> CRM
+  MASTER --> SALES
+  MASTER --> BUY
+  MASTER --> INV
+  MASTER --> FIN
+  MASTER --> SC
+  MASTER --> PIM
+  CRM --> SALES
+  BUY --> INV
+  SALES --> FIN
+  SALES --> POS
+  INV --> SC
+  BUY --> SOURCING
+  SOURCING --> CLMBASE
+  ASSET --> FIELD
+  CASE --> FIELD
+  BOOK --> FIELD
+  PIM --> SALES
+  PLM --> SC
+  FIN --> EPM
+  CRM --> CONTACT
+  CASE --> CONTACT
+  SEARCH --> BUSINESS
+  MSG --> BUSINESS
+  FILES --> BUSINESS
+  INTEG --> BUSINESS
+  RULES --> BUSINESS
+  PORTAL --> CRM
+  PORTAL --> SALES
+  PORTAL --> BUY
+  GEO --> FIELD
+  GEO --> SC
+  GEO --> INDUSTRY
+  BUSINESS --> INDUSTRY
+  SHARED --> GALLERY
+  INDUSTRY --> GALLERY
+  BUILD --> GALLERY
+  GOVERN -. "کنترل سراسری و مستقل از دامنه" .-> CORE
+  GOVERN -.-> BUILD
+  GOVERN -.-> RUNTIME
+  GOVERN -.-> SHARED
+  GOVERN -.-> BUSINESS
+  GOVERN -.-> INDUSTRY
+```
+
+### ۱۳۶.۲. نقشه گزینه‌ها و قابلیت‌های سازنده برنامه
+
+| حوزه | ماژول‌ها و گزینه‌های قابل انتخاب | مرجع تفصیلی |
+|---|---|---|
+| طراحی بصری | Grid، Row/Column، Cell، Merge، Resize، Drag & Drop، Layer، Group، Undo/Redo، Snap، Zoom، Responsive، Page، Navigation، Template، Preview | ۴، ۶ |
+| کتابخانه اجزا | Text، Input، Password، Date/Time، Select، Checkbox، Radio، Switch، Button، Link، Image، Video، Audio، File، Table، Rich Text، Calendar، Map، Chart، Tree، Wizard، PDF، Signature | ۵، ۷۵ |
+| داده و فرم | Data Source، Entity، Schema، Relation، Migration، Query Builder، CRUD، Binding، Validation، Dynamic Form، Visual Database Designer | ۱۱، ۱۲، ۴۸، ۵۳، ۹۸ |
+| رفتار برنامه | Event، Rule، Condition، Action، Workflow، BPMN، Queue، Job، Scheduler، Retry، Idempotency، Saga | ۱۳، ۵۲، ۶۱، ۷۳، ۸۹ |
+| تجربه و محتوا | RTL/LTR، Locale، Number، Currency، Calendar، Offline، PWA، Rich Text، CMS، Editorial، Website، SEO | ۱۴، ۱۵، ۱۶، ۲۲، ۶۹، ۸۸، ۹۰، ۹۶ |
+| تحلیل و خروجی | Report، Dashboard، KPI، Formula، Calculation، Chart، Data Export، Invoice، Document، Print، E-Sign | ۱۷، ۱۸، ۴۹، ۸۵ |
+| اتصال و توسعه | REST/API، Webhook، Connector، Integration Mapping، Plugin، SDK، External Provider، Visual API Builder | ۲۱، ۵۱، ۵۳، ۵۷، ۷۲، ۸۶، ۹۹ |
+| هوش مصنوعی | AI Builder، Model Provider، Prompt، RAG، AI Action، Agent، Human Approval، Model Evaluation، Governance | ۲۳، ۵۴، ۷۹، ۱۱۵ |
+| تجربه کاربری و همکاری | Search، Notification، Inbox، Task، Calendar، Collaboration، Portal، Omnichannel، Contact Center | ۳۹، ۴۰، ۵۰، ۷۱، ۱۲۰، ۱۲۷، ۱۲۸ |
+| مدیریت برنامه | Draft/Publish، Version، Environment، Deployment، Rollback، Clone، App Lifecycle، Hosting، Template Gallery | ۲۹، ۴۱، ۶۳، ۶۵، ۹۶، ۱۲۱ |
+| امنیت و اداره | Identity، SSO، MFA، Tenant، Organization، RBAC/ABAC/ReBAC، Audit، Privacy، KMS، GRC، ITSM، Runtime Isolation | ۱۹، ۳۵ تا ۳۷، ۵۵، ۷۰، ۹۵، ۱۰۱، ۱۱۲ تا ۱۱۷، ۱۲۲، ۱۲۳ |
+
+### ۱۳۶.۳. نقشه ماژول‌های عمومی کسب‌وکار و گزینه‌های اصلی
+
+| ماژول | گزینه‌ها و جریان‌های اصلی | وابستگی‌های متداول؛ فقط در صورت نیاز |
+|---|---|---|
+| CRM | مشتری ۳۶۰، سرنخ، فرصت، قیف، فعالیت، Quote، پیگیری، نماینده و کمیسیون | Party، Search، Notification؛ فروش و Contact Center اختیاری |
+| فروش و تجارت | کاتالوگ، قیمت، تخفیف، سبد، Checkout، سفارش، پرداخت، تحویل، مرجوعی و بازپرداخت | Product، Tax، Currency؛ انبار، حمل، POS و مالی اختیاری |
+| خرید | درخواست خرید، RFQ، سفارش، دریافت، کنترل و ارزیابی تأمین‌کننده | Party، Product؛ انبار، بودجه و Sourcing اختیاری |
+| انبار | موجودی، محل، انتقال، شمارش، بچ، سریال، رزرو و گردش کالا | Product، UoM، Warehouse؛ خرید، فروش و WMS پیشرفته اختیاری |
+| مالی برنامه مشتری | دفتر کل، دریافتنی، پرداختنی، دریافت/پرداخت، بانک، مغایرت و بستن دوره | Currency، Tax، Fiscal Calendar؛ EPM و Treasury پیشرفته اختیاری |
+| منابع انسانی | جذب، پرونده، قرارداد، ساختار، حضور، مرخصی، شیفت، ارزیابی و حقوق | Identity، Organization؛ Payroll/Finance Provider حسب دامنه |
+| پروژه و وظایف | پروژه، WBS، وظیفه، وابستگی، زمان‌بندی، منابع، هزینه و Timesheet | Identity، Calendar؛ مالی و منابع انسانی اختیاری |
+| خدمات مشتری | Ticket، Case، صف، SLA، ارجاع، Escalation، حل و رضایت | Customer/Party، Notification؛ Contact Center اختیاری |
+| رزرو | منبع، ظرفیت، Availability، Slot، رزرو، لغو، No-show و پرداخت | Resource، Calendar؛ GIS و Payment اختیاری |
+| اسناد و قرارداد | Template، نسخه، بازبینی، Redline، Approval، E-Sign، تعهد و تمدید | File، Identity؛ CLM پیشرفته اختیاری |
+| نظرسنجی و ثبت‌نام | فرم، دعوت، پاسخ، ارزیابی، امتیاز، ثبت‌نام و گواهی | Form، Identity؛ LMS و Event اختیاری |
+| دارایی و نگهداری | دارایی، محل، مالک، گارانتی، دستورکار، سرویس و نگهداری پیشگیرانه | Master Data؛ GIS و Field Service اختیاری |
+| بازاریابی | Audience، Segment، Consent، Campaign، Journey، Promotion و Attribution | CRM، Notification؛ کانال Provider اختیاری |
+| دانش و همکاری | Wiki، مقاله، فضای تیمی، بحث، فایل، وظیفه و جستجو | Identity، Search، File؛ Portal اختیاری |
+| ITSM/ESM/ITOM/ITAM | Service Catalog، Incident، Problem، Change، CMDB، Asset، Event و SecOps | Identity، Asset، Workflow؛ ابزار امنیتی بیرونی اختیاری |
+| GRC | Risk، Policy، Control، Evidence، Audit، Compliance، Issue و Remediation | Identity، Audit، Document؛ Regulatory Pack اختیاری |
+| PLM/QMS/MES | Product Lifecycle، BOM، Engineering Change، Quality، Inspection، Production Order و Traceability | Product Master؛ MRP/WMS و تجهیزات فقط برای تولید |
+| POS/Subscription/Rental/Marketplace | صندوق، پرداخت، شیفت، اشتراک، تمدید، مصرف، اجاره، ودیعه، Loyalty و چندفروشنده‌ای | Sales، Product، Payment؛ Inventory و Tax حسب مدل |
+| LMS/Event | Course، Lesson، Enrollment، Learning Path، Assessment، Certificate، Event و Ticket | Identity، Content؛ Payment و Portal اختیاری |
+| Workplace Productivity | Workspace، Task، Calendar، Approval، Notes، Team، Document و Meeting | Identity، Notification؛ Contact Center مستقل |
+| Contact Center | Voice، IVR، Queue، Routing، Agent Desktop، Recording، Transcript و QA | CRM، Ticket، Provider تلفنی؛ هسته CRM مستقل می‌ماند |
+| زنجیره تأمین | Forecast، Demand/Supply Planning، S&OP، MRP، Replenishment، ATP/CTP، WMS، TMS و Orchestration | Product، Inventory، Purchase، Sales؛ PLM فقط برای تولید |
+| PIM/CPQ | Attribute، Variant، Bundle، Channel Content، Configuration Rule، Price، Discount، Margin و Quote | Product، CRM، Sales؛ PLM فقط برای محصول مهندسی |
+| Sourcing/CLM | Spend، Sourcing Plan، RFx، Bid Evaluation، Supplier Onboarding، Contract، Obligation و Renewal | Procurement، Document، Finance؛ Portal اختیاری |
+| Field Service | Entitlement، Warranty، Dispatch، Skill، Mobile Work Order، Van Stock، Parts، Signature و Billing | Case، Asset، Inventory، Booking؛ GIS و Offline اختیاری |
+| EPM/Treasury/Tax | Budget، Forecast، Scenario، KPI، Consolidation، Intercompany، Cash، Bank، Tax و Close | Application Finance، Master Data؛ Provider بانکی/مالیاتی حسب کشور |
+
+### ۱۳۶.۴. نقشه بسته‌های راهکار صنعتی
+
+| بسته صنعتی | ترکیب ماژول‌های اصلی و گزینه‌های تخصصی | مرجع |
+|---|---|---|
+| آموزش | LMS، ثبت‌نام، دانشجو/والد، کلاس، برنامه، حضور، ارزیابی، گواهی و شهریه | ۱۱۹.۱ |
+| سلامت | پرونده بیمار، نوبت، پذیرش، گردش درمان، رضایت، نسخه/خدمت، بیمه و صورتحساب؛ قابلیت بالینی تابع مقررات | ۱۱۹.۲ |
+| املاک | ملک، واحد، مالک، مستأجر، قرارداد اجاره، بازدید، تعمیر، دریافت و GIS | ۱۱۹.۳ |
+| هتل و اقامت | اتاق، نرخ، Availability، رزرو، مهمان، پذیرش، Housekeeping، خدمات و POS | ۱۱۹.۴ |
+| تولید و کارخانه | PLM، BOM، MRP، MES، QMS، کنترل کیفیت، برنامه تولید، WMS و نگهداری | ۱۱۹.۵ |
+| حمل‌ونقل و لجستیک | ناوگان، راننده، Dispatch، TMS، WMS، بارنامه، رهگیری، تحویل و GIS | ۱۱۹.۶ |
+| ساخت‌وساز و پیمانکاری | پروژه، WBS، BOQ، برآورد، مناقصه، قرارداد، صورت‌وضعیت، تغییرکار، تجهیز و پیشرفت | ۱۱۹.۷ |
+| خدمات حرفه‌ای/حقوقی | CRM، پرونده، قرارداد، زمان‌سنجی، وظیفه، سند، صورتحساب و محرمانگی | ۱۱۹.۸ |
+| خرده‌فروشی | POS، فروشگاه، کاتالوگ، قیمت، موجودی، Loyalty، سفارش آنلاین و مرجوعی | ۱۱۹.۹ |
+| کشاورزی | مزرعه، قطعه زمین، کشت، عملیات، نهاده، برداشت، ردیابی، انبار و GIS | ۱۱۹.۱۰ |
+| عمومی و غیرانتفاعی | عضو، شهروند، درخواست، پرونده، کمک مالی/Grant، رویداد، پرتال و مالی | ۱۱۹.۱۱ |
+| بیمه | محصول بیمه، پوشش، نرخ، Underwriting، صدور، تمدید، الحاقیه، Claim، ذخیره و کارگزار | ۱۱۹.۱۳ |
+| انرژی، آب و خدمات شهری | مشترک، محل مصرف، کنتور، قرائت، تعرفه، صورتحساب، قطع/وصل، خرابی شبکه، Field Service و GIS | ۱۱۹.۱۴ |
+| مخابرات | کاتالوگ سرویس، بسته، Subscription، Provisioning، شماره سرویس، مصرف/Rating، خرابی و SLA | ۱۱۹.۱۵ |
+
+### ۱۳۶.۵. قواعد ترکیب و وابستگی ماژول‌ها
+
+- [ ] هر برنامه باید فقط Capabilityهای موردنیاز خود را از کاتالوگ انتخاب کند؛ فعال‌سازی همه ماژول‌ها یا بسته‌های صنعتی اجباری نیست.
+- [ ] هر ماژول باید حداقل به‌صورت مستقل و بدون فعال‌سازی ماژول‌های نامرتبط قابل نصب، پیکربندی، ارتقا، غیرفعال‌سازی و حذف باشد.
+- [ ] وابستگی اجباری و اختیاری باید در Manifest ماشین‌خوان هر ماژول مشخص شود؛ وابستگی اختیاری نباید مانع نصب یا اجرای حالت پایه شود.
+- [ ] هر بسته صنعتی باید فهرست ماژول‌های پایه، اختیاری، وابستگی‌ها، نقش‌ها، صفحات، Workflowها، گزارش‌ها، Localeها و داده نمونه خود را اعلام کند.
+- [ ] قابلیت‌های مشترک مانند Party، Product، Currency، UoM، Tax، Address، Search، Notification، File و Audit باید مرجع واحد داشته باشند؛ ماژول‌ها نباید Master موازی و ناسازگار ایجاد کنند.
+- [ ] اتصال بین ماژول‌ها از قراردادهای عمومی، API/Event و مالکیت داده مشخص عبور کند؛ مصرف‌کننده نباید مستقیماً جداول داخلی ماژول دیگر را تغییر دهد.
+- [ ] خاموش‌کردن Plugin، AI، GIS، Contact Center، Payment Provider، Offline یا هر قابلیت اختیاری نباید مسیرهای مستقل و پایه را از کار بیندازد.
+- [ ] نصب، ارتقا، Clone و حذف Template/Industry Pack باید پیش‌نمایش اثر، کنترل ناسازگاری نسخه و حفاظت از داده عملیاتی مشتری داشته باشد.
+- [ ] برای هر ماژول باید نقش‌ها، منوها، داشبورد، فرم‌ها، وضعیت‌ها، عملیات، اعلان‌ها، گزارش‌ها، تنظیمات، داده مرجع، مجوزها و مسیرهای کاربری در کاتالوگ محصول ثبت شوند.
+- [ ] نقشه وابستگی نهایی باید از Manifest و قراردادهای واقعی تولید شود و با این نمای مستند تطبیق داده شود؛ نمودار دستی به‌تنهایی اثبات سازگاری اجرایی نیست.
+
+**معیار پذیرش چارت:** همه دامنه‌های محصولی تعریف‌شده در بخش‌های ۱ تا ۱۳۵ باید در یکی از لایه‌های این نقشه قابل ردیابی باشند؛ هر ماژول و بسته صنعتی باید گزینه‌های اصلی، مرجع تفصیلی و وابستگی‌های شرطی مشخص داشته باشد. این معیار صرفاً تعریف نیازمندی است و تا پیاده‌سازی و تست، چک‌باکس‌های مرتبط خالی می‌مانند.
