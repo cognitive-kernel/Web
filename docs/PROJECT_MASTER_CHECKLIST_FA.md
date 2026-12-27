@@ -1,6 +1,6 @@
 # سند مادر نیازمندی‌ها و چک‌لیست اجرایی پلتفرم Web
 
-> نسخه سند: 2.1 | زبان: فارسی | مخزن: cognitive-kernel/Web  
+> نسخه سند: 2.2 | زبان: فارسی | مخزن: cognitive-kernel/Web  
 > وضعیت اولیه تمام موارد: انجام‌نشده  
 > این سند مرجع الزام‌آور تحلیل، طراحی، پیاده‌سازی، تست و انتشار پروژه است.
 
@@ -97,6 +97,8 @@
 - [ ] تهیه مدل ظرفیت، محدودیت‌ها و اهداف کارایی.
 - [ ] تعیین مرورگرها و دستگاه‌های پشتیبانی‌شده.
 - [ ] تعیین سیاست نگهداری، حذف، آرشیو و حریم خصوصی.
+- [ ] ایجاد ساختار واقعی `docs/architecture/README.md` و `docs/architecture/ADR/` شامل قالب ADR، وضعیت تصمیم، مالک، تاریخ، گزینه‌های بررسی‌شده، پیامدها و تاریخ بازبینی؛ ارجاع به مسیر خالی یا صرفاً نام‌بردن از ADR معیار تکمیل نیست.
+- [ ] ثبت ADRهای پایه برای MVP/Non-Goals، معماری اجرایی و مرز ماژول‌ها، Tenant Isolation، Runtime/App Isolation، مدل استقرار، داده و Migration، API/Component Compatibility، Sandbox، AI Agent Governance و SLO/DR؛ تصمیم‌های حل‌نشده باید صریحاً باز و دارای مالک/موعد باشند.
 - [ ] تهیه نقشه راه و وابستگی فازها.
 
 ## ۴. محیط طراحی گرافیکی (Visual Designer)
@@ -1044,6 +1046,9 @@ deploy/
 - [ ] ایجاد محیط موقت و ایزوله برای Pull Request و امکان حذف خودکار آن.
 - [ ] افزودن Instrumentation اولیه Log/Metric/Trace، Correlation ID و Redaction از اولین سرویس.
 - [ ] تعریف Data Flow Map، Privacy by Design و سیاست نگهداری داده از زمان طراحی.
+- [ ] ایجاد ADR Template و ثبت تصمیم‌های معماری پایه در مسیر واقعی docs/architecture/ADR؛ وجود فایل‌ها و ارجاع معتبر باید کنترل شود.
+- [ ] تعریف مرز اعتماد و Threat Model جداگانه برای Platform Control Plane، Data Plane، Designer، Generated App Runtime، Plugin و AI Agent؛ اعتماد بین این دامنه‌ها نباید ضمنی باشد.
+- [ ] تعریف قرارداد حداقلی ایزولاسیون App Runtime و معیار انتخاب Sandbox پیش از فعال‌سازی Script/Custom Component/کد اجرایی.
 - [ ] انتخاب یک Vertical Slice کوچک برای اعتبارسنجی زودهنگام مسیر ساخت تا اجرای یک برنامه.
 - [ ] انجام Product Discovery با مصاحبه/مشاهده مشتریان هدف، اعتبارسنجی مسئله و آزمون راه‌حل پیش از تثبیت دامنه MVP.
 - [ ] تعریف معیارهای محصول شامل Time-to-First-Value، Activation، Task Success، Adoption، Retention و هزینه پشتیبانی؛ تعیین روش جمع‌آوری با حداقل داده و رعایت رضایت/حریم خصوصی.
@@ -1117,6 +1122,9 @@ deploy/
 - [ ] مسیریابی مستقیم URL، State، Event و Error Boundary.
 - [ ] به‌روزرسانی جزئی Component بدون Refresh کامل صفحه.
 - [ ] Binding و قرارداد ورودی/خروجی Component.
+- [ ] طبقه‌بندی Metadata/Expression/Formula/Script/Custom Component و تعریف مرز اجرای امن هر نوع؛ کد غیرقابل اعتماد نباید در Process یا Origin مورد اعتماد پلتفرم اجرا شود.
+- [ ] ایزوله‌سازی Runtime در سطح Application و Tenant با Resource Budget، Egress Policy، Capability-based Data Access و Fail-Closed؛ Sandbox افزونه جایگزین این مرز نیست.
+- [ ] جداسازی امن Preview/Published Origin و اعتبارسنجی پیام‌های بین Contextها؛ جلوگیری از DOM/Origin Escape و دسترسی برنامه به پنل Designer/Admin.
 - [ ] مدیریت چرخه عمر Initialize/Update/Destroy و جداسازی منابع.
 **پیش‌نیاز:** خروج فاز ۵؛ قراردادهای داده و مجوز از فاز ۱ و ۴.
 **معیار خروج:** صفحه منتشرشده از URL مستقیم اجرا شود؛ عملیات عادی فقط بخش متأثر را به‌روزرسانی کند؛ آزمون عدم نشت حافظه و مجوز موفق باشد.
@@ -1182,6 +1190,7 @@ deploy/
 
 ### فاز ۱۳: Plugin، SDK و اکوسیستم توسعه‌دهنده
 - [ ] Plugin SDK، Manifest، Permission Scope و قرارداد نسخه.
+- [ ] تفکیک قرارداد و چرخه عمر Sandbox افزونه از Sandbox اجرای کد سفارشی برنامه مشتری طبق بخش ۱۱۶؛ تست و مجوزهای این دو دامنه مستقل باشند.
 - [ ] Sandbox با محدودیت CPU/RAM/زمان/فایل/شبکه و Egress.
 - [ ] امضا، منشأ، بررسی و چرخه نصب/ارتقا/تعلیق/حذف افزونه.
 - [ ] Developer Portal و مستندات توسعه.
@@ -1197,6 +1206,7 @@ deploy/
 - [ ] تعریف Agent Identity مستقل، Delegated Authorization، Credential کوتاه‌عمر و Tool Allowlist؛ مدل/Prompt نباید مرجع مجوز باشد.
 - [ ] جداسازی Read/Draft/Execute، Approval برای اقدامات حساس، سقف هزینه/زمان/فراخوانی ابزار و Kill Switch در سطح Agent/Tool/Tenant.
 - [ ] ثبت Audit کامل Agent Run و آزمون Prompt Injection، Tool Confusion، Data Exfiltration و عبور Tenant؛ اعمال این موارد فقط برای قابلیت‌های Agent/Tool فعال الزامی است.
+- [ ] پوشش چرخه عمر Agent شامل Goal/Policy، Memory/Context Provenance، Tool/Model Supply Chain، Inter-Agent Trust، Human Approval، Rogue Agent Detection و مهار Cascading Failure طبق بخش ۱۱۵ و OWASP Top 10 for Agentic Applications؛ ارزیابی فقط به Prompt Injection محدود نشود.
 - [ ] اعمال Tenant/Permission Filtering در Embedding، Vector Store، RAG، Cache و تاریخچه گفتگو و آزمون عدم بازیابی داده Tenant دیگر.
 **پیش‌نیاز:** خروج فازهای ۱، ۴ و ۶؛ اتصال به Provider خارجی از قراردادهای فاز ۱۲ و اجرای ابزار/افزونه از فاز ۱۳ تبعیت می‌کند. مدل محلی یا AI بدون ابزار خارجی نباید بی‌دلیل به این فازها وابسته شود.
 **معیار خروج:** AI فقط در محدوده مجوز کاربر عمل کند؛ خروجی پیش از انتشار بازبینی شود؛ تست نشت و دسترسی غیرمجاز موفق باشد.
@@ -1288,17 +1298,20 @@ deploy/
 - [ ] اجرای آزمون Adversarial برای Query/Workflow Resource Exhaustion، Full Scan، Retry Storm، Queue Flood و لغو عملیات؛ اثبات محدودماندن اثر در Tenant مبدأ.
 - [ ] اجرای آزمون Chaos و Fault Injection برای Control Plane شامل قطعی، تأخیر، رویداد خارج از ترتیب، Provider نیمه‌در‌دسترس، عملیات تکراری و Reconciliation؛ بررسی عدم توقف بی‌دلیل Data Plane.
 - [ ] اجرای Red Team عامل‌های AI در صورت فعال بودن شامل Delegation، Tool Abuse، Prompt Injection، Credential Leakage، Cross-Tenant Access و Resource Exhaustion.
+- [ ] آزمون مستقل App Runtime Sandbox شامل Escape، App-to-App و Tenant-to-Tenant، Origin/DOM، Egress/SSRF، Secret، Cache، Resource Exhaustion و Kill Switch.
+- [ ] اجرای Red Team Agent بر اساس تمام دسته‌های تهدید Agentic شامل Goal Hijack، Tool Misuse، Identity/Privilege Abuse، Supply Chain، Unexpected Code Execution، Memory/Context Poisoning، Inter-Agent Communication، Cascading Failure، Human-Agent Trust و Rogue Agent.
 - [ ] آزمون Export/Import برنامه در مقصد مستقل با Dependencyهای مفقود، نسخه ناسازگار، فایل خراب و Secret؛ Import باید Fail Safe و قابل پیش‌بینی باشد.
 - [ ] اجرای آزمون Adversarial جداسازی Tenant در تمام مسیرهای مشترک و ثبت پوشش/شواهد هر مسیر.
 **پیش‌نیاز:** قابلیت‌های هدف برای عرضه و کنترل‌های امنیت/عملیات متناظر؛ تست‌ها می‌توانند زودتر و پیوسته اجرا شوند، اما این فاز ارزیابی جامع است.
 **معیار خروج:** هیچ نقص بحرانی باز بدون تصمیم رسمی و مالک ریسک وجود نداشته باشد؛ گزارش مستقل و شواهد تست برای دامنه عرضه ثبت شده باشد.
 
 ### فاز ۲۴: Alpha داخلی و اعتبارسنجی محصول
-- [ ] اجرای سناریوهای E2E بخش ۳۲ و سناریوهای تکمیلی بخش ۴۷ (از جمله E2E-21 تا E2E-44) در محیط داخلی با داده ساختگی و بر اساس دامنه Alpha؛ سناریوهای خارج از دامنه باید صریحاً مستثنا و دلیل آن ثبت شود.
+- [ ] اجرای سناریوهای E2E بخش ۳۲ و سناریوهای تکمیلی بخش ۴۷ (از جمله E2E-21 تا E2E-46) در محیط داخلی با داده ساختگی و بر اساس دامنه Alpha؛ سناریوهای خارج از دامنه باید صریحاً مستثنا و دلیل آن ثبت شود.
 - [ ] آزمون نصب، ارتقا، Migration، Rollback و بازیابی از صفر.
+- [ ] اجرای E2E-45 و E2E-46 بخش ۴۷ در دامنه Alpha؛ سناریوهای خارج از دامنه باید با دلیل و تأیید ثبت شوند.
 - [ ] آزمون ماژولار بودن، جداسازی Tenant، UX و کارایی.
 - [ ] ثبت نقص‌ها، مالک، شدت، مهلت و نتیجه Regression.
-- [ ] اجرای E2E-36 تا E2E-44 بخش ۴۷ در محدوده قابلیت‌های Alpha و ثبت استثناهای خارج از دامنه.
+- [ ] اجرای E2E-36 تا E2E-46 بخش ۴۷ در محدوده قابلیت‌های Alpha و ثبت استثناهای خارج از دامنه.
 **پیش‌نیاز:** دو خروجی جدا تعریف شود: (۱) Vertical Slice فنی داخلی پس از تکمیل مسیر منتخب و پیش‌نیازهای مستقیم آن، معمولاً فازهای ۰ تا ۷، قابل اجراست؛ (۲) Alpha قابل استفاده توسط کاربر منتخب علاوه بر مسیر فنی، به Artifact و استقرار کنترل‌شده فاز ۱۵، کنترل‌های امنیتی/رخداد متناسب از فاز ۱۶، پایش و Backup/Restore متناسب از فاز ۱۷، پشتیبانی حداقلی فاز ۲۰ و بررسی حقوقی/حریم خصوصی متناسب از فاز ۲۲ نیاز دارد. Platform Alpha فقط برای قابلیت‌های داخل دامنه خود به خروج فازهای مرتبط نیاز دارد؛ تکمیل همه قابلیت‌های کل پلتفرم شرط Alpha محدود نیست.
 **معیار خروج:** سناریوهای حیاتی Alpha بدون نقص Blocker/Critical اجرا شوند؛ نصب و بازیابی تکرارپذیر باشد.
 
@@ -1312,6 +1325,8 @@ deploy/
 - [ ] تأیید Degraded Mode، Reconciliation، بازیابی Control Plane و عملیات Kill Switch پیش از Pilot چند Tenant.
 - [ ] در صورت فعال بودن Agent، تأیید هویت مستقل، Scope ابزارها، Approval، Audit، سقف مصرف و Kill Switch پیش از Pilot.
 - [ ] تأیید آزمون Export/Import و خروج Tenant برای قالب‌ها و قابلیت‌های قابل‌حملی که در قرارداد Pilot وعده داده شده‌اند.
+- [ ] تأیید App Runtime Isolation و Sandbox برای تمام انواع Script/Component/Preview فعال در دامنه Pilot.
+- [ ] در صورت فعال بودن Agent خودمختار، تأیید پوشش تهدیدهای Agentic و آزمون مهار Agent مخرب/ازکنترل‌خارج‌شده پیش از Pilot.
 - [ ] تأیید ماتریس Tenant Boundary، پوشش تست Cross-Tenant و کنترل دسترسی Support/Admin پیش از ورود Tenant واقعی.
 **پیش‌نیاز:** خروج فاز ۲۴ و گیت‌های امنیت، عملیات، داده و حقوق متناسب با قابلیت‌های Pilot.
 **معیار خروج:** دوره Pilot مصوب بدون رخداد حل‌نشده بحرانی طی شود؛ SLO و شاخص‌های UX/هزینه در حدود مصوب باشند.
@@ -1326,6 +1341,8 @@ deploy/
 - [ ] تأیید Test Evidence معتبر، وضعیت تست‌های ناپایدار و گزارش کیفیت مهندسی/تحویل.
 - [ ] رد انتشار قابلیت Control Plane در صورت نبود Reconciliation، Degraded Mode و شواهد بازیابی مستقل.
 - [ ] رد انتشار Agent اجرایی در صورت نبود Identity/Delegation/Tool Scope/Audit/Kill Switch؛ این گیت فقط برای Agentهای دارای اختیار اجرا اعمال می‌شود.
+- [ ] رد انتشار قابلیت اجرای Script/Custom Component در صورت نبود Sandbox مستقل، Egress Policy، Resource Budget، Kill Switch و شواهد App/Tenant Isolation.
+- [ ] رد انتشار Agent خودمختار در صورت نبود پوشش تهدیدهای Agentic، کنترل حافظه/ابزار/هویت و آزمون مهار Cascading Failure و Rogue Agent.
 - [ ] عدم ادعای Portability برای برنامه/داده‌ای که Export/Import آن در مقصد مستقل و با Dependencyهای اعلام‌شده آزموده نشده است.
 - [ ] رد انتشار در صورت وجود مسیر Tenant-aware فاقد تست مرز امنیتی یا Tenant Context معتبر.
 **پیش‌نیاز:** خروج فاز ۲۵ و گیت‌های اجباری امنیت، داده، پایداری، حقوق و تجربه کاربر برای هر قابلیت عرضه‌شده.
@@ -1375,7 +1392,7 @@ deploy/
 | سند مرجع | این فایل |
 | روش تغییر وضعیت | فقط با شواهد پیاده‌سازی و تست |
 | شاخه | main |
-| نسخه سند | 2.1 |
+| نسخه سند | 2.2 |
 
 > این سند مرجع نیازمندی‌ها و چک‌لیست اجرایی پروژه است. پیاده‌سازی باید بر اساس آن انجام شود. این سند به‌تنهایی به معنی پیاده‌سازی قابلیت‌ها نیست. هر تغییر فنی باید همراه با تست، مستندات و به‌روزرسانی دقیق وضعیت همین چک‌لیست باشد.
 
@@ -1757,7 +1774,7 @@ deploy/
 - [ ] موفقیت Vertical Slice به معنی تکمیل Platform Alpha یا کل پلتفرم نیست.
 - [ ] آزمون نصب، ارتقا، Migration، Rollback و بازیابی از صفر.
 - [ ] ثبت نقص‌ها، مالک، شدت، مهلت و نتیجه Regression.
-- [ ] E2E-36 تا E2E-44 متناسب با دامنه Alpha اجرا شده یا استثنای مستند و مصوب داشته باشند.
+- [ ] E2E-36 تا E2E-46 متناسب با دامنه Alpha اجرا شده یا استثنای مستند و مصوب داشته باشند.
 **معیار خروج تکمیلی:** مسیر منتخب بدون Blocker/Critical اجرا شود؛ محدودیت‌ها و قابلیت‌های خارج از Alpha صریح ثبت شوند.
 
 ### تکمیل فاز ۲۵: Pilot محدود و آمادگی Production
@@ -1825,6 +1842,8 @@ deploy/
 - [ ] E2E-42: اجرای Queryها و Workflowهای کم‌هزینه و پرهزینه به‌صورت هم‌زمان در چند Tenant؛ اثبات اجرای Timeout/Cancel/Row/Memory/Concurrency/Fan-out Budget، Fair Scheduling، ثبت علت رد Query و عدم افت SLO یا اختلال در Tenantهای دیگر.
 - [ ] E2E-43: هنگام اجرای چند عملیات هم‌زمان Provisioning/Plan Change/Suspension/Migration، Control Plane دچار قطعی، تأخیر، رویداد تکراری و رویداد خارج از ترتیب شود؛ Data Plane باید طبق Degraded Contract به اجرای برنامه‌های Published ادامه دهد؛ پس از بازیابی، Saga/Idempotency/Reconciliation باید وضعیت Tenant و منابع را بدون اجرای تکراری، گم‌شدن عملیات یا ایجاد Resource Orphan به حالت سازگار برگرداند؛ Kill Switch امنیتی نیز باید در مسیر اضطراری آزموده شود.
 - [ ] E2E-44: Agent با هویت و مجوز محدود تلاش کند از طریق Prompt Injection، Tool Confusion، Credential Reuse، تغییر Tenant، فراخوانی ابزار خارج از Allowlist و عبور از سقف هزینه/زمان اقدام کند؛ تمام تلاش‌های غیرمجاز باید مسدود و Audit شوند؛ اقدام حساس بدون Approval اجرا نشود؛ Kill Switch باید Run را متوقف و Credential را لغو کند؛ Agent نباید از مجوز کاربر درخواست‌کننده فراتر رود.
+- [ ] E2E-45: دو برنامه مستقل در یک Tenant و دو Tenant مستقل با داده، Cache، Session، File، Worker و نام‌های مشابه اجرا شوند؛ تلاش برای دسترسی بین Appها و Tenantها، اجرای Script/Expression غیرمجاز، Origin/DOM Escape، postMessage جعلی، SSRF/DNS Rebinding، خواندن Secret، Cache Collision و Resource Exhaustion انجام شود؛ همه تلاش‌های غیرمجاز باید مسدود، ثبت و بدون اثر بر برنامه‌های دیگر مهار شوند؛ Kill Switch و پاک‌سازی محیط اجرا نیز اثبات شود.
+- [ ] E2E-46: Agent خودمختار تحت آزمون Goal Hijack، Tool Misuse، Identity/Privilege Abuse، Agent/Tool/Model Supply Chain، Unexpected Code Execution، Memory/Context Poisoning، جعل/Replay پیام بین Agentها، Cascading Failure، Human-Agent Trust Exploitation و Rogue Agent قرار گیرد؛ عملیات خارج از Policy باید مسدود شود، Memory آلوده قرنطینه شود، Agent/Tool مخرب متوقف و Credential لغو شود، و هیچ نشت Tenant یا اجرای اثر خارجی بدون Approval رخ ندهد.
 - [ ] اجرای اتصال خارجی با Secret امن، Retry/Idempotency، رهگیری و جلوگیری از SSRF.
 - [ ] اجرای وظیفه زمان‌بندی‌شده و رویدادمحور با منطقه زمانی، عدم هم‌پوشانی و بازیابی شکست.
 - [ ] طراحی بصری Schema، تولید Migration، نمایش وابستگی و جلوگیری از تغییر مخرب ناخواسته.
@@ -2656,6 +2675,9 @@ deploy/
 
 این بخش سازوکار اجرایی بخش ۳۳ را مشخص می‌کند. چک‌باکس‌های این سند نمای خوانای دامنه‌اند؛ رجیستری ساختاریافته، مرجع مالکیت، وضعیت، وابستگی و شواهد هر نیازمندی خواهد بود.
 
+- [ ] ایجاد واقعی مسیرهای `docs/requirements/README.md` و `docs/requirements/registry.yaml` یا فایل معادل مصوب؛ مسیر مفقود، فایل خالی یا صرفاً اشاره در سند، تکمیل رجیستری محسوب نشود.
+- [ ] تعریف Schema قابل اعتبارسنجی برای رجیستری و اجرای CI برای یکتایی ID، ارجاع‌ها، وابستگی‌های چرخه‌ای، مالک، معیار پذیرش، Test ID و شواهد؛ اعتبارسنجی باید روی تمام آیتم‌های داخل Release انجام شود.
+- [ ] تعیین یک منبع حقیقت برای وضعیت نیازمندی‌ها و تولید/اعتبارسنجی این چک‌لیست از رجیستری؛ هرگونه اختلاف دو نسخه باید CI را متوقف کند.
 - [ ] ایجاد رجیستری واحد در مسیر `docs/requirements/registry.yaml` یا قالب ساختاریافته معادل که در ADR تصویب می‌شود.
 - [ ] تخصیص شناسه ثابت و یکتا به تمام آیتم‌های قابل تحویل با الگوی `WEB-REQ-NNNNN`؛ شناسه پس از جابه‌جایی فاز یا تغییر عنوان عوض نشود.
 - [ ] ثبت حداقل فیلدهای هر آیتم: شناسه، عنوان، شرح، اولویت، نوع الزام، مالک پاسخ‌گو، وضعیت، فاز/Release هدف، پیش‌نیازهای شناسه‌دار، معیار پذیرش، تست‌های مرتبط، مسیر شواهد، ریسک، ADR و تاریخ آخرین بازبینی.
@@ -2746,6 +2768,9 @@ deploy/
 - [ ] تعریف Operational Readiness Review پیش از Pilot/Production شامل Runbook، داشبورد، Alert، ظرفیت، Backup/Restore، دسترسی اضطراری، پشتیبانی و Rollback.
 - [ ] تمرین دوره‌ای Incident و GameDay برای خرابی وابستگی، Region، دیتابیس، Queue، Storage و Provider؛ ثبت اقدام اصلاحی و موعد.
 - [ ] تعریف سیاست تحویل سرویس از تیم توسعه به عملیات و معیار پذیرش Runbook؛ سرویس بدون مالک و آموزش عملیات وارد Production نشود.
+- [ ] طراحی Golden Pathهای قابل کشف و Self-Service برای سناریوهای پرتکرار: ساخت اولین برنامه، اتصال داده، ساخت فرم/CRUD، Preview، انتشار، Rollback، Backup/Restore و انتقال برنامه؛ هر مسیر باید پیش‌نیاز، مجوز، هزینه و نتیجه روشن داشته باشد.
+- [ ] نمایش بازخورد روشن و قابل اقدام برای هر عملیات پلتفرم شامل وضعیت، مرحله، خطا، علت، اثر و اقدام بعدی؛ خطای خام زیرساختی نباید تنها پیام کاربر باشد.
+- [ ] سنجش Task Success، Time-to-First-Value، Completion Time، Error/Retry Rate و نیاز به مداخله پشتیبانی برای Golden Pathها؛ بهبود باید با آزمون کاربری و داده واقعی تأیید شود.
 - [ ] مستندسازی Runbook برای بازیابی محیط توسعه، CI، Artifact Registry و کلیدهای امضا.
 
 **معیار خروج:** توسعه‌دهنده جدید بتواند محیط را از صفر طبق راهنما راه‌اندازی کند؛ PR بدون عبور از تست قرارداد و معماری ادغام نشود؛ هر سرویس Production مالک و On-call/Escalation مشخص، Runbook آزموده و شواهد آمادگی عملیاتی داشته باشد؛ هر Release شواهد کامل و قابل ردیابی داشته باشد.
@@ -2830,6 +2855,7 @@ deploy/
 
 این بخش عملکرد مهندسی را از تعداد Commit، خط کد، ساعت کار یا درصد تکمیل ظاهری جدا می‌کند. معیارها برای بهبود سیستم کار استفاده می‌شوند، نه رتبه‌بندی یا تنبیه افراد.
 
+- [ ] ثبت Deployment Rework Rate نیز طبق تعریف و نسخه جاری DORA؛ تعریف، دامنه و روش محاسبه Metricها نسخه‌بندی شود و شاخص‌ها در سطح سرویس/تیم و نه فردی تفسیر شوند.
 - [ ] تعریف خط مبنای جریان تحویل و ثبت Change Lead Time، Deployment Frequency، Change Failure Rate و Failed Deployment Recovery Time مطابق مدل DORA؛ تعریف دقیق رویدادها و دامنه اندازه‌گیری.
 - [ ] اتصال هر تغییر از Requirement/Issue به PR، Review، Build، Artifact، Deploy، Incident و نتیجه کاربر با شناسه‌های قابل ردیابی.
 - [ ] سنجش زمان انتظار و صف در مراحل تحلیل، Review، CI، تأیید، انتشار و رفع رخداد؛ تفکیک زمان کار فعال از زمان انتظار.
@@ -2921,8 +2947,37 @@ Control Plane باید چرخه عمر Tenant و منابع را مدیریت ک
 - [ ] ارزیابی Red Team و Regression برای Agent/Model/Prompt/Tool و Provider؛ تغییر نسخه مدل یا Prompt باید قبل از انتشار در سناریوهای مجاز/غیرمجاز ارزیابی شود.
 - [ ] تعریف سیاست نگهداری، دسترسی و حذف حافظه، تاریخچه، Embedding و Artifactهای Agent با همان Tenant Boundary و Data Lifecycle داده اصلی.
 - [ ] تعریف Human Override، گزارش علت اقدام، امکان بازبینی Diff و Rollback برای تغییرات قابل بازگشت؛ اقدام برگشت‌ناپذیر بدون مجوز صریح ممنوع باشد.
+- [ ] تعریف Goal Contract و Policy Boundary برای هر Agent Run؛ ورودی کاربر، محتوای بازیابی‌شده یا Tool Output نباید بتواند هدف/محدوده مجاز Agent را بی‌صدا بازنویسی کند.
+- [ ] نگهداری Provenance، Trust Label، Version و Scope برای Memory، Retrieval و Context؛ داده آلوده/قدیمی/مخالف باید قابل تشخیص، قرنطینه، حذف و بازسازی باشد و Memory Poisoning آزموده شود.
+- [ ] ارزیابی و امضای زنجیره تأمین Model، Prompt، Tool، Connector، MCP Server و Agent Package؛ نسخه، ناشر، مجوز، Digest، SBOM/AI-BOM در صورت تناسب و سیاست به‌روزرسانی/لغو ثبت شود.
+- [ ] تعریف احراز هویت و مجوز بین Agentها، امضای پیام/Context، Schema و Audience مشخص، Replay Protection و جلوگیری از جعل Agent یا Confused Deputy؛ اعتماد بین Agentها پیش‌فرض نباشد.
+- [ ] تعریف Circuit Breaker، سقف زنجیره/عمق Agent، Fan-out، Retry، بودجه مشترک و توقف آبشاری؛ خرابی یا رفتار حلقه‌ای یک Agent نباید سرویس یا Tenant دیگر را مختل کند.
+- [ ] تعریف تشخیص Rogue Agent و انحراف از Goal/Policy، رفتار غیرعادی ابزار، مصرف و ارتباطات؛ قابلیت Quarantine، لغو Credential و حفظ شواهد داشته باشد.
+- [ ] طراحی Human-Agent Interaction برای نمایش اقدام مورد انتظار، داده/ابزار مؤثر، سطح اطمینان/محدودیت، اثر و قابلیت لغو؛ تأیید نباید با الگوی فریبنده یا مبهم اخذ شود.
+- [ ] نگاشت کنترل‌ها و تست‌ها به OWASP Top 10 for Agentic Applications؛ حداقل ASI01 تا ASI10 باید در Threat Model، تست و Release Evidence پوشش یا با دلیل مستند خارج از دامنه اعلام شوند.
 - [ ] در صورت پشتیبانی از MCP یا پروتکل ابزار مشابه، احراز هویت دوطرفه، اعتماد صریح به Server، Scope ابزار، اعتبارسنجی Metadata و جلوگیری از Confused Deputy الزامی باشد.
 
 **پیش‌نیاز:** هویت و مجوز فاز ۱؛ Sandbox و Plugin فاز ۱۳ در صورت استفاده از افزونه؛ AI فاز ۱۴؛ API/Integration فاز ۱۲ برای ابزار خارجی؛ KMS و Incident فاز ۱۶؛ Observability فاز ۱۷؛ Tenant Isolation بخش ۱۱۳ و Control Plane بخش ۱۱۴.
 **معیار خروج:** Agent با هویت و مجوز مستقل قابل ردیابی باشد؛ تست‌های منفی افزایش مجوز، Prompt Injection، نشت Secret، عبور Tenant، اجرای ابزار غیرمجاز و Resource Exhaustion مسدود شوند؛ توقف اضطراری و ثبت Audit کامل موفق باشد.
+
+## ۱۱۶. ایزوله‌سازی اجرای برنامه‌های ساخته‌شده و مرز امنیتی Runtime (Generated Application Runtime Isolation)
+
+برنامه‌های ساخته‌شده توسط کاربران، حتی اگر با Designer و Metadata ایجاد شوند، ممکن است شامل Expression، Formula، Query، Script، Component، Template یا Plugin باشند. مرز امنیتی Runtime برنامه مشتری باید از هسته پلتفرم، برنامه‌های دیگر و Tenantهای دیگر مستقل و قابل اثبات باشد. Sandbox افزونه به‌تنهایی این الزام را پوشش نمی‌دهد.
+
+- [ ] طبقه‌بندی صریح تمام انواع منطق قابل اجرا شامل Metadata Declarative، Expression، Formula، SQL، Script، Custom Component، Template و Plugin؛ برای هر نوع، موتور اجرا، سطح اعتماد، مجوز، محدودیت و مرز ایزولاسیون تعیین شود.
+- [ ] ممنوعیت اجرای کد غیرقابل اعتماد در Process یا Origin مورد اعتماد هسته، Designer، پنل مدیریت یا برنامه دیگر؛ هر نوع اجرای سفارشی باید از مسیر Sandbox مصوب و متناسب با Threat Model عبور کند.
+- [ ] جداسازی Runtime در سطح Tenant و Application؛ جلوگیری از دسترسی مستقیم برنامه به حافظه، DOM، Cache، Storage، فایل، Session، Worker، تنظیمات، Secret و داده برنامه دیگر.
+- [ ] برای Preview و محتوای فعال مرورگر، تعریف Origin/Context ایزوله، CSP و سیاست iframe sandbox؛ اعتبارسنجی دقیق postMessage، جلوگیری از دسترسی same-origin ناخواسته و عدم اعتماد به DOM یا پیام‌های برنامه.
+- [ ] اجرای منطق سمت سرور در محیط محدود با سقف CPU، Memory، Wall-clock، تعداد Process/Thread، حجم ورودی/خروجی، تعداد فراخوانی، هم‌زمانی و فضای موقت؛ محدودیت‌ها باید هم برای هر App و هم برای Tenant اعمال شوند.
+- [ ] مسدودسازی Network Egress به‌صورت پیش‌فرض برای کد سفارشی؛ Allowlist مقصد و پروتکل، DNS/IP Validation، کنترل Redirect و مقابله با SSRF، DNS Rebinding، دسترسی به شبکه داخلی و Metadata Endpoint.
+- [ ] فایل‌سیستم موقت و محدود، عدم Mount میزبان، عدم دسترسی به Environment/Secretهای هسته و تزریق Capability/Token کوتاه‌عمر فقط برای عملیات مجاز؛ پاک‌سازی محیط پس از پایان اجرا.
+- [ ] تمام دسترسی‌های Database، API، File، Search، Queue و سرویس‌های داخلی از طریق API/Capability کنترل‌شده و مجوز سمت سرور انجام شوند؛ Credential دیتابیس یا کلید داخلی هرگز به مرورگر یا کد برنامه تحویل نشود.
+- [ ] تفکیک Cache، Compiled Metadata، Artifact، Session، Background Job و Resource Budget در سطح Tenant/App؛ Cache Hit یا Artifact مشترک نباید باعث عبور داده یا مجوز بین برنامه‌ها شود.
+- [ ] تعریف Artifact/Runtime Manifest تغییرناپذیر و قابل ردیابی شامل App Version، Metadata Schema، Component/Plugin Version، Dependency، Policy و Digest؛ تغییر در محیط اجرا باید با نسخه‌بندی و Rollback انجام شود.
+- [ ] فراهم‌کردن Kill Switch مستقل در سطح App، Tenant، Script/Component و Provider؛ توقف اجرای فعال، لغو Capability و جلوگیری از شروع مجدد Jobهای مسدودشده آزموده شود.
+- [ ] آزمون دوره‌ای Sandbox Escape، دسترسی بین Appها در یک Tenant، دسترسی بین Tenantها، DOM/Origin Escape، SSRF، فایل و Secret، Cache Collision، Resource Exhaustion و Side-channel؛ آزمون‌ها در هر تغییر حساس Runtime اجباری باشند.
+- [ ] تعریف Degraded/Fail-Closed Behavior برای خرابی Sandbox، Policy Engine، Permission Service یا Tenant Context؛ اجرای بدون کنترل جایگزین مجاز نباشد.
+
+**پیش‌نیاز:** معماری و Threat Model فاز صفر؛ هویت و Tenant فاز ۱؛ تنظیمات و Resource Budget فاز ۳؛ داده و مجوز فازهای ۴ و ۷؛ Runtime فاز ۶؛ Sandbox افزونه فاز ۱۳ فقط برای Plugin؛ امنیت عملیاتی فاز ۱۶ و Observability فاز ۱۷؛ بخش‌های ۱۰۱، ۱۱۲، ۱۱۳ و ۱۱۵.
+**معیار خروج:** هر نوع کد/منطق قابل اجرا در ماتریس اعتماد و ایزولاسیون ثبت شده باشد؛ تست‌های منفی خروج از Sandbox، دسترسی بین App/Tenant، Egress غیرمجاز، نشت Secret و Resource Exhaustion مسدود شوند؛ Kill Switch و Fail-Closed با شواهد قابل بازتولید موفق باشند.
 
