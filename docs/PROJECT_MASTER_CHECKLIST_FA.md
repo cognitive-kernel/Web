@@ -4171,7 +4171,7 @@ Control Plane باید چرخه عمر Tenant و منابع را مدیریت ک
 
 ## ۱۳۶. نقشه یکپارچه محصول، ماژول‌ها، امکانات و ارتباطات (Unified Product Map)
 
-این بخش نمای مرجع و قابل ردیابی سبد محصول است. بخش‌های ۱ تا ۱۴۸ دامنه تفصیلی را تعریف می‌کنند؛ نمودارها روابط و لایه‌های محصول را نشان می‌دهند. این نقشه نباید به‌عنوان الزام فعال‌سازی همه قابلیت‌ها تفسیر شود. وابستگی‌های اجباری، شرطی و اختیاری در بخش ۱۴۹ تفکیک شده‌اند.
+این بخش نمای مرجع و قابل ردیابی سبد محصول است. بخش‌های ۱ تا ۱۷۲ دامنه تفصیلی را تعریف می‌کنند؛ نمودارها روابط و لایه‌های محصول را نشان می‌دهند. این نقشه نباید به‌عنوان الزام فعال‌سازی همه قابلیت‌ها تفسیر شود. وابستگی‌های اجباری، شرطی و اختیاری در بخش ۱۴۹ تفکیک شده‌اند.
 
 ### ۱۳۶.۱. نقشه کلان محصول
 
@@ -4358,6 +4358,29 @@ flowchart LR
   FIN -.-> NONPROFIT
   PRM -.-> FRANCHISE["Franchise [163]"]
   SALES -.-> FRANCHISE
+  PROJECT["Project Operations [118.7]"]
+  SC -.-> MFG["Advanced Manufacturing [124.5,164]"]
+  CPQ -.-> MFG
+  EAM -.-> MFG
+  IOT -.-> MFG
+  SC -.-> TRADE["Global Trade & Customs [166]"]
+  FIN -.-> TRADE
+  GRC -.-> TRADE
+  SALES -.-> MARKETPLACE["Marketplace Operations [167]"]
+  PRM -.-> MARKETPLACE
+  FIN -.-> MARKETPLACE
+  INV -.-> COLD["Cold Chain [168]"]
+  IOT -.-> COLD
+  QMS -.-> COLD
+  REV -.-> SUBSCRIPTION["Digital Subscription [169]"]
+  CRM -.-> SUBSCRIPTION
+  CDP -.-> VOC["Voice of Customer [170]"]
+  CRM -.-> VOC
+  SERVICE -.-> VOC
+  EAM -.-> FLEET["Fleet Operations [171]"]
+  GEO -.-> FLEET
+  PROJECT -.-> RND["R&D & Innovation [172]"]
+  CPQ -.-> RND
   CRM -.-> PRICING["Pricing [161]"]
   SALES -.-> PRICING
 ```
@@ -4367,20 +4390,20 @@ flowchart LR
 | بسته | ماژول‌ها و قابلیت‌های محوری | مراجع |
 |---|---|---|
 | آموزش و یادگیری | LMS، ثبت‌نام، پورتال دانشجو/والد، کلاس، حضور، ارزیابی، گواهی، شهریه | ۱۱۹.۱، ۱۲۰، ۱۲۶ |
-| سلامت و درمان | بیمار، نوبت، پرونده، گردش بالینی، رضایت، بیمه، صورتحساب، اسناد | ۱۱۹.۲، ۱۱۸.۹، ۱۱۸.۱۰ |
+
 | املاک | ملک/واحد، مالک/مستأجر، اجاره، تعمیر، دریافت، GIS | ۱۱۹.۳، ۱۱۸.۱۲، ۱۳۹، ۱۳۵ |
 | هتل و مهمان‌داری | اتاق، نرخ، رزرو، مهمان، پذیرش، Housekeeping، POS | ۱۱۹.۴، ۱۱۸.۹، ۱۲۵ |
 | تولید | PLM، BOM، MRP، MES، QMS، EAM، WMS، EHS | ۱۱۹.۵، ۱۲۴، ۱۳۰، ۱۳۹، ۱۴۰، ۱۴۸ |
 | حمل‌ونقل و لجستیک | ناوگان، Dispatch، TMS، WMS، رهگیری، هزینه، GIS، EAM | ۱۱۹.۶، ۱۳۰، ۱۳۹، ۱۳۵ |
-| ساخت‌وساز | پروژه، BOQ، مناقصه، قرارداد، صورت‌وضعیت، تجهیزات، EHS | ۱۱۹.۷، ۱۱۸.۷، ۱۳۲، ۱۳۹، ۱۴۰ |
+
 | خدمات حرفه‌ای/حقوقی | CRM، پرونده، قرارداد، زمان، پروژه، هزینه، ECM | ۱۱۹.۸، ۱۱۸.۱، ۱۱۸.۷، ۱۳۲، ۱۴۲ |
-| خرده‌فروشی | POS، Commerce، Inventory، Loyalty، CDP، Omnichannel | ۱۱۹.۹، ۱۱۸.۲، ۱۲۵، ۱۳۷ |
+
 | کشاورزی | مزرعه، قطعه، کشت، عملیات، نهاده، برداشت، Traceability، GIS، IoT | ۱۱۹.۱۰، ۱۳۵، ۱۴۵ |
-| عمومی/غیرانتفاعی | شهروند/عضو، درخواست، پرونده، Grant، رویداد، پرتال، مالی | ۱۱۹.۱۱، ۱۲۰، ۱۲۳ |
-| بیمه | Policy، Underwriting، Premium، Claim، Reserve، Agent، Compliance | ۱۱۹.۱۳، ۱۱۸.۱، ۱۱۸.۵، ۱۲۳ |
-| انرژی/آب/خدمات شهری | مشترک، کنتور، تعرفه، صورتحساب، شبکه، خرابی، Field Service، GIS، IoT | ۱۱۹.۱۴، ۱۳۳، ۱۳۵، ۱۴۵ |
-| مخابرات | کاتالوگ سرویس، Subscription، Provisioning، Usage، Trouble Ticket، Contact Center | ۱۱۹.۱۵، ۱۲۵، ۱۲۸، ۱۴۶ |
-| بانکداری/خدمات مالی | KYC/KYB، حساب/تسهیلات، پرداخت، تسویه، AML، Dispute، Regulatory Reporting | ۱۱۹.۱۶، ۱۱۸.۵، ۱۲۳، ۱۳۴، ۱۴۶ |
+
+
+
+
+
 | رستوران/غذا | منو، Recipe، POS، KDS، میز، سفارش، موجودی مواد، Food Safety | ۱۱۹.۱۷، ۱۲۵، ۱۳۰، ۱۴۰، ۱۴۸ |
 | خودرو | VIN، فروش خودرو، قطعه، تعمیرگاه، Warranty، Recall، Fleet | ۱۱۹.۱۸، ۱۱۸.۱۲، ۱۲۵، ۱۳۳، ۱۳۹ |
 | داروسازی/علوم زیستی | Batch/Serial، GxP، QC، Validation، Cold Chain، Recall، Pharmacovigilance | ۱۱۹.۱۹، ۱۲۴، ۱۴۰، ۱۴۲، ۱۴۸ |
@@ -4411,10 +4434,13 @@ flowchart LR
 | ارتباطات | Search، Notification، Email/SMS/Push، Portal، Omnichannel، Voice، Contact Center، Consent | ۳۹، ۴۰، ۱۲۰، ۱۲۸، ۱۳۷ |
 | اتصال و توسعه | API، Webhook، Connector، Integration Mapping، Plugin، SDK، Provider Registry | ۲۱، ۵۱، ۵۷، ۷۲، ۸۶، ۹۹ |
 | هوش مصنوعی | AI Builder، Model، Prompt، RAG، Agent، Approval، Evaluation، Governance | ۲۳، ۵۴، ۷۹، ۱۱۵ |
+| ماژول‌های تخصصی | Payroll، Banking، Insurance، Healthcare، Public Sector، Retail، Construction، Telecom، Utilities، Legal، Travel، Pricing، Fundraising، Franchise | ۱۵۰ تا ۱۶۳ |
+| عملیات زنجیره ارزش | Manufacturing Operations، Global Trade، Marketplace، Cold Chain، Subscription Entitlement، Voice of Customer، Fleet، R&D | ۱۲۴.۵، ۱۶۴ تا ۱۷۲ |
 | مدیریت برنامه | Draft/Publish، Version، Environment، Deployment، Rollback، Clone، Hosting، Solution Gallery | ۲۹، ۴۱، ۶۳، ۶۵، ۹۶، ۱۲۱ |
 | امنیت و حاکمیت | Identity، SSO، MFA، Tenant، RBAC/ABAC/ReBAC، Audit، Privacy، KMS، GRC، Isolation | ۱۹، ۳۵ تا ۳۷، ۵۵، ۷۰، ۹۵، ۱۰۱، ۱۱۲ تا ۱۱۷، ۱۲۳ |
 | عملیات مالی و منابع انسانی | Payroll، Benefits، Core Banking، Insurance، Public Revenue، Revenue Recognition و Settlement | ۱۱۸.۵، ۱۳۴، ۱۴۶، ۱۵۰ تا ۱۵۴ |
 | عملیات صنعت و بازار | Retail Merchandising، Construction Controls، Telecom OSS/BSS، Utilities CIS، Legal Matter، Travel Ops، Franchise | ۱۵۵ تا ۱۶۰، ۱۶۳ |
+| تجارت و عملیات زنجیره ارزش | Advanced Manufacturing، Global Trade، Marketplace، Cold Chain، Digital Subscription، Voice of Customer، Fleet و R&D | ۱۲۴.۵، ۱۶۴ تا ۱۷۲ |
 | تجارت و عملیات تخصصی | Pricing، Fundraising، Advanced Manufacturing، Global Trade، Marketplace، Cold Chain، Digital Subscription، VoC، Fleet، R&D | ۱۶۱ تا ۱۷۲ |
 | بومی‌سازی قانونی | Regulatory Pack، تاریخ اثر، منبع قانون، نسخه قواعد، کشور/منطقه و آزمون سازگاری | ۱۶۵ |
 
@@ -4451,6 +4477,7 @@ flowchart LR
 | بهره‌وری و ارتباطات | ۱۲۷، ۱۲۸ | Workplace و Contact Center |
 | قابلیت‌های تخصصی و تکمیلی | ۱۳۰ تا ۱۷۲ | Supply Chain، ماژول‌های سازمانی و صنعتی، تجارت جهانی، بازارگاه، زنجیره سرد، اشتراک دیجیتال، تجربه مشتری، ناوگان و R&D |
 | ماژول‌های تخصصی کسب‌وکار و صنعت | ۱۵۰ تا ۱۶۳ | Payroll، Banking، Insurance، Healthcare، Public Sector، Retail، Construction، Telecom، Utilities، Legal، Travel، Pricing، Fundraising و Franchise |
+| عملیات تخصصی زنجیره ارزش | ۱۶۴ تا ۱۷۲ | Advanced Manufacturing، Regulatory Packs، Global Trade، Marketplace، Cold Chain، Digital Subscription، VoC، Fleet و R&D |
 | نقشه وابستگی و ترتیب اجرا | ۱۳۶، ۱۴۹ | نمودار کلان، گراف وابستگی و ترتیب لایه‌ای |
 
 این جدول برای جلوگیری از گم‌شدن دامنه‌های سند است؛ بخش‌های حاکمیتی و مهندسی در نقشه به‌عنوان کنترل سراسری نمایش داده می‌شوند، نه ماژول کسب‌وکاری قابل فعال‌سازی. ردیابی هر الزام اجرایی همچنان باید با شناسه Requirement در رجیستری بخش ۱۰۲ انجام شود.
