@@ -786,151 +786,260 @@ application/
 - [ ] آزمون صحت محاسبات با داده مرجع و سناریوهای مالی، آزمون امنیت دسترسی ردیفی/فیلدی، و Benchmark حجم/زمان پاسخ برای هر سطح انتشار الزامی باشد.
 - [ ] معیار پذیرش سرتاسری: ساخت یک فرم مالی و داده نمونه، تعریف گزارش بدون کدنویسی، تولید چند نوع نمودار و صورت مالی، فیلتر تعاملی، Drill-through تا سند/ردیف، و تطبیق جمع‌ها با داده مبنا.
 
+
+### ۱۵.۱.۲۲. قابلیت‌های عمومی تکمیلی برای کاربر نهایی
+**اولویت: P0 برای فرم‌های پیشرفته و تاریخچه داده؛ P1 برای سایر قابلیت‌ها؛ فاز: طراحی از فاز ۰، پیاده‌سازی تدریجی در فازهای ۲ تا ۸ | وابستگی: UX، هویت و مجوز، مدل داده، Runtime، سرویس رویداد و فایل**
+
+- [ ] **فرم‌های پیشرفته و پویا — P0 | فاز ۲ تا ۴:** فرم چندمرحله‌ای، بخش و فیلد تکرارشونده، نمایش شرطی، فیلد وابسته، محاسبه لحظه‌ای، مقداردهی خودکار، ذخیره پیش‌نویس و ادامه بعدی؛ وابسته به Form/Component SDK، مدل داده، Rule Engine و مدیریت وضعیت Runtime.
+- [ ] اعتبارسنجی وابسته به نقش، وضعیت گردش‌کار و ارتباط بین فیلدها؛ اعتبارسنجی نهایی الزاماً در سمت سرور انجام شود.
+- [ ] **تاریخچه و ممیزی تغییرات داده — P0 | فاز ۱ تا ۴:** ثبت تغییرات در سطح فیلد با مقدار قبل/بعد، عامل، زمان، منبع و شناسه هم‌بستگی؛ وابسته به هویت، مدل داده، تراکنش و Audit مرکزی.
+- [ ] امکان مشاهده تاریخچه رکورد و سند، بازیابی کنترل‌شده نسخه/مقدار قبلی، Soft Delete و سیاست نگهداری؛ بازیابی باید مجوز، تعارض و اثر وابستگی‌ها را کنترل کند.
+- [ ] **موتور اعلان و اطلاع‌رسانی — P1 | فاز ۴ تا ۸:** اعلان داخل برنامه، Email، SMS و Push از طریق Providerهای مستقل؛ وابسته به Event/Workflow، صف و Worker، تنظیمات سازمان/کاربر و مجوز کانال.
+- [ ] قالب اعلان با متغیرهای داده‌ای، چندزبانگی، زمان‌بندی، صف، Retry با Backoff، جلوگیری از ارسال تکراری، گزارش وضعیت تحویل و ثبت خطا.
+- [ ] تنظیم ترجیحات کاربر و سیاست سازمان برای کانال، رویداد، ساعات سکوت و اعلان‌های اجباری؛ رعایت رضایت و مجوز ارسال در کانال‌های بیرونی.
+- [ ] **جست‌وجوی سراسری — P1 | فاز ۴ تا ۶:** جست‌وجو در رکوردها، فرم‌ها، اسناد و فایل‌های مجاز؛ وابسته به مدل داده، سرویس فایل، Index/Search Provider و مجوز سمت سرور.
+- [ ] فیلترهای ترکیبی، مرتب‌سازی، ذخیره جست‌وجو و جست‌وجوی فارسی/RTL؛ نتایج فقط از داده‌هایی تشکیل شوند که کاربر مجاز به مشاهده آن‌هاست.
+- [ ] **چاپ و تولید سند — P1 | فاز ۵ تا ۷:** طراح بصری قالب چاپ با سربرگ، پابرگ، شماره صفحه، جدول چندصفحه‌ای، صفحه‌بندی و داده پویا؛ وابسته به Rich Editor، فایل/رسانه، فونت محلی و Runtime.
+- [ ] خروجی PDF و قالب‌های متداول قابل توسعه با پشتیبانی از فارسی، RTL، فونت، اعداد، تاریخ، صفحه‌بندی و دقت محاسبات؛ خروجی باید با پیش‌نمایش قابل تطبیق باشد.
+- [ ] **موبایل و PWA — P1 | فاز ۳ تا ۷:** نصب‌پذیری، تجربه لمسی، نمایش واکنش‌گرا، مدیریت وضعیت شبکه و قابلیت‌های مجاز دستگاه مانند دوربین و انتخاب فایل؛ وابسته به Runtime Responsive، Offline Package و مدیریت مجوز.
+- [ ] Push و قابلیت‌های دستگاه فقط با پشتیبانی پلتفرم و رضایت صریح کاربر فعال شوند؛ مسیر پایه برنامه نباید به آن‌ها وابسته باشد.
+- [ ] **Import/Export و انتقال داده — P1 | فاز ۳ تا ۸:** ورود و خروج Excel/CSV با Mapping بصری، پیش‌نمایش، اعتبارسنجی، تشخیص تکراری، اجرای دسته‌ای و گزارش ردیف‌های ناموفق؛ وابسته به Data Layer، مجوز، صف و مدیریت فایل.
+- [ ] امکان Export/Import بسته کامل برنامه شامل Metadata، Schema، تنظیمات، ماژول‌ها، گزارش‌ها و فایل‌های وابسته با Manifest و کنترل نسخه/سازگاری؛ وابسته به چرخه انتشار، Migration و سرویس فایل.
+- [ ] **مدیریت فرآیند و کارهای سازمانی — P1 | فاز ۴ تا ۶:** تکمیل Workflow با تخصیص کار، صف کارهای شخصی/گروهی، تأیید چندمرحله‌ای و موازی، مهلت، SLA، یادآوری، ارجاع و Escalation؛ وابسته به Workflow Engine، هویت، اعلان و Scheduler.
+- [ ] داشبورد کارها، تفویض اختیار، جانشین، تاریخچه تصمیم و کنترل دسترسی به وظایف فراهم شود؛ عملیات حساس باید Audit شوند.
+- [ ] **تنظیمات چندسطحی سازمانی — P1 | فاز ۱ تا ۵:** تنظیمات سراسری، سازمان، شعبه، برنامه و کاربر با ترتیب تقدم و امکان Override کنترل‌شده؛ وابسته به Tenant/Organization Model، هویت و Metadata.
+- [ ] تنظیمات محیطی Development/Staging/Production و تنظیمات اختصاصی هر Tenant از اسرار و داده عملیاتی جدا باشند؛ تغییر تنظیمات تا حد امکان بدون تغییر کد انجام شود.
+- [ ] **قالب‌ها و بازارچه — P2 | فاز ۸ و پس از اثبات Runtime:** کاتالوگ قالب برنامه، فرم، داشبورد و ماژول در سطح محلی، سازمانی یا آنلاین؛ وابسته به Module Manifest، امضای بسته، نسخه‌بندی و کنترل مجوز.
+- [ ] نصب، سفارشی‌سازی، انتشار، ارزیابی امنیت/سازگاری، ارتقای قالب و دریافت به‌روزرسانی با حفظ تغییرات اختصاصی مدیریت شود؛ بازارچه آنلاین اختیاری باشد.
+
+### ۱۵.۱.۲۳. سخت‌سازی عملیاتی، امنیتی و سازگاری
+**اولویت: P0 برای امنیت و بازیابی پایه؛ P1 برای چرخه انتشار و سازگاری؛ فاز: ۰ تا ۹ | وابستگی: معماری پایه، هویت، داده، CI/CD و Observability**
+
+- [ ] **بازیابی بحران — P0 | فاز ۱ تا ۹:** تعیین RPO/RTO برای هر سطح استقرار، سناریوی خرابی کامل سرور/پایگاه داده/ذخیره‌ساز و بازیابی در محیط جایگزین؛ وابسته به Backup/Restore، IaC و مستندات عملیات.
+- [ ] اجرای مانور دوره‌ای Disaster Recovery و ثبت زمان واقعی بازیابی، میزان داده ازدست‌رفته، مغایرت‌ها و اقدامات اصلاحی؛ صرف موفقیت Job پشتیبان‌گیری معیار پذیرش نیست.
+- [ ] **چرخه عمر امنیت — P0 | فاز ۱ تا ۹:** چرخش و ابطال کلیدها و Tokenها، انقضای نشست، لغو نشست‌های فعال، ثبت رخدادهای امنیتی و هشدار رفتار مشکوک؛ وابسته به IAM، Secret Store و Audit.
+- [ ] تعریف فرآیند پاسخ به رخداد امنیتی شامل تشخیص، مهار، بررسی، بازیابی، اطلاع‌رسانی و ثبت شواهد؛ دسترسی اضطراری باید محدود و ممیزی‌پذیر باشد.
+- [ ] **ارتقای بدون توقف و بازگشت — P1 | فاز ۳ تا ۹:** طراحی ارتقای سازگار با نسخه قبلی، Migration مرحله‌ای/قابل بازگشت، الگوی Expand/Contract برای Schema و استقرار تدریجی؛ وابسته به Runtime مستقل، نسخه‌بندی و CI/CD.
+- [ ] آزمون ارتقا و Rollback با داده و برنامه نسخه قبلی؛ در صورت ناسازگاری یا شکست Migration، انتشار باید متوقف شود و وضعیت داده قابل بازیابی بماند.
+- [ ] **کنترل منابع و جلوگیری از فرسودگی — P1 | فاز ۳ تا ۹:** سهمیه و محدودیت Query، Action، Workflow، Worker، فایل و گزارش برای هر برنامه/Tenant؛ وابسته به Runtime، صف، Query Engine و Observability.
+- [ ] محدودیت زمان اجرا، حافظه، هم‌زمانی، حجم خروجی و نرخ درخواست؛ امکان لغو عملیات طولانی و مهار مصرف غیرعادی بدون مختل‌کردن Tenantهای دیگر.
+- [ ] **سلامت تفکیک‌شده — P1 | فاز ۱ تا ۹:** نمایش سلامت هر برنامه، ماژول، Runtime، Worker، Connector و وابستگی داده‌ای؛ وابسته به Log، Metric، Trace و شناسه هم‌بستگی.
+- [ ] تعریف Health Check و هشدارهای قابل اقدام برای صف عقب‌مانده، خطای تکرارشونده، مصرف منابع، تأخیر و شکست اتصال؛ سلامت کلی نباید خطای یک ماژول را پنهان کند.
+- [ ] **تست رابط و سازگاری — P1 | فاز ۲ تا ۹:** آزمون خودکار تعاملات Designer، Drag & Drop، Properties، Tree، Preview و رفتارهای Responsive؛ وابسته به Test Strategy، قرارداد UI و CI.
+- [ ] تعریف ماتریس پشتیبانی مرورگر، سیستم‌عامل، موبایل/تبلت، PWA و نسخه Runtime؛ نسخه‌های پشتیبانی‌شده باید با تست واقعی و سیاست پایان پشتیبانی مشخص شوند.
+- [ ] آزمون بار و ظرفیت برای جست‌وجو، اعلان، چاپ، Import/Export، Workflow و گزارش‌های پس‌زمینه؛ داده مصنوعی قابل تکرار و معیار پذیرش عددی ثبت شود.
+
+### ۱۵.۱.۲۴. تکمیل چرخه عمر و قابلیت استفاده مجدد BI
+**اولویت: P1 | فاز: ۳ تا ۹ | وابستگی: مدل داده، Query Engine، مجوز، صف، فایل و BI پایه در ۱۵.۱.۲۱**
+
+- [ ] Dataset مستقل و قابل استفاده مجدد از گزارش و داشبورد تعریف شود؛ مالکیت، نسخه، منبع، روابط، Refresh و مجوز آن مشخص باشد.
+- [ ] اتصال کنترل‌شده چند منبع داده و تعریف Join/Relationship، کیفیت داده، اعتبارسنجی، lineage و مدیریت خطای منبع فراهم شود.
+- [ ] مجوزهای Row-level و Column-level در Dataset، Measure، گزارش و خروجی در سمت سرور اعمال و با تست عدم نشت داده اثبات شوند.
+- [ ] گزارش و داشبورد زمان‌بندی‌شده با خروجی امن و ارسال به کاربران/گروه‌های مجاز ارائه شود؛ وابسته به Scheduler، صف، اعلان و File Service.
+- [ ] نسخه‌بندی گزارش، Dataset و Measure با Diff، تاریخچه و بازیابی فراهم شود؛ تغییر منبع یا فرمول باید اثر خود را بر گزارش‌های وابسته نشان دهد.
+- [ ] داشبوردهای شخصی، تیمی، مدیریتی و سازمانی با مجوز و محدوده داده مجزا پشتیبانی شوند.
+- [ ] Measureهای اختصاصی قابل تعریف، مستندسازی و استفاده مجدد باشند؛ واحد، ارز، دقت، قاعده گردکردن و دوره زمانی آن‌ها صریح باشد.
+- [ ] Traceability هر عدد تا Dataset، منبع، فیلتر، فرمول و رکورد/سند مبنا فراهم شود.
+- [ ] گزارش سنگین در پس‌زمینه اجرا شود و وضعیت صف، پیشرفت، لغو، خطا، خروجی و زمان انقضا قابل مشاهده باشد؛ وابسته به Worker، صف، محدودیت منابع و File Service.
+- [ ] آزمون BI شامل تطبیق مالی، مجوز ردیفی/ستونی، چندمنبعی، حجم بالا، اجرای هم‌زمان و تکرارپذیری نتایج باشد.
+
+### ۱۵.۱.۲۵. استقلال، انتقال‌پذیری و نگهداری برنامه‌های تولیدشده
+**اولویت: P0 برای مرز Runtime و بسته خروجی؛ P1 برای انتقال و نگهداری بلندمدت | فاز: طراحی از فاز ۰، تحویل در فازهای ۳، ۵، ۸ و ۹ | وابستگی: Runtime مستقل، Metadata نسخه‌دار، Migration، فایل، مجوز و انتشار**
+
+- [ ] برنامه منتشرشده بدون نصب یا اجرای Builder/Designer قابل اجرا، پشتیبانی و پایش باشد.
+- [ ] ارتقای Builder، Designer یا Platform Core نباید بدون بررسی سازگاری، برنامه منتشرشده را تغییر دهد یا از کار بیندازد.
+- [ ] بسته خروجی شامل Runtime موردنیاز، Metadata، Schema/Migration، تنظیمات غیرمحرمانه، منابع، ماژول‌ها و Manifest وابستگی‌ها باشد؛ Secretها جداگانه و امن تزریق شوند.
+- [ ] امکان انتقال برنامه به سرور یا محیط دیگر بدون وابستگی پنهان به سرور سازنده فراهم شود؛ پیش‌نیازها و وابستگی‌های خارجی پیش از Export اعلام شوند.
+- [ ] Backup/Restore مستقل هر برنامه شامل داده، فایل، تنظیمات، گزارش‌ها، نسخه و وابستگی‌های لازم فراهم شود.
+- [ ] ارتقای Runtime و Schema برای برنامه‌های قدیمی با ماتریس سازگاری، مسیر Migration و آزمون Regression انجام شود.
+- [ ] امکان نگهداری هم‌زمان چند نسخه Runtime و برنامه‌های قدیمی تا پایان دوره پشتیبانی تعریف شود.
+- [ ] سناریوی پذیرش اجباری: ساخت و انتشار برنامه، قطع دسترسی به Builder، انتقال بسته به محیط مستقل، بازیابی داده و فایل، اجرای برنامه، ارتقا و Rollback بدون از دست‌رفتن داده.
+
 ## ۱۵.۲. نمودار تصویری جامع محصول و معماری
 
 نمودار زیر نمای سرتاسری پلتفرم، مرز Builder و Runtime، سرویس‌های مشترک، مسیر انتشار، زیرساخت و قابلیت‌های اختیاری را نشان می‌دهد. نمودار به‌صورت Mermaid نگهداری می‌شود تا هم در GitHub به‌شکل بصری نمایش داده شود و هم منبع آن قابل ویرایش و نسخه‌بندی باشد.
 
 ```mermaid
 flowchart TB
-    U["کاربر نهایی / سازنده نرم‌افزار / مدیر سازمان"] --> WEB["وب‌سایت پلتفرم و رابط کاربری"]
-    WEB --> AUTH["هویت، نشست، MFA، SSO و مجوزها"]
-    WEB --> BUILDER
+    ACTOR["کاربر سازنده / مدیر سازمان / کاربر نهایی"] --> ENTRY["رابط وب و PWA"]
+    ENTRY --> BUILDER
+    ENTRY --> APPUSER["کاربر برنامه منتشرشده"]
 
-    subgraph BUILD["۱. Builder Platform — محیط ساخت"]
-      BUILDER["Builder Shell"]
-      DESIGN["Visual Designer<br/>Palette · Canvas · Properties · Tree"]
-      LAYOUT["Responsive Layout<br/>Grid · Flex · Breakpoints"]
-      MODEL["Data Model Designer<br/>Entity · Relation · Validation"]
-      LOGIC["Action / Rule / Workflow Designer"]
-      CONTENT["Rich Content Editor"]
-      REPORT["BI Report & Dashboard Builder"]
-      SEMANTIC["Semantic Model · Dimensions · Measures"]
-      VISUALS["Tables · Matrices · Financial & Analytical Charts"]
-      MODULES["Module / Component Manager"]
-      UX["UX System · Design Tokens · Accessibility"]
-      TREE["Form Asset Tree · Manifest · Naming"]
-      INTERACTION["Visual Interaction Settings · Refresh Policy"]
-      BUILDER --> DESIGN
+    subgraph BUILDER["۱. Builder Platform — ساخت و مدیریت"]
+      BSH["Builder Shell و مدیریت پروژه"]
+      DESIGN["Visual Designer: Palette / Canvas / Properties / Tree"]
+      LAYOUT["Responsive Layout: Grid / Flex / Constraints / Breakpoints"]
+      FORMS["Advanced Form Designer: Multi-step / Repeater / Conditional"]
+      MODEL["Data Model Designer: Entity / Relation / Schema"]
+      RULES["Action / Rule / Workflow Designer"]
+      CONTENT["Rich Content و Document Template Designer"]
+      BI["BI Report / Dashboard Designer"]
+      MODULEUI["Module / Component / Template Manager"]
+      ASSET["Form Asset Tree / Manifest / CSS / JS / AJAX"]
+      INTERACT["Action و Partial Refresh Policy"]
+      BSH --> DESIGN
       DESIGN --> LAYOUT
-      BUILDER --> MODEL
-      BUILDER --> LOGIC
-      BUILDER --> CONTENT
-      BUILDER --> REPORT
-      REPORT --> SEMANTIC
-      REPORT --> VISUALS
-      BUILDER --> MODULES
-      BUILDER --> UX
-      DESIGN --> TREE
-      DESIGN --> INTERACTION
+      DESIGN --> FORMS
+      DESIGN --> ASSET
+      DESIGN --> INTERACT
+      BSH --> MODEL
+      BSH --> RULES
+      BSH --> CONTENT
+      BSH --> BI
+      BSH --> MODULEUI
     end
 
     subgraph CORE["۲. Platform Core — سرویس‌های مشترک"]
-      META["Metadata & Project Registry"]
-      IAM["Identity / RBAC / ABAC / Tenant Boundary"]
-      I18N["Localization · RTL/LTR · Locale · Calendar"]
-      EVENT["Event Bus · Scheduler · Job Queue"]
-      FILES["File & Media Service"]
-      AUDIT["Audit · Policy · Secrets"]
-      VERSION["Versioning · Diff · Migration Registry"]
-      OFFLINE["Offline Package · Local Store · Sync/Conflict"]
+      IAM["Identity / Session / MFA / RBAC / ABAC"]
+      TENANT["Organization / Tenant / Branch / App Settings"]
+      META["Project & Versioned Metadata Registry"]
+      I18N["Localization / RTL-LTR / Locale / Calendars"]
+      EVENT["Event Bus / Scheduler / Job Queue"]
+      NOTIFY["Notification Center / Email / SMS / Push"]
+      AUDIT["Field-level Audit / History / Soft Delete"]
+      SEARCH["Global Search / Permission-aware Index"]
+      FILES["File / Media / Object Storage"]
+      DOCS["Print / PDF / Document Rendering"]
+      OFFLINE["Offline Package / Local Store / Sync & Conflict"]
+      SECRET["Secrets / Key Rotation / Security Events"]
+      POLICY["Policy / Quota / Resource Limits"]
     end
 
-    AUTH --> IAM
-    DESIGN --> META
+    BSH --> META
     MODEL --> META
-    LOGIC --> META
-    CONTENT --> META
-    REPORT --> META
-    SEMANTIC --> META
-    MODULES --> META
-    BUILDER -.-> I18N
-    BUILDER -.-> FILES
-    BUILDER -.-> AUDIT
-    META --> VERSION
-    LOGIC --> EVENT
+    FORMS --> META
+    RULES --> META
+    BI --> META
+    MODULEUI --> META
+    ASSET --> META
+    INTERACT --> META
+    ENTRY -.-> IAM
+    ENTRY -.-> I18N
+    TENANT --> IAM
+    IAM --> AUDIT
+    EVENT --> NOTIFY
+    EVENT --> AUDIT
+    FILES --> SEARCH
+    CONTENT --> DOCS
+    META --> AUDIT
 
-    subgraph DELIVERY["۳. Build, Test & Release Pipeline"]
-      VALIDATE["Validate Metadata / Dependencies / Permissions"]
-      TEST["Automated Tests<br/>Unit · Contract · Integration · E2E · Security · UX · Asset Isolation · No-Reload"]
-      PACKAGE["Build & Sign Application Artifact"]
-      DEPLOY["Deploy / Promote / Rollback"]
+    subgraph DELIVERY["۳. Build / Validate / Test / Release"]
+      VALIDATE["Metadata / Dependency / Permission Validation"]
+      TEST["Unit / Contract / Integration / E2E / Security / UX / Compatibility"]
+      PACKAGE["Versioned & Signed App Artifact"]
+      DEPLOY["Progressive Deploy / Migration / Rollback"]
       VALIDATE --> TEST --> PACKAGE --> DEPLOY
     end
-
     META --> VALIDATE
-    VERSION --> VALIDATE
-    MODULES --> VALIDATE
+    MODULEUI --> VALIDATE
+    PACKAGE --> DEPLOY
 
-    subgraph RUNTIME["۴. Application Runtime — اجرای مستقل برنامه خروجی"]
-      HOST["Runtime Host / Application Loader"]
-      UI["Responsive UI Renderer"]
-      STATE["UI State & Partial Update Coordinator"]
-      AJAX["Fetch/AJAX · Targeted Component Refresh"]
-      ENGINE["Action · Rules · Workflow Engine"]
-      API["Application API Layer"]
-      ACCESS["Server-side Authorization"]
-      DATA["Data Access & Transaction Layer"]
-      HOST --> UI
-      UI --> STATE --> AJAX
-      HOST --> ENGINE
-      UI --> API
-      ENGINE --> API
-      API --> ACCESS --> DATA
+    subgraph RUNTIME["۴. Application Runtime — مستقل از Builder"]
+      HOST["Runtime Host / Version Compatibility"]
+      RENDER["Responsive UI Renderer"]
+      STATE["State & Partial Refresh Coordinator"]
+      ACTION["Action / Rule / Workflow Engine"]
+      TASKS["Work Queue / Assignment / Approval / SLA"]
+      API["Application API"]
+      AUTHZ["Server-side Authorization"]
+      DATA["Data Access / Query / Transaction"]
+      HOST --> RENDER
+      RENDER --> STATE
+      HOST --> ACTION
+      ACTION --> TASKS
+      RENDER --> API
+      ACTION --> API
+      API --> AUTHZ --> DATA
     end
-
     DEPLOY --> HOST
-    UX -.-> DESIGN
-    TREE -.-> VALIDATE
-    INTERACTION -.-> ENGINE
-    UX -.-> UI
-    I18N -.-> UI
-    IAM -.-> ACCESS
-    EVENT -.-> ENGINE
-    FILES -.-> API
-    AUDIT -.-> API
+    APPUSER --> HOST
+    IAM --> AUTHZ
+    TENANT --> AUTHZ
+    I18N -.-> RENDER
     OFFLINE -.-> HOST
+    INTERACT -.-> STATE
+    EVENT -.-> ACTION
+    NOTIFY -.-> TASKS
+    AUDIT -.-> API
+    SEARCH -.-> API
+    FILES -.-> API
+    DOCS -.-> API
+    POLICY -.-> ACTION
 
-    subgraph DATAINFRA["۵. داده و ذخیره‌سازی"]
-      DB["Relational Database Providers"]
-      LOCAL["Local / Embedded Storage"]
+    subgraph DATA["۵. Data & Storage"]
+      DB["Relational DB Providers"]
+      LOCAL["Local / Embedded Store"]
       OBJECT["Object / File Storage"]
-      CACHE["Cache / Search Index"]
+      INDEX["Search Index / Cache"]
       QUEUE["Queue / Worker Storage"]
+      DATASET["Reusable BI Datasets / Semantic Model"]
     end
     DATA --> DB
     DATA --> LOCAL
-    API --> OBJECT
-    ENGINE --> QUEUE
-    API --> CACHE
-    OFFLINE --> LOCAL
+    FILES --> OBJECT
+    SEARCH --> INDEX
+    EVENT --> QUEUE
+    BI --> DATASET
+    DATASET --> DATA
 
-    subgraph OPS["۶. Infrastructure & Operations"]
-      CICD["CI/CD · IaC · Artifact Registry"]
-      OBS["Logs · Metrics · Traces · Alerts"]
-      BACKUP["Backup · Restore · Disaster Recovery"]
-      SCALE["Scaling · Load Balancing · Capacity"]
+    subgraph BIEXT["۶. BI و تحلیل پیشرفته"]
+      MEASURE["Reusable Measures / Dimensions"]
+      SECURITY["Row / Column-level Security"]
+      REPORTJOB["Background Reports / Schedule / Export"]
+      LINEAGE["Lineage / Drill-through / Source Traceability"]
+      DATASET --> MEASURE
+      DATASET --> SECURITY
+      MEASURE --> REPORTJOB
+      SECURITY --> REPORTJOB
+      REPORTJOB --> LINEAGE
+    end
+    BI --> DATASET
+    IAM --> SECURITY
+    EVENT --> REPORTJOB
+    NOTIFY --> REPORTJOB
+    FILES --> REPORTJOB
+
+    subgraph OPS["۷. Infrastructure / DevOps / Operations"]
+      CICD["CI/CD / IaC / Artifact Registry"]
+      OBS["Logs / Metrics / Traces / Per-App Health"]
+      BACKUP["Backup / Restore / Disaster Recovery / RPO-RTO"]
+      SCALE["Scaling / Capacity / Quota / Rate Limits"]
+      SECURITYOPS["Incident Response / Key Rotation / Security Monitoring"]
+      COMPAT["Browser / OS / Device / Runtime Compatibility Matrix"]
       CICD --> DEPLOY
       HOST -.-> OBS
       API -.-> OBS
-      DB -.-> OBS
       DB -.-> BACKUP
-      HOST -.-> SCALE
+      OBS --> SECURITYOPS
+      SCALE --> POLICY
+      COMPAT -.-> TEST
     end
 
-    subgraph EXT["۷. قابلیت‌های مستقل و اختیاری"]
-      CONNECT["External API / Webhook Connectors"]
-      CATALOG["Local / Organization / Online Module Catalog"]
-      SAAS["Multi-Tenant SaaS · Plans · Quotas · Billing"]
-      AI["Optional AI Module<br/>Local Provider / Ollama / External Provider"]
+    subgraph OPTIONAL["۸. قابلیت‌های مستقل و اختیاری"]
+      CONNECT["API / Webhook / External Connectors"]
+      CATALOG["Local / Organization / Online Marketplace"]
+      SAAS["Multi-tenant SaaS / Plans / Billing"]
+      AI["Optional AI Provider Module: Local / Ollama / External"]
+      PUSH["Device APIs / Push Permission"]
     end
     API <--> CONNECT
-    MODULES <--> CATALOG
+    MODULEUI <--> CATALOG
     IAM <--> SAAS
     META -.-> AI
-    AI -.-> LOGIC
+    AI -.-> RULES
+    NOTIFY -.-> PUSH
+    ENTRY -.-> PUSH
 
-    USERAPP["کاربر نرم‌افزار تولیدشده"] --> HOST
-    HOST --> USERAPP
+    subgraph PORTABILITY["۹. استقلال و انتقال برنامه"]
+      EXPORT["Export: Runtime + Metadata + Schema + Files + Modules"]
+      IMPORT["Import / Environment Validation / Migration"]
+      RESTORE["App-level Backup / Restore / Relocation"]
+      EXPORT --> IMPORT --> RESTORE
+    end
+    PACKAGE --> EXPORT
+    FILES --> EXPORT
+    DB --> RESTORE
+    RESTORE --> HOST
 ```
 
 ### مسیر اصلی وابستگی و تحویل
