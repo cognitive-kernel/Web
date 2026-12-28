@@ -1115,6 +1115,13 @@ flowchart TB
     ENTRY -.-> IAM
     ENTRY -.-> I18N
     TENANT --> IAM
+    FEDERATION --> IAM
+    DELEGATION --> IAM
+    ORGPOLICY --> IAM
+    RESIDENCY --> DATA
+    PRIVACY --> AUDIT
+    TRUST --> VALIDATE
+    SANDBOX --> HOST
     IAM --> AUDIT
     EVENT --> NOTIFY
     EVENT --> AUDIT
@@ -1242,6 +1249,10 @@ flowchart TB
       CENTRALDB -.-> BACKUP
       EXTDB -.-> BACKUP
       OBS --> SECURITYOPS
+      AUDIT --> COMPLIANCE
+      ORGPOLICY --> COMPLIANCE
+      RESIDENCY --> REGION
+      IAM --> SUPPORT
       SCALE --> POLICY
       COMPAT -.-> TEST
     end
@@ -1255,7 +1266,9 @@ flowchart TB
     end
     API <--> CONNECT
     MODULEUI <--> CATALOG
-    IAM <--> SAAS\n    TENANT --> REGION\n    PRIVACY --> COMPLIANCE
+    IAM <--> SAAS
+    TENANT --> REGION
+    PRIVACY --> COMPLIANCE\n    TENANT --> REGION\n    PRIVACY --> COMPLIANCE
     META -.-> AI
     AI -.-> RULES
     NOTIFY -.-> PUSH
